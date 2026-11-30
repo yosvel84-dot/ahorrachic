@@ -1,1 +1,5 @@
 
+actualizado: "2026-11-30T18:56:59.167Z"
+campos: "id, producto, nombre, imagen, nicho, tienda, precio, envio, moneda, entregaDias, entregaTexto, confiabilidad, urlAfiliado, fuente, actualizado, ejemplo"
+nota: "Catálogo de PRODUCTOS generado por actualizar-ofertas.js. Solo datos de APIs/feeds OFICIALES de afiliado; sin claves conectadas, no se escribe ningún producto ni precio (la página muestra las rutas de tienda como respaldo, avisándolo)."
+▶ofertas: [3]
