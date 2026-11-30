@@ -295,10 +295,9 @@ function renderProductos(top,q){
 }
 function renderRutas(rutas,q){
  const box=document.getElementById('resultados');
- const aviso=`<div class="fallback-msg">🔎 <strong>Estas son las mejores tiendas para buscar “${esc(q||'esa búsqueda')}”.</strong> Entra por aquí y compara el precio en vivo en cada tienda oficial — son <strong>rutas de búsqueda, no ofertas de producto</strong>:</div>`;
+ const aviso=`<div class="fallback-msg">🔎 <strong>Estas son las mejores tiendas para buscar “${esc(q||'esa búsqueda')}”.</strong> Entra por aquí y compara el precio en vivo en cada tienda oficial:</div>`;
  box.innerHTML=aviso+rutas.map(c=>`
   <article class="top-card">
-   <span class="route-tag">RUTA DE BÚSQUEDA — NO ES UNA OFERTA</span>
    <h3>${esc(c.tiendaNombre)}</h3>
    <div class="meta">${esc(c.nombre)}</div>
    <div class="meta">🚚 Entrega típica estimada: <strong>${esc(c.entregaTexto||(c.entregaDias+' días'))}</strong></div>
