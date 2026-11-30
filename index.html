@@ -1,1569 +1,281 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="AhorraTodo Chic - Directorio oficial de tiendas aliadas y plataformas globales: Amazon Oficial, Tienda Mis Gemelos, Klook Viajes, Temu, eBay, AliExpress, Alibaba, VEVOR, Fitory, WOOEYE, Promeed y FliKEZE.">
-    <title>AhorraTodo Chic | Tiendas Oficiales & Afiliados Globales</title>
-    <link rel="manifest" href='data:application/json,{"name":"AhorraTodo Chic","short_name":"AhorraTodo","start_url":"/","display":"standalone","background_color":"#020408","theme_color":"#00f0ff","icons":[{"src":"https://cdn-icons-png.flaticon.com/512/3081/3081559.png","sizes":"192x192","type":"image/png"}]}'>
-    <meta name="theme-color" content="#00f0ff">
-    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        /* ================= ESTILO MODERNO Y ULTRA LEGIBLE ================= */
-        * {box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0;}
-        :root {
-            --neon-cyan: #00f0ff;
-            --neon-cyan-glow: rgba(0, 240, 255, 0.35);
-            --neon-magenta: #ff0055;
-            --neon-purple: #8b5cf6;
-            --cyber-void: #030712;
-            --card-surface: rgba(13, 23, 44, 0.88);
-            --card-border: rgba(0, 240, 255, 0.3);
-            --text-main: #f8fafc;
-            --text-muted: #cbd5e1;
-            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-        
-        html {scroll-behavior: smooth; width: 100%;}
-        body {
-            width: 100%;
-            font-family: var(--font-main);
-            background: var(--cyber-void);
-            min-height: 100vh;
-            margin: 0;
-            padding: 0;
-            color: var(--text-main);
-            font-size: clamp(12px, 1.35vw, 15px);
-            line-height: 1.45;
-            overflow-x: hidden;
-            position: relative;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .cyber-bg {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            pointer-events: none;
-            z-index: -1;
-            overflow: hidden;
-            background: 
-                radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
-                radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 50% 90%, rgba(255, 0, 85, 0.1) 0%, transparent 60%),
-                #030712;
-        }
-
-        h1, h2, h3, h4, .brand-font {
-            font-family: var(--font-heading);
-            letter-spacing: -0.01em;
-        }
-
-        /* COMPLIANCE BANNER */
-        .compliance-banner {
-            background: rgba(8, 18, 38, 0.96);
-            border-bottom: 1px solid rgba(0, 240, 255, 0.4);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-            padding: 6px 12px;
-            font-size: 0.76em;
-            color: #bae6fd;
-            text-align: center;
-            backdrop-filter: blur(8px);
-        }
-        .compliance-banner strong {color: var(--neon-cyan); font-weight: 700;}
-
-        /* TOP HUD BAR */
-        .top-bar {
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 12px 14px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        
-        .brand-logo-top {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
-            font-family: var(--font-heading);
-            font-size: 1.1em;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-        }
-        .logo-ahorra {color: #ffffff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);}
-        .logo-chic {
-            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-magenta) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 6px var(--neon-cyan));
-        }
-
-        .top-nav-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .btn-subpage-nav {
-            background: rgba(255, 153, 0, 0.15);
-            color: #ff9900;
-            border: 1px solid #ff9900;
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 0.74em;
-            cursor: pointer;
-            transition: all 0.25s;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .btn-subpage-nav:hover {
-            background: #ff9900;
-            color: #000;
-            box-shadow: 0 0 14px rgba(255, 153, 0, 0.6);
-        }
-
-        .partner-status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(0, 240, 255, 0.08);
-            border: 1px solid rgba(0, 240, 255, 0.4);
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 0.74em;
-            font-weight: 600;
-            color: var(--neon-cyan);
-        }
-        .live-dot {
-            width: 7px; height: 7px;
-            background: var(--neon-magenta);
-            border-radius: 50%;
-            box-shadow: 0 0 8px var(--neon-magenta);
-            animation: pulseDot 1.2s infinite alternate;
-        }
-        @keyframes pulseDot {
-            0% { transform: scale(0.7); opacity: 0.4; }
-            100% { transform: scale(1.3); opacity: 1; }
-        }
-        .lang-btn {
-            background: rgba(0, 240, 255, 0.06);
-            color: var(--neon-cyan);
-            border: 1px solid var(--neon-cyan);
-            padding: 4px 12px;
-            cursor: pointer;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 0.74em;
-            font-family: var(--font-main);
-            transition: all 0.25s;
-        }
-        .lang-btn:hover {
-            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
-            color: #ffffff;
-            box-shadow: 0 0 14px var(--neon-cyan);
-        }
-
-        /* MAIN WRAPPER */
-        .main-wrapper {
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 10px 14px 35px;
-        }
-
-        /* HERO MATRIX */
-        .hero-section {
-            text-align: center;
-            margin: 10px auto 16px;
-            padding: 16px 14px;
-            background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(10, 18, 36, 0.95) 100%);
-            border: 1px solid rgba(0, 240, 255, 0.35);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.08);
-            backdrop-filter: blur(8px);
-        }
-        
-        .hero-brand-title {
-            font-size: clamp(1.4em, 3.2vw, 1.9em);
-            font-weight: 800;
-            margin-bottom: 2px;
-            line-height: 1.15;
-        }
-        .hero-brand-title .brand-ahorra {color: #ffffff;}
-        .hero-brand-title .brand-chic {
-            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-magenta) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: linear-gradient(90deg, rgba(255, 0, 85, 0.2), rgba(139, 92, 246, 0.2));
-            border: 1px solid var(--neon-magenta);
-            color: #ffffff;
-            font-size: 0.68em;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 30px;
-            margin-bottom: 8px;
-            letter-spacing: 0.3px;
-        }
-        .hero-title {
-            font-size: clamp(1em, 2vw, 1.35em);
-            font-weight: 700;
-            color: #f1f5f9;
-            margin-bottom: 6px;
-        }
-        .hero-title span.accent-green {
-            color: var(--neon-cyan);
-            text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
-        }
-        .hero-subtitle {
-            font-size: 0.86em;
-            color: var(--text-muted);
-            max-width: 680px;
-            margin: 0 auto 10px;
-            line-height: 1.4;
-        }
-
-        /* PILLS COMPACTAS */
-        .trust-pills {
-            display: flex;
-            justify-content: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-        .trust-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.74em;
-            font-weight: 500;
-            padding: 3px 10px;
-            background: rgba(10, 22, 45, 0.75);
-            border: 1px solid rgba(0, 240, 255, 0.25);
-            border-radius: 6px;
-            color: #e2e8f0;
-        }
-        .trust-pill strong {color: var(--neon-cyan); font-weight: 700;}
-
-        /* NOTICE BAR COMPACTA */
-        .notice-bar {
-            background: rgba(8, 16, 34, 0.85);
-            border: 1px dashed rgba(0, 240, 255, 0.45);
-            border-radius: 8px;
-            padding: 7px 12px;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-            font-size: 0.76em;
-        }
-        .notice-left {color: #bae6fd;}
-        .notice-right {color: var(--neon-magenta); font-weight: 700;}
-
-        /* LAYOUT PRINCIPAL */
-        .content-grid {
-            display: grid;
-            grid-template-columns: 1fr 280px;
-            gap: 16px;
-            align-items: start;
-        }
-
-        /* CONTROLS CARD */
-        .controls-card {
-            background: var(--card-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            padding: 12px;
-            margin-bottom: 14px;
-            backdrop-filter: blur(8px);
-        }
-        .search-input-wrap {
-            position: relative;
-            margin-bottom: 10px;
-        }
-        .search-input {
-            width: 100%;
-            padding: 8px 12px 8px 36px;
-            background: rgba(4, 9, 20, 0.95);
-            border: 1px solid rgba(0, 240, 255, 0.35);
-            border-radius: 6px;
-            color: #ffffff;
-            font-size: 0.88em;
-            font-family: var(--font-main);
-            font-weight: 500;
-        }
-        .search-input:focus {
-            outline: none;
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 10px var(--neon-cyan-glow);
-        }
-        .search-icon {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--neon-cyan);
-            font-size: 0.95em;
-        }
-
-        /* CATEGORÍAS COMPACTAS */
-        .category-tabs {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-        .cat-btn {
-            background: rgba(8, 16, 34, 0.7);
-            color: var(--text-muted);
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            padding: 5px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.72em;
-            font-family: var(--font-main);
-            transition: all 0.2s;
-        }
-        .cat-btn:hover {
-            color: #ffffff;
-            border-color: var(--neon-cyan);
-        }
-        .cat-btn.active {
-            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
-            color: #ffffff;
-            border-color: #ffffff;
-            font-weight: 700;
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
-        }
-        .cat-btn.amazon-highlight {
-            border-color: #ff9900;
-            color: #ffb74d;
-        }
-        .cat-btn.amazon-highlight.active {
-            background: linear-gradient(135deg, #ff9900 0%, #ff5722 100%);
-            color: #000;
-            font-weight: 800;
-        }
-
-        /* GRID DE TIENDAS COMPACTA */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 10px;
-            margin-bottom: 24px;
-        }
-
-        /* TARJETA REDUCIDA Y NÍTIDA */
-        .product-card {
-            background: var(--card-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            text-align: center;
-            position: relative;
-            backdrop-filter: blur(6px);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-        .product-card:hover {
-            border-color: var(--neon-cyan);
-            box-shadow: 0 6px 18px rgba(0, 240, 255, 0.25);
-            transform: translateY(-3px);
-        }
-
-        /* DESTACADO ESPECIAL PARA AMAZON OFICIAL (#1) */
-        .product-card.amazon-featured {
-            border: 2px solid #ff9900;
-            background: radial-gradient(circle at top, rgba(255, 153, 0, 0.12) 0%, rgba(13, 23, 44, 0.95) 100%);
-            box-shadow: 0 4px 20px rgba(255, 153, 0, 0.25);
-        }
-        .product-card.amazon-featured:hover {
-            border-color: #ffb74d;
-            box-shadow: 0 8px 25px rgba(255, 153, 0, 0.4);
-        }
-
-        /* DESTACADO ESPECIAL PARA MIS GEMELOS (#2) */
-        .product-card.gemelos-featured {
-            border: 2px solid var(--neon-cyan);
-            background: radial-gradient(circle at top, rgba(0, 240, 255, 0.14) 0%, rgba(13, 23, 44, 0.95) 100%);
-            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.25);
-        }
-        .product-card.gemelos-featured:hover {
-            border-color: #ffffff;
-            box-shadow: 0 8px 25px rgba(0, 240, 255, 0.45);
-        }
-
-        .card-top {margin-bottom: 6px;}
-        .card-badges {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 4px;
-            margin-bottom: 6px;
-        }
-        .amazon-tag, .verified-badge {
-            font-size: 0.62em;
-            font-weight: 700;
-            padding: 2px 6px;
-            border-radius: 4px;
-            letter-spacing: 0.2px;
-        }
-        .amazon-tag {
-            background: rgba(0, 240, 255, 0.12);
-            color: var(--neon-cyan);
-            border: 1px solid var(--neon-cyan);
-        }
-        .verified-badge {
-            background: rgba(255, 0, 85, 0.12);
-            color: var(--neon-magenta);
-            border: 1px solid var(--neon-magenta);
-        }
-
-        /* FOTO DE TIENDA COMPACTA (85px) */
-        .product-img-wrap {
-            width: 100%;
-            height: 85px;
-            background: #030712;
-            border-radius: 6px;
-            overflow: hidden;
-            margin-bottom: 6px;
-            border: 1px solid rgba(0, 240, 255, 0.25);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .product-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-        .product-card:hover .product-img {
-            transform: scale(1.04);
-        }
-
-        .product-title {
-            font-family: var(--font-heading);
-            font-size: 0.85em;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 4px;
-            line-height: 1.25;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            min-height: 2.1em;
-        }
-        .product-desc {
-            font-size: 0.74em;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-            line-height: 1.35;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            min-height: 2.6em;
-        }
-        .product-features {
-            font-size: 0.7em;
-            font-weight: 500;
-            color: var(--neon-cyan);
-            background: rgba(4, 9, 22, 0.7);
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            padding: 3px 6px;
-            border-radius: 4px;
-            margin-bottom: 6px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .btn-amazon-buy {
-            display: block;
-            width: 100%;
-            padding: 7px 6px;
-            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
-            color: #ffffff;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: 700;
-            font-size: 0.72em;
-            letter-spacing: 0.3px;
-            text-align: center;
-            transition: all 0.2s;
-            border: none;
-        }
-        .btn-amazon-buy:hover {
-            background: #ffffff;
-            color: #000000;
-            box-shadow: 0 0 14px #ffffff;
-        }
-
-        .btn-amazon-buy.gold-btn {
-            background: linear-gradient(135deg, #ff9900 0%, #ff5722 100%);
-            color: #000;
-            font-weight: 800;
-        }
-        .btn-amazon-buy.gold-btn:hover {
-            background: #ffffff;
-            color: #000;
-            box-shadow: 0 0 14px #ff9900;
-        }
-
-        .btn-subpage-link-card {
-            display: block;
-            margin-top: 5px;
-            font-size: 0.68em;
-            color: #ff9900;
-            text-decoration: underline;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        /* ================= SUBPÁGINA DEDICADA DE SERVICIOS AMAZON ================= */
-        .subpage-container {
-            display: none;
-            margin-bottom: 24px;
-            animation: fadeIn 0.3s ease;
-        }
-        @keyframes fadeIn {
-            from {opacity: 0; transform: translateY(10px);}
-            to {opacity: 1; transform: translateY(0);}
-        }
-
-        .subpage-header-box {
-            background: radial-gradient(circle, rgba(255, 153, 0, 0.15) 0%, rgba(10, 18, 36, 0.98) 100%);
-            border: 2px solid #ff9900;
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .subpage-title-wrap h2 {
-            font-size: 1.25em;
-            color: #ff9900;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .subpage-title-wrap p {
-            font-size: 0.8em;
-            color: var(--text-muted);
-            margin-top: 3px;
-        }
-
-        .btn-back-main {
-            background: rgba(0, 240, 255, 0.1);
-            color: var(--neon-cyan);
-            border: 1px solid var(--neon-cyan);
-            padding: 6px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.76em;
-            transition: all 0.2s;
-        }
-        .btn-back-main:hover {
-            background: var(--neon-cyan);
-            color: #000;
-            box-shadow: 0 0 12px var(--neon-cyan);
-        }
-
-        .subpage-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 14px;
-        }
-
-        .subpage-card {
-            background: var(--card-surface);
-            border: 1px solid #ff9900;
-            border-radius: 10px;
-            padding: 14px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .subpage-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(255, 153, 0, 0.3);
-        }
-        .subpage-card-img-wrap {
-            width: 100%;
-            height: 110px;
-            border-radius: 6px;
-            overflow: hidden;
-            margin-bottom: 10px;
-            border: 1px solid rgba(255, 153, 0, 0.3);
-            background: #000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .subpage-card-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* SIDEBAR HUD COMPACTO */
-        .sidebar {display: flex; flex-direction: column; gap: 12px;}
-        
-        .partner-stores-box, .yrt-widget, .stats-widget {
-            background: var(--card-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            padding: 12px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(8px);
-        }
-
-        .partner-stores-box {
-            border-color: rgba(0, 240, 255, 0.45);
-            background: radial-gradient(circle at top, rgba(0, 240, 255, 0.1) 0%, rgba(8, 16, 36, 0.95) 100%);
-        }
-        .partner-stores-title {
-            font-size: 0.88em;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 8px;
-            text-align: center;
-        }
-        .partner-stores-list {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-        .partner-store-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(4, 9, 22, 0.85);
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            padding: 6px 8px;
-            border-radius: 6px;
-            text-decoration: none;
-            color: #e0f2fe;
-            transition: all 0.2s;
-        }
-        .partner-store-item:hover {
-            border-color: var(--neon-cyan);
-            background: rgba(0, 240, 255, 0.12);
-            transform: translateX(2px);
-        }
-        .store-name {
-            font-size: 0.74em;
-            font-weight: 700;
-            color: #ffffff;
-        }
-        .store-tagline {
-            font-size: 0.68em;
-            color: var(--text-muted);
-        }
-        .store-arrow {
-            color: var(--neon-cyan);
-            font-weight: 800;
-            font-size: 0.85em;
-        }
-
-        .sidebar-section-divider {
-            border-top: 1px dashed rgba(255, 153, 0, 0.35);
-            margin: 6px 0 2px;
-            padding-top: 4px;
-            font-size: 0.66em;
-            color: #ffb74d;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-        }
-
-        .yrt-widget {
-            background: radial-gradient(circle at center, rgba(139, 92, 246, 0.14) 0%, rgba(6, 14, 32, 0.95) 100%);
-            border-color: var(--neon-magenta);
-            text-align: center;
-        }
-        .yrt-badge {
-            display: inline-block;
-            background: var(--neon-magenta);
-            color: #ffffff;
-            font-size: 0.62em;
-            font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 4px;
-            margin-bottom: 5px;
-        }
-        .yrt-title {font-size: 0.92em; font-weight: 700; color: #ffffff; margin-bottom: 4px;}
-        .yrt-desc {font-size: 0.74em; color: #bae6fd; margin-bottom: 8px; line-height: 1.35;}
-        .yrt-tel {
-            display: block;
-            font-size: 0.95em;
-            font-weight: 800;
-            color: var(--neon-cyan);
-            text-decoration: none;
-            margin-bottom: 8px;
-            background: rgba(4, 9, 22, 0.8);
-            padding: 6px;
-            border-radius: 6px;
-            border: 1px dashed var(--neon-cyan);
-        }
-        .yrt-buttons {display: grid; grid-template-columns: 1fr 1fr; gap: 6px;}
-        .btn-wa {
-            padding: 7px;
-            background: #22c55e;
-            color: #000;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: 700;
-            font-size: 0.72em;
-        }
-        .btn-call {
-            padding: 7px;
-            background: rgba(255,255,255,0.1);
-            color: #fff;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: 700;
-            font-size: 0.72em;
-            border: 1px solid rgba(255,255,255,0.25);
-        }
-
-        .stats-widget {text-align: center;}
-        .stats-title {font-size: 0.72em; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;}
-        .stats-users {
-            font-family: var(--font-heading);
-            font-size: 1.45em;
-            font-weight: 800;
-            color: var(--neon-cyan);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        /* LEGAL & FOOTER */
-        .legal-box {margin-top: 24px; border-top: 1px solid rgba(0, 240, 255, 0.15); padding-top: 16px;}
-        .legal-title {font-size: 0.88em; font-weight: 700; color: #ffffff; text-align: center; margin-bottom: 10px;}
-        .legal-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px;}
-        .legal-card {background: rgba(8, 16, 34, 0.7); border: 1px solid rgba(0, 240, 255, 0.15); border-radius: 6px;}
-        .legal-card summary {padding: 8px 10px; cursor: pointer; color: var(--neon-cyan); font-weight: 600; font-size: 0.74em;}
-        .legal-card-body {padding: 8px 10px; font-size: 0.72em; color: var(--text-muted); line-height: 1.4;}
-
-        .footer {text-align: center; padding: 18px 12px; font-size: 0.74em; color: #64748b; border-top: 1px solid rgba(0, 240, 255, 0.15); margin-top: 24px;}
-        .footer a {color: var(--neon-cyan); text-decoration: none;}
-
-        .en-text {display: none;}
-        .es-text {display: inline-block;}
-
-        /* BOTÓN FLOTANTE WHATSAPP */
-        .mobile-wa-float {
-            position: fixed;
-            bottom: 16px;
-            right: 16px;
-            background: linear-gradient(135deg, #22c55e, #10b981);
-            color: #ffffff;
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            box-shadow: 0 4px 16px rgba(34, 197, 94, 0.5);
-            z-index: 9999;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-        .mobile-wa-float:hover {transform: scale(1.08);}
-
-        /* RESPONSIVE */
-        @media(max-width: 900px) {
-            .content-grid {grid-template-columns: 1fr;}
-            .sidebar {display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;}
-        }
-        @media(max-width: 640px) {
-            .top-bar {justify-content: center; gap: 8px;}
-            .category-tabs {
-                gap: 4px;
-                padding-bottom: 4px;
-                overflow-x: auto;
-                flex-wrap: nowrap;
-                justify-content: flex-start;
-                scrollbar-width: none;
-            }
-            .category-tabs::-webkit-scrollbar {display: none;}
-            .cat-btn {padding: 4px 8px; font-size: 0.68em; white-space: nowrap;}
-            .products-grid {grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px;}
-            .sidebar {grid-template-columns: 1fr;}
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AhorraTodo Chic — Comparador inteligente: solo las 3 mejores opciones verificadas por costo real, tiempo de entrega y confiabilidad. Amazon, AliExpress, Alibaba, VEVOR, eBay, Temu y más, con enlaces oficiales de afiliado.">
+<title>AhorraTodo Chic | Comparador Inteligente — Solo las 3 Mejores Opciones</title>
+<meta name="theme-color" content="#00f0ff">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--neon-cyan:#00f0ff;--neon-magenta:#ff0055;--neon-purple:#8b5cf6;--gold:#ff9900;--void:#030712;--card:rgba(13,23,44,.88);--border:rgba(0,240,255,.3);--text:#f8fafc;--muted:#cbd5e1;--font:'Inter',system-ui,sans-serif;--head:'Plus Jakarta Sans',system-ui,sans-serif}
+body{font-family:var(--font);background:radial-gradient(circle at 15% 20%,rgba(139,92,246,.16),transparent 45%),radial-gradient(circle at 85% 30%,rgba(0,240,255,.15),transparent 50%),radial-gradient(circle at 50% 90%,rgba(255,0,85,.1),transparent 60%),var(--void);color:var(--text);min-height:100vh;line-height:1.45;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--head)}
+.wrap{max-width:1240px;margin:0 auto;padding:12px 14px 35px}
+.compliance-banner{background:rgba(8,18,38,.96);border-bottom:1px solid rgba(0,240,255,.4);padding:7px 12px;font-size:.78em;color:#bae6fd;text-align:center}
+.compliance-banner strong{color:var(--neon-cyan)}
+.top-bar{max-width:1240px;margin:0 auto;padding:12px 14px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:var(--head);font-weight:800;font-size:1.15em;text-decoration:none;color:#fff}
+.logo span{background:linear-gradient(135deg,var(--neon-cyan),var(--neon-magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lang-btn,.btn{background:rgba(0,240,255,.06);color:var(--neon-cyan);border:1px solid var(--neon-cyan);padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.lang-btn:hover,.btn:hover{background:var(--neon-cyan);color:#000}
+.hero{text-align:center;margin:14px auto 16px;padding:22px 16px;background:radial-gradient(circle,rgba(0,240,255,.09),rgba(10,18,36,.95));border:1px solid rgba(0,240,255,.35);border-radius:12px}
+.hero h1{font-size:clamp(1.5em,3.4vw,2.1em);margin-bottom:8px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);max-width:760px;margin:0 auto 10px}
+.pills{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.pill{font-size:.75em;padding:4px 11px;background:rgba(10,22,45,.75);border:1px solid rgba(0,240,255,.25);border-radius:6px}
+.pill strong{color:var(--neon-cyan)}
+.cardbox{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;backdrop-filter:blur(8px)}
+.cardbox h2{margin-bottom:6px}
+.cardbox .sub{color:var(--muted);font-size:.9em;margin-bottom:12px}
+.search-row{display:grid;grid-template-columns:1fr 200px auto;gap:8px}
+input,select{width:100%;padding:10px 12px;background:rgba(4,9,20,.95);border:1px solid rgba(0,240,255,.35);border-radius:6px;color:#fff;font-family:var(--font);font-size:.95em}
+input:focus,select:focus{outline:none;border-color:var(--neon-cyan);box-shadow:0 0 10px rgba(0,240,255,.35)}
+.btn-main{background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));color:#fff;border:none;padding:10px 20px;border-radius:6px;font-weight:800;cursor:pointer;font-family:var(--font)}
+.btn-main:hover{background:#fff;color:#000}
+.feed-status{font-size:.8em;color:var(--muted);margin-top:10px}
+.feed-status .warn{color:#ffb74d;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.top-card{background:rgba(8,16,34,.92);border:1px solid var(--neon-cyan);border-radius:10px;padding:16px;position:relative}
+.top-card.rank1{border:2px solid var(--gold);box-shadow:0 6px 22px rgba(255,153,0,.25)}
+.rank{position:absolute;top:-11px;left:12px;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));color:#fff;font-weight:800;font-size:.75em;padding:3px 10px;border-radius:20px}
+.rank1 .rank{background:linear-gradient(135deg,var(--gold),#ff5722);color:#000}
+.top-card h3{margin:8px 0 4px}
+.why{color:var(--neon-cyan);font-weight:700;font-size:.85em;margin-bottom:8px}
+.meta{font-size:.8em;color:var(--muted);margin-bottom:4px}
+.meta strong{color:#fff}
+.price{font-family:var(--head);font-size:1.3em;font-weight:800;color:var(--neon-cyan);margin:8px 0}
+.chip{display:inline-block;font-size:.78em;font-weight:700;color:#ffb74d;border:1px dashed #ffb74d;border-radius:6px;padding:5px 9px;margin:8px 0}
+.btn-buy{display:block;text-align:center;margin-top:10px;padding:9px;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));color:#fff;text-decoration:none;border-radius:6px;font-weight:800;font-size:.85em}
+.btn-buy:hover{background:#fff;color:#000}
+.scorebar{height:6px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:8px}
+.scorebar i{display:block;height:100%;background:linear-gradient(90deg,var(--neon-cyan),var(--neon-magenta))}
+.legal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+details{background:rgba(8,16,34,.7);border:1px solid rgba(0,240,255,.15);border-radius:6px}
+summary{padding:9px 11px;cursor:pointer;color:var(--neon-cyan);font-weight:600;font-size:.85em}
+details div{padding:9px 11px;font-size:.8em;color:var(--muted)}
+footer{text-align:center;padding:18px;font-size:.78em;color:#64748b;border-top:1px solid rgba(0,240,255,.15);margin-top:24px}
+footer a{color:var(--neon-cyan)}
+.en-text{display:none}
+.note{font-size:.8em;color:var(--muted)}
+@media(max-width:700px){.search-row{grid-template-columns:1fr}}
+</style>
 </head>
-
 <body>
+<div class="compliance-banner"><strong>⚡ <span class="es-text">PROTOCOLO OFICIAL DE AFILIADOS:</span><span class="en-text">OFFICIAL AFFILIATE DISCLOSURE:</span></strong>
+<span class="es-text">Participamos en programas de afiliados (Amazon Associates, eBay Partner Network, Temu, Impact, Admitad, Travelpayouts/Klook y otros). Si compras a través de nuestros enlaces, ganamos una comisión sin costo adicional para ti. No inventamos precios: si no hay un dato de un feed oficial, te enviamos a ver el precio en vivo en la tienda.</span>
+<span class="en-text">We participate in affiliate programs (Amazon Associates, eBay Partner Network, Temu, Impact, Admitad, Travelpayouts/Klook and others). If you buy through our links, we earn a commission at no extra cost to you. We never invent prices: without an official feed value, we send you to see the live price at the store.</span></div>
 
-<div class="cyber-bg"></div>
-
-<!-- COMPLIANCE BANNER GLOBAL AFILIADOS -->
-<div class="compliance-banner">
-    <strong><span class="es-text">⚡ PROTOCOLO OFICIAL DE AFILIADOS:</span><span class="en-text">⚡ OFFICIAL AFFILIATE DISCLOSURE:</span></strong>
-    <span class="es-text">Como participante de programas de afiliados (Amazon Associates, Tienda Mis Gemelos, Travelpayouts/Klook, Temu, eBay Partner Network, Impact, Admitad y otros), generamos comisiones por compras, viajes y suscripciones elegibles realizadas a través de nuestros enlaces oficiales, sin costo adicional para usted.</span>
-    <span class="en-text">As an affiliate participant (Amazon Associates, Tienda Mis Gemelos, Travelpayouts/Klook, Temu, eBay Partner Network, Impact, Admitad & others), we earn from qualifying purchases, travel bookings and subscriptions through our official links at no extra cost to you.</span>
-</div>
-
-<!-- TOP BAR -->
 <div class="top-bar">
-    <a href="#" class="brand-logo-top" onclick="showMainPage(); return false;">
-        <span class="logo-ahorra">AHORRATODO</span>
-        <span class="logo-chic">CHIC</span>
-    </a>
-    
-    <div class="top-nav-links">
-        <button class="btn-subpage-nav" onclick="showSubpage()">
-            📦 <span class="es-text">Suscripciones Amazon</span><span class="en-text">Amazon Services</span> →
-        </button>
-        
-        <div class="partner-status-badge">
-            <span class="live-dot"></span>
-            <span class="es-text">TERMINAL // <span id="todayDateEs"></span></span>
-            <span class="en-text">TERMINAL // <span id="todayDateEn"></span></span>
-        </div>
-        
-        <button class="lang-btn" onclick="toggleLanguage()">
-            <span class="es-text">🌐 ENGLISH</span>
-            <span class="en-text">🌐 ESPAÑOL</span>
-        </button>
-    </div>
+<a class="logo" href="#">AHORRATODO <span>CHIC</span></a>
+<button class="lang-btn" onclick="toggleLanguage()"><span class="es-text">🌐 ENGLISH</span><span class="en-text">🌐 ESPAÑOL</span></button>
 </div>
 
-<div class="main-wrapper">
-    <!-- HERO COMPACTO -->
-    <div class="hero-section">
-        <div class="hero-brand-title">
-            <span class="brand-ahorra">AHORRATODO</span> <span class="brand-chic">CHIC</span>
-        </div>
-        
-        <div class="hero-badge"><span class="es-text">⚡ DIRECTORIO OFICIAL 2026</span><span class="en-text">⚡ OFFICIAL DIRECTORY 2026</span></div>
-        
-        <h1 class="hero-title">
-            <span class="es-text">Tiendas Oficiales & <span class="accent-green">Afiliados Globales</span></span>
-            <span class="en-text">Official Partner Stores & <span class="accent-green">Global Affiliates</span></span>
-        </h1>
-        <p class="hero-subtitle">
-            <span class="es-text">Acceso directo a las plataformas comerciales y de viajes más importantes del mundo con enlaces y promociones oficiales verificadas.</span>
-            <span class="en-text">Direct access to the world's top shopping and travel platforms with verified official links and promotions.</span>
-        </p>
-        <div class="trust-pills">
-            <div class="trust-pill">🛡️ <strong><span class="es-text">Enlaces Verificados</span><span class="en-text">Verified Links</span></strong></div>
-            <div class="trust-pill">⚡ <strong><span class="es-text">Compras Protegidas</span><span class="en-text">Buyer Protection</span></strong></div>
-            <div class="trust-pill">📦 <strong><span class="es-text">Cobertura Mundial</span><span class="en-text">Worldwide Coverage</span></strong></div>
-        </div>
-    </div>
-
-    <!-- NOTICE BAR COMPACTA -->
-    <div class="notice-bar">
-        <div class="notice-left">
-            <span>🛡️ <span class="es-text">Precios, cupones y ofertas vigentes al acceder a cada portal</span><span class="en-text">Live prices, coupons and deals active on each portal</span></span>
-        </div>
-        <div class="notice-right">
-            <span class="es-text">✓ 1. AMAZON OFICIAL • 2. TIENDA MIS GEMELOS</span>
-            <span class="en-text">✓ 1. AMAZON OFFICIAL • 2. TIENDA MIS GEMELOS</span>
-        </div>
-    </div>
-
-    <!-- MAIN GRID -->
-    <div class="content-grid">
-        <div class="main-content-col">
-            
-            <!-- VISTA 1: PÁGINA PRINCIPAL DE TIENDAS -->
-            <div id="mainCatalogView">
-                <!-- CONTROLS -->
-                <div class="controls-card">
-                    <div class="search-input-wrap">
-                        <span class="search-icon">🔍</span>
-                        <input type="text" class="search-input" id="dealSearch" placeholder="Busca una tienda (ej. amazon, mis gemelos, klook, temu)..." oninput="handleSearch()">
-                    </div>
-
-                    <div class="category-tabs">
-                        <button class="cat-btn active" onclick="selectCat('all', this)"><span class="es-text">🔥 Todas las Tiendas</span><span class="en-text">🔥 All Stores</span></button>
-                        <button class="cat-btn amazon-highlight" onclick="showSubpage()"><span class="es-text">⭐ Suscripciones Amazon</span><span class="en-text">⭐ Amazon Services</span></button>
-                        <button class="cat-btn" onclick="selectCat('viajes', this)"><span class="es-text">✈️ Viajes & Tours</span><span class="en-text">✈️ Travel & Tours</span></button>
-                        <button class="cat-btn" onclick="selectCat('global', this)"><span class="es-text">🌐 Tiendas Globales</span><span class="en-text">🌐 Global Retail</span></button>
-                        <button class="cat-btn" onclick="selectCat('hogar', this)"><span class="es-text">🛏️ Hogar & Seda</span><span class="en-text">🛏️ Home & Silk</span></button>
-                        <button class="cat-btn" onclick="selectCat('moda', this)"><span class="es-text">👟 Calzado & Moda</span><span class="en-text">👟 Footwear & Fashion</span></button>
-                        <button class="cat-btn" onclick="selectCat('belleza', this)"><span class="es-text">👁️ Belleza</span><span class="en-text">👁️ Beauty</span></button>
-                        <button class="cat-btn" onclick="selectCat('herramientas', this)"><span class="es-text">🔧 Maquinaria & Taller</span><span class="en-text">🔧 Tools & Hardware</span></button>
-                    </div>
-                </div>
-
-                <!-- CONTENEDOR DE TIENDAS PRINCIPALES -->
-                <div class="products-grid" id="dealsContainer"></div>
-            </div>
-
-            <!-- VISTA 2: SUBPÁGINA EXCLUSIVA DE SERVICIOS AMAZON -->
-            <div class="subpage-container" id="amazonSubpageView">
-                <div class="subpage-header-box">
-                    <div class="subpage-title-wrap">
-                        <h2>📦 <span class="es-text">Amazon Services & Suscripciones</span><span class="en-text">Amazon Services & Subscriptions</span></h2>
-                        <p><span class="es-text">Organizadas en un solo lugar: Prime Video, Prime con EBT y Amazon Music.</span><span class="en-text">Organized in one place: Prime Video, Prime with EBT and Amazon Music.</span></p>
-                    </div>
-                    <button class="btn-back-main" onclick="showMainPage()">
-                        ← <span class="es-text">Volver a Tiendas Principales</span><span class="en-text">Back to Main Stores</span>
-                    </button>
-                </div>
-
-                <div class="subpage-grid" id="amazonServicesContainer"></div>
-            </div>
-
-        </div>
-
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            
-            <!-- ACCESOS RÁPIDOS A TIENDAS ALIADAS -->
-            <div class="partner-stores-box">
-                <h3 class="partner-stores-title">🌐 <span class="es-text">Accesos Rápidos</span><span class="en-text">Quick Links</span></h3>
-                <div class="partner-stores-list">
-                    
-                    <!-- 1. AMAZON OFICIAL (OPCIÓN #1) -->
-                    <a href="https://www.amazon.com/?tag=ahorratodochi-20" target="_blank" rel="sponsored noopener" class="partner-store-item" style="border-color: #ff9900; background: rgba(255, 153, 0, 0.1);">
-                        <div>
-                            <div class="store-name" style="color: #ff9900;">⭐ 1. Amazon Oficial</div>
-                            <div class="store-tagline"><span class="es-text">Catálogo completo mundial #1</span><span class="en-text">#1 Full global catalog</span></div>
-                        </div>
-                        <span class="store-arrow" style="color: #ff9900;">→</span>
-                    </a>
-
-                    <!-- 2. TIENDA MIS GEMELOS (OPCIÓN #2) -->
-                    <a href="https://muse.ai/s/pagina-web-de-la-tienda-mis-gemelos-xhn6xxxbxw4o1fv/2IoKTO2Ir-BNgAi8ndKcXUbN7aoaJcIITHjNSZ85guU" target="_blank" rel="sponsored noopener" class="partner-store-item" style="border-color: var(--neon-cyan); background: rgba(0, 240, 255, 0.1);">
-                        <div>
-                            <div class="store-name" style="color: var(--neon-cyan);">🛍️ 2. Tienda Mis Gemelos</div>
-                            <div class="store-tagline"><span class="es-text">Portal oficial y catálogo exclusivo</span><span class="en-text">Official store & exclusive deals</span></div>
-                        </div>
-                        <span class="store-arrow" style="color: var(--neon-cyan);">→</span>
-                    </a>
-
-                    <!-- RESTO DE TIENDAS GLOBALES -->
-                    <a href="https://klook.tpx.lt/LKyeG1Fo" target="_blank" rel="sponsored noopener" class="partner-store-item">
-                        <div>
-                            <div class="store-name">✈️ Klook Viajes</div>
-                            <div class="store-tagline"><span class="es-text">Hoteles, tours y atracciones</span><span class="en-text">Hotels, tours & attractions</span></div>
-                        </div>
-                        <span class="store-arrow">→</span>
-                    </a>
-
-                    <a href="https://temu.to/k/p3t3h4hf35v" target="_blank" rel="sponsored noopener" class="partner-store-item">
-                        <div>
-                            <div class="store-name" style="color: #ff9800;">🧡 Temu Oficial</div>
-                            <div class="store-tagline"><span class="es-text">Súper ofertas y cupones</span><span class="en-text">Hot deals & coupons</span></div>
-                        </div>
-                        <span class="store-arrow">→</span>
-                    </a>
-
-                    <a href="https://www.ebay.com/?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339158162&customid=AhorraTodoChic&toolid=10001&mkevt=1" target="_blank" rel="sponsored noopener" class="partner-store-item">
-                        <div>
-                            <div class="store-name">🏷️ eBay Oficial</div>
-                            <div class="store-tagline"><span class="es-text">Subastas y marketplace</span><span class="en-text">Auctions & marketplace</span></div>
-                        </div>
-                        <span class="store-arrow">→</span>
-                    </a>
-
-                    <a href="https://rzekl.com/g/1e8d114494aacdd4579716525dc3e8/" target="_blank" rel="sponsored noopener" class="partner-store-item">
-                        <div>
-                            <div class="store-name">🛍️ AliExpress</div>
-                            <div class="store-tagline"><span class="es-text">Precios de fábrica</span><span class="en-text">Factory direct</span></div>
-                        </div>
-                        <span class="store-arrow">→</span>
-                    </a>
-
-                    <a href="https://rzekl.com/g/pm1aev55claacdd45797219aa26f6f/" target="_blank" rel="sponsored noopener" class="partner-store-item">
-                        <div>
-                            <div class="store-name">📦 Alibaba</div>
-                            <div class="store-tagline"><span class="es-text">Compras al por mayor</span><span class="en-text">Wholesale & bulk</span></div>
-                        </div>
-                        <span class="store-arrow">→</span>
-                    </a>
-
-                    <a href="https://vevorca.pxf.io/2R6B7O" target="_blank" rel="sponsored noopener" class="partner-store-item">
-                        <div>
-                            <div class="store-name">🔧 VEVOR CA</div>
-                            <div class="store-tagline"><span class="es-text">Equipos industriales</span><span class="en-text">Tough machinery</span></div>
-                        </div>
-                        <span class="store-arrow">→</span>
-                    </a>
-
-                    <a href="https://promeed.sjv.io/oNKaMe" target="_blank" rel="sponsored noopener" class="partner-store-item">
-                        <div>
-                            <div class="store-name">🛏️ Promeed Silk</div>
-                            <div class="store-tagline"><span class="es-text">Seda Mulberry 100% pura</span><span class="en-text">100% Pure Mulberry silk</span></div>
-                        </div>
-                        <span class="store-arrow">→</span>
-                    </a>
-
-                    <a href="https://hkbrightstartlimited.sjv.io/WOeP5O" target="_blank" rel="sponsored noopener" class="partner-store-item">
-                        <div>
-                            <div class="store-name">🏠 FliKEZE</div>
-                            <div class="store-tagline"><span class="es-text">Accesorios y hogar inteligente</span><span class="en-text">Smart home accessories</span></div>
-                        </div>
-                        <span class="store-arrow">→</span>
-                    </a>
-
-                    <a href="https://jinyuinternationaltradingcolimited.sjv.io/5k1eAb" target="_blank" rel="sponsored noopener" class="partner-store-item">
-                        <div>
-                            <div class="store-name">👡 Fitory Footwear</div>
-                            <div class="store-tagline"><span class="es-text">Calzado ergonómico</span><span class="en-text">Comfort sandals</span></div>
-                        </div>
-                        <span class="store-arrow">→</span>
-                    </a>
-
-                    <a href="https://jingjiangzhizaoeyewearindustryshenzhencoltd.sjv.io/enaa7Q" target="_blank" rel="sponsored noopener" class="partner-store-item">
-                        <div>
-                            <div class="store-name">👁️ WooEye Contacts</div>
-                            <div class="store-tagline"><span class="es-text">Lentes cosméticos de color</span><span class="en-text">Color contact lenses</span></div>
-                        </div>
-                        <span class="store-arrow">→</span>
-                    </a>
-
-                    <!-- SECCIÓN FINAL: SERVICIOS Y SUSCRIPCIONES AMAZON PASADOS PARA LO ÚLTIMO -->
-                    <div class="sidebar-section-divider">
-                        <span class="es-text">📦 SERVICIOS & SUSCRIPCIONES:</span>
-                        <span class="en-text">📦 SUBSCRIPTION SERVICES:</span>
-                    </div>
-
-                    <a href="https://link.amazon/B0iARAsyg" target="_blank" rel="sponsored noopener" class="partner-store-item">
-                        <div>
-                            <div class="store-name" style="color: #38bdf8;">💳 Prime con EBT / SNAP</div>
-                            <div class="store-tagline"><span class="es-text">50% desc. en membresía Prime</span><span class="en-text">50% off Prime membership</span></div>
-                        </div>
-                        <span class="store-arrow">→</span>
-                    </a>
-
-                    <a href="https://link.amazon/B05E3UAdD" target="_blank" rel="sponsored noopener" class="partner-store-item">
-                        <div>
-                            <div class="store-name" style="color: #38bdf8;">🎬 Prime Video</div>
-                            <div class="store-tagline"><span class="es-text">Películas, series y Originals</span><span class="en-text">Movies, series & Originals</span></div>
-                        </div>
-                        <span class="store-arrow">→</span>
-                    </a>
-
-                    <a href="https://link.amazon/A02OYdgFc" target="_blank" rel="sponsored noopener" class="partner-store-item">
-                        <div>
-                            <div class="store-name" style="color: #38bdf8;">🎧 Amazon Music</div>
-                            <div class="store-tagline"><span class="es-text">Streaming & podcasts sin anuncios</span><span class="en-text">Ad-free streaming & podcasts</span></div>
-                        </div>
-                        <span class="store-arrow">→</span>
-                    </a>
-
-                </div>
-            </div>
-
-            <!-- YRT SOLUTIONS -->
-            <div class="yrt-widget">
-                <span class="yrt-badge">⭐ Patrocinador Oficial</span>
-                <h3 class="yrt-title">❄️ YRT Solutions LLC</h3>
-                <p class="yrt-desc">
-                    <span class="es-text">Servicio de Aire Acondicionado en Miami y Sur de Florida 24/7.</span>
-                    <span class="en-text">AC Installation & Repair in Miami & South Florida 24/7.</span>
-                </p>
-                <a href="tel:+13054911906" class="yrt-tel">📞 305-491-1906</a>
-                <div class="yrt-buttons">
-                    <a href="https://wa.me/13054911906?text=Hola%20YRT%20Solutions,%20necesito%20una%20cotizacion%20de%20aire%20acondicionado" target="_blank" class="btn-wa">WhatsApp</a>
-                    <a href="tel:+13054911906" class="btn-call">Llamar</a>
-                </div>
-            </div>
-
-            <!-- ACTIVIDAD RADAR -->
-            <div class="stats-widget">
-                <div class="stats-title"><span class="es-text">Actividad en Vivo</span><span class="en-text">Live Activity</span></div>
-                <div class="stats-users">
-                    <span class="live-dot"></span>
-                    <span id="activeUsers">26</span>
-                </div>
-                <div style="font-size: 0.74em; color: var(--text-muted); margin-top: 4px;">
-                    <span class="es-text">visitando tiendas aliadas en tiempo real</span>
-                    <span class="en-text">browsing partner stores right now</span>
-                </div>
-            </div>
-        </aside>
-    </div>
-
-    <!-- SECCIÓN LEGAL -->
-    <div class="legal-box" id="legal">
-        <h3 class="legal-title"><span class="es-text">Información Legal & Transparencia</span><span class="en-text">Legal Disclosures & Transparency</span></h3>
-        <div class="legal-grid">
-            <details class="legal-card">
-                <summary><span class="es-text">📦 Divulgación de Afiliados (FTC)</span><span class="en-text">📦 Affiliate Disclosure (FTC)</span></summary>
-                <div class="legal-card-body">
-                    <span class="es-text">AhorraTodo Chic participa en el Programa de Afiliados de Amazon Services LLC (incluyendo Prime Access EBT, Prime Video y Amazon Music), Tienda Mis Gemelos, Travelpayouts, Temu Affiliate Program, eBay Partner Network y en redes globales como Impact y Admitad. Recibimos comisiones por compras, reservas de viajes y suscripciones referidas a través de nuestros enlaces oficiales sin costo adicional para usted. Cumplimiento FTC 16 CFR 255.</span>
-                    <span class="en-text">SaveEverything Chic participates in Amazon Services LLC Associates Program (including Prime Access EBT, Prime Video & Amazon Music), Tienda Mis Gemelos, Travelpayouts, Temu Affiliate Program, eBay Partner Network and global networks (Impact, Admitad). We earn referral fees at zero extra cost to you. Fully compliant with FTC 16 CFR 255.</span>
-                </div>
-            </details>
-            <details class="legal-card">
-                <summary><span class="es-text">🛡️ Descargo de Responsabilidad</span><span class="en-text">🛡️ Disclaimer</span></summary>
-                <div class="legal-card-body">
-                    <span class="es-text">No somos tienda directa ni procesamos pagos. Los pedidos, reservas de viajes, suscripciones, envíos, garantías y cancelaciones son gestionados exclusivamente por las plataformas oficiales (Amazon, Tienda Mis Gemelos, Klook, Travelpayouts, Temu, eBay, AliExpress, Alibaba, VEVOR, Fitory, WooEye, Promeed, FliKEZE) bajo sus propios términos.</span>
-                    <span class="en-text">We are not a direct retailer. All orders, travel bookings, subscriptions, payments, shipping and guarantees are handled exclusively by official partner platforms.</span>
-                </div>
-            </details>
-            <details class="legal-card">
-                <summary><span class="es-text">🔒 Privacidad y Cookies</span><span class="en-text">🔒 Privacy & Cookies</span></summary>
-                <div class="legal-card-body">
-                    <span class="es-text">No recopilamos ni vendemos información personal. Solo se almacena localmente tu preferencia de idioma. Cumplimiento GDPR / CCPA.</span>
-                    <span class="en-text">We do not sell personal data. Only your language preference is saved locally. GDPR / CCPA compliant.</span>
-                </div>
-            </details>
-            <details class="legal-card">
-                <summary><span class="es-text">📍 Contacto & Soporte</span><span class="en-text">📍 Contact & Support</span></summary>
-                <div class="legal-card-body">
-                    <span class="es-text">AhorraTodo Chic • Miami, Florida, USA.<br>Email: ahorratodochic@gmail.com<br>WhatsApp: +1 (305) 491-1906</span>
-                    <span class="en-text">SaveEverything Chic • Miami, Florida, USA.<br>Email: ahorratodochic@gmail.com<br>WhatsApp: +1 (305) 491-1906</span>
-                </div>
-            </details>
-        </div>
-    </div>
+<div class="wrap">
+<section class="hero">
+<h1><span class="es-text">Comparador inteligente — solo las <em>3 mejores opciones</em> verificadas</span><span class="en-text">Smart comparator — only the <em>top 3 verified</em> options</span></h1>
+<p><span class="es-text">Comprar en línea se volvió un caos: el mismo producto en Amazon, TikTok Shop, Temu, Shein, AliExpress y tiendas locales, cada uno con un precio, un envío y un tiempo distinto. Aquí no verás miles de resultados. Buscas un producto y te mostramos únicamente las 3 mejores opciones, rankeadas por <strong>costo real (precio + envío) + tiempo de entrega + confiabilidad</strong>, por nichos: repuestos, herramientas, belleza, hogar, moda y más.</span><span class="en-text">Online shopping became chaos: the same product across dozens of stores, each with a different price, shipping cost and delivery time. Here you will not see thousands of results. Search a product and we show only the top 3 options, ranked by <strong>real cost (price + shipping) + delivery time + reliability</strong>, by niche.</span></p>
+<div class="pills">
+<span class="pill">🏆 <strong><span class="es-text">Solo top 3</span><span class="en-text">Top 3 only</span></strong></span>
+<span class="pill">💰 <strong><span class="es-text">Costo real: precio + envío</span><span class="en-text">Real cost: price + shipping</span></strong></span>
+<span class="pill">🚚 <strong><span class="es-text">Tiempo de entrega</span><span class="en-text">Delivery time</span></strong></span>
+<span class="pill">🛡️ <strong><span class="es-text">Confiabilidad verificada</span><span class="en-text">Verified reliability</span></strong></span>
+<span class="pill">🔗 <strong><span class="es-text">Enlaces oficiales de afiliado</span><span class="en-text">Official affiliate links</span></strong></span>
 </div>
+</section>
 
-<footer class="footer">
-    <p>© <span id="yearCopy"></span> AhorraTodo Chic (SaveEverything Chic). Miami, FL. <span class="es-text">Todos los derechos reservados.</span><span class="en-text">All rights reserved.</span></p>
-</footer>
+<section class="cardbox" id="comparador">
+<h2>🔍 <span class="es-text">Buscador inteligente</span><span class="en-text">Smart search</span></h2>
+<p class="sub"><span class="es-text">Escribe el producto, elige el nicho y pulsa Comparar. Cada botón “Ver oferta” sale a la tienda a través de nuestro enlace oficial de afiliado de esa tienda.</span><span class="en-text">Type the product, pick the niche and press Compare. Every “See deal” button goes to the store through our official affiliate link for that store.</span></p>
+<div class="search-row">
+<input type="text" id="q" placeholder="Ej. taladro inalámbrico, repuesto, lentes de color…" onkeydown="if(event.key==='Enter')comparar()">
+<select id="nicho">
+<option value="todos">Todos los nichos</option>
+<option value="repuestos">🔩 Repuestos</option>
+<option value="herramientas">🔧 Herramientas</option>
+<option value="belleza">💄 Belleza</option>
+<option value="hogar">🏠 Hogar</option>
+<option value="moda">👟 Moda</option>
+<option value="viajes">✈️ Viajes</option>
+<option value="suscripciones">📦 Suscripciones / Streaming</option>
+<option value="global">🌐 Global</option>
+</select>
+<button class="btn-main" onclick="comparar()"><span class="es-text">Comparar →</span><span class="en-text">Compare →</span></button>
+</div>
+<div class="feed-status" id="feedStatus">Cargando estado del feed de ofertas…</div>
+<div class="grid3" id="resultados"></div>
+<p class="note" style="margin-top:12px"><span class="es-text">Los tiempos de entrega mostrados son rangos típicos estimados de cada tienda, no promesas. El precio y la disponibilidad definitivos son los de la tienda al momento de entrar, y pueden cambiar.</span><span class="en-text">Delivery times are typical estimated ranges from each store, not promises. Final price and availability are the store's at the moment you enter, and may change.</span></p>
+</section>
 
-<!-- BOTÓN FLOTANTE WHATSAPP COMPACTO -->
-<a href="https://wa.me/13054911906?text=Hola%20AhorraTodo%20Chic,%20tengo%20una%20pregunta%20sobre%20las%20tiendas" target="_blank" rel="noopener noreferrer" class="mobile-wa-float" title="Contactar por WhatsApp">
-    💬
-</a>
+<section class="cardbox">
+<h2 style="text-align:center;margin-bottom:12px">⚖️ <span class="es-text">Información legal y transparencia</span><span class="en-text">Legal &amp; transparency</span></h2>
+<div class="legal-grid">
+<details open><summary>📦 Divulgación de afiliados (FTC)</summary><div>AhorraTodo Chic participa en el Programa de Afiliados de Amazon Services LLC (incluyendo Prime Access EBT, Prime Video y Amazon Music), Tienda Mis Gemelos, Travelpayouts/Klook, Temu Affiliate Program, eBay Partner Network y redes globales como Impact y Admitad. Recibimos comisiones por compras, reservas y suscripciones realizadas a través de nuestros enlaces oficiales, sin costo adicional para ti. Cumplimiento FTC 16 CFR 255. Todos los botones “Ver oferta” de los resultados del comparador son enlaces de afiliado. Las tiendas aliadas no se muestran como directorio: funcionan como fuentes internas del comparador, que busca dentro de ellas y muestra solo las 3 mejores opciones.</div></details>
+<details><summary>💲 Precios reales, sin inventos</summary><div>No inventamos precios. Los precios que se muestran provienen únicamente de feeds o APIs oficiales de afiliado de cada tienda, con su fecha de actualización visible. Si no hay un dato de un feed oficial para un producto, NO mostramos un precio estimado como si fuera real: te enviamos a ver el precio en vivo en la tienda oficial. Los precios y la disponibilidad son los de la tienda al momento de entrar y pueden cambiar en cualquier momento.</div></details>
+<details><summary>🔄 Actualización de datos</summary><div>El catálogo de ofertas se actualiza a diario desde fuentes oficiales permitidas, y al buscar también se puede consultar el precio en tiempo real en la tienda. Cada resultado muestra cuándo se actualizó su dato; si un feed tiene más de 24 horas, lo avisamos en el buscador.</div></details>
+<details><summary>🛡️ Descargo de responsabilidad</summary><div>No somos una tienda directa ni procesamos pagos. Pedidos, envíos, garantías, devoluciones y cancelaciones los gestiona exclusivamente cada plataforma oficial bajo sus propios términos. Los tiempos de entrega son rangos típicos estimados de cada tienda, no promesas de AhorraTodo Chic.</div></details>
+<details><summary>🔒 Privacidad</summary><div>No recopilamos ni vendemos información personal. Solo se guarda localmente tu preferencia de idioma. Cumplimiento GDPR / CCPA.</div></details>
+<details><summary>📍 Contacto</summary><div>AhorraTodo Chic • Miami, Florida, USA.<br>Email: ahorratodochic@gmail.com</div></details>
+</div>
+</section>
+</div>
+<footer>© <span id="yr"></span> AhorraTodo Chic • Miami, FL • <a href="mailto:ahorratodochic@gmail.com">ahorratodochic@gmail.com</a></footer>
 
 <script>
-let currentLang = 'es';
-let activeCategory = 'all';
+/* ============ MOTOR DEL COMPARADOR INTELIGENTE ============
+   Regla de oro: NUNCA se inventa un precio. Si una oferta no trae
+   precio+envío de un feed oficial, se muestra el chip
+   "Precio en vivo en la tienda oficial" y el ranking usa
+   entrega + confiabilidad. */
+let currentLang='es';
 
-/* ================= 1. TIENDAS PRINCIPALES ================= */
-const MAIN_STORES_DATABASE = [
-    {
-        id: "store-amazon-global",
-        cat: "global",
-        hub: "AMAZON OFICIAL #1",
-        featured: "amazon",
-        name_es: "Amazon.com - Catálogo Global Oficial & Ofertas",
-        name_en: "Amazon.com - Official Global Store & Daily Deals",
-        desc_es: "Portal principal de compras con millones de productos, garantía de la A a la Z, envíos Prime y las mejores ofertas del mundo.",
-        desc_en: "Main shopping portal featuring millions of products, A-to-Z guarantee, fast Prime shipping and daily worldwide deals.",
-        img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80",
-        badge_es: "⭐ Opción #1",
-        badge_en: "⭐ Choice #1",
-        feature_es: "Garantía de la A a la Z • Envío Prime",
-        feature_en: "A-to-Z Shield • Prime Delivery",
-        url: "https://www.amazon.com/?tag=ahorratodochi-20"
-    },
-    {
-        id: "store-mis-gemelos",
-        cat: "global",
-        hub: "MIS GEMELOS #2",
-        featured: "gemelos",
-        name_es: "Tienda Mis Gemelos - Catálogo Oficial & Ofertas",
-        name_en: "Tienda Mis Gemelos - Official Store & Exclusive Deals",
-        desc_es: "Acceso directo a la tienda en línea oficial de Mis Gemelos con promociones destacadas, productos seleccionados y atención garantizada.",
-        desc_en: "Direct access to the official Mis Gemelos online store featuring top picks, special promotions, and verified quality.",
-        img: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=600&q=80",
-        badge_es: "⭐ Opción #2",
-        badge_en: "⭐ Choice #2",
-        feature_es: "Tienda Oficial • Acceso Exclusivo",
-        feature_en: "Official Store • Exclusive Access",
-        url: "https://muse.ai/s/pagina-web-de-la-tienda-mis-gemelos-xhn6xxxbxw4o1fv/2IoKTO2Ir-BNgAi8ndKcXUbN7aoaJcIITHjNSZ85guU"
-    },
-    {
-        id: "store-travelpayouts-klook",
-        cat: "viajes",
-        hub: "TRAVELPAYOUTS / KLOOK",
-        name_es: "Klook Travel - Hoteles, Atracciones, Tours & Experiencias",
-        name_en: "Klook Travel - Hotels, Top Attractions, Tours & Activities",
-        desc_es: "Reserva entradas a parques temáticos, tours mundiales, hoteles, trenes y traslados con los mejores precios y confirmación inmediata.",
-        desc_en: "Book attraction tickets, world tours, hotels, high-speed rail and airport transfers at the best rates with instant confirmation.",
-        img: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80",
-        badge_es: "Viajes & Tours",
-        badge_en: "Travel & Tours",
-        feature_es: "Mejor Precio • Confirmación Inmediata",
-        feature_en: "Best Price Guarantee • Instant Booking",
-        url: "https://klook.tpx.lt/LKyeG1Fo"
-    },
-    {
-        id: "store-temu-official",
-        cat: "global",
-        hub: "TEMU OFICIAL",
-        name_es: "Temu - Millones de Ofertas, Moda, Hogar & Tecnología",
-        name_en: "Temu - Shop Like a Billionaire, Huge Savings & Top Deals",
-        desc_es: "Explora miles de productos a precios increíbles con cupones exclusivos de bienvenida, envíos rápidos y ofertas relámpago todos los días.",
-        desc_en: "Explore thousands of products at unbeatable factory prices with welcome coupon bundles, fast shipping and daily flash sales.",
-        img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=600&q=80",
-        badge_es: "Súper Precios",
-        badge_en: "Mega Savings",
-        feature_es: "Cupones de Bienvenida • Envíos Protegidos",
-        feature_en: "Welcome Coupons • Buyer Protection",
-        url: "https://temu.to/k/p3t3h4hf35v"
-    },
-    {
-        id: "store-ebay-official",
-        cat: "global",
-        hub: "EBAY OFICIAL",
-        name_es: "eBay - Marketplace Global, Subastas & Ofertas Exclusivas",
-        name_en: "eBay - Global Marketplace, Auctions & Top Deals",
-        desc_es: "Subastas y compras verificadas en electrónica, moda, motor, coleccionables y ofertas con garantía de devolución de eBay.",
-        desc_en: "Auctions & verified purchases in tech, fashion, auto, collectibles and top daily deals with eBay Money Back Guarantee.",
-        img: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=600&q=80",
-        badge_es: "Marketplace",
-        badge_en: "Marketplace",
-        feature_es: "Garantía al Cliente eBay • Subastas",
-        feature_en: "eBay Guarantee • Auctions & Deals",
-        url: "https://www.ebay.com/?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339158162&customid=AhorraTodoChic&toolid=10001&mkevt=1"
-    },
-    {
-        id: "store-promeed",
-        cat: "hogar",
-        hub: "PROMEED",
-        name_es: "Promeed Silk - Ropa de Cama y Accesorios de Seda 100% Pura",
-        name_en: "Promeed Silk - 100% Pure Mulberry Silk Bedding & Loungewear",
-        desc_es: "Fundas de almohada, sábanas y pijamas de seda Mulberry grado 6A. Protege la piel, reduce arrugas y cuida el cabello al dormir.",
-        desc_en: "Grade 6A Mulberry silk pillowcases, bedding and loungewear. Anti-aging, skin-friendly, and hair-protecting luxury.",
-        img: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=80",
-        badge_es: "Seda Pura",
-        badge_en: "Pure Silk",
-        feature_es: "100% Seda Mulberry • Grado 6A",
-        feature_en: "100% Mulberry Silk • Grade 6A",
-        url: "https://promeed.sjv.io/oNKaMe"
-    },
-    {
-        id: "store-flikeze",
-        cat: "hogar",
-        hub: "FLIKEZE",
-        name_es: "FliKEZE - Innovación, Organización y Accesorios para el Hogar",
-        name_en: "FliKEZE - Smart Living & Ergonomic Home Solutions",
-        desc_es: "Artículos ergonómicos y gadgets para el hogar y la oficina diseñados para simplificar la vida diaria con máxima calidad y estilo.",
-        desc_en: "Smart ergonomic accessories and innovative home products crafted to enhance everyday comfort and living spaces.",
-        img: "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=600&q=80",
-        badge_es: "Hogar Inteligente",
-        badge_en: "Smart Home",
-        feature_es: "Diseño ergonómico • Calidad premium",
-        feature_en: "Ergonomic Design • Premium Quality",
-        url: "https://hkbrightstartlimited.sjv.io/WOeP5O"
-    },
-    {
-        id: "store-aliexpress",
-        cat: "global",
-        hub: "ALIEXPRESS",
-        name_es: "AliExpress Oficial - Millones de Productos a Precios de Fábrica",
-        name_en: "AliExpress Official - Direct Factory Deals & Super Value",
-        desc_es: "Electrónica, repuestos, moda, accesorios y herramientas con súper descuentos, cupones de bienvenida y envíos directos internacionales.",
-        desc_en: "Electronics, automotive parts, clothing and tools with mega discounts, global shipping and buyer protection.",
-        img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80",
-        badge_es: "Super Ofertas",
-        badge_en: "Super Deals",
-        feature_es: "Precios de fábrica • Cupones globales",
-        feature_en: "Factory Direct • Global Coupons",
-        url: "https://rzekl.com/g/1e8d114494aacdd4579716525dc3e8/"
-    },
-    {
-        id: "store-alibaba",
-        cat: "global",
-        hub: "ALIBABA",
-        name_es: "Alibaba.com - Portal Mayorista B2B y Fabricantes Directos",
-        name_en: "Alibaba.com - Global B2B Wholesale & Manufacturer Hub",
-        desc_es: "La plataforma líder de comercio al por mayor. Importa productos, maquinaria y materias primas directamente de fabricantes certificados.",
-        desc_en: "Leading B2B wholesale platform. Source manufactured goods, machinery and supplies directly from certified suppliers.",
-        img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80",
-        badge_es: "Mayorista B2B",
-        badge_en: "B2B Wholesale",
-        feature_es: "Precios por volumen • Trade Assurance",
-        feature_en: "Bulk Pricing • Trade Assurance",
-        url: "https://rzekl.com/g/pm1aev55claacdd45797219aa26f6f/"
-    },
-    {
-        id: "store-vevor",
-        cat: "herramientas",
-        hub: "VEVOR CA",
-        name_es: "VEVOR CA - Maquinaria, Equipos de Taller y Herramientas Robustas",
-        name_en: "VEVOR CA - Tough Equipment & Industrial Tools at Best Prices",
-        desc_es: "Especialistas en herramientas eléctricas, refrigeración, gastronomía, soldadoras, tornos y equipos pesados con máxima calidad.",
-        desc_en: "Tough tools, industrial equipment, refrigeration, kitchen gear, and welding machines at unbeatable value.",
-        img: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
-        badge_es: "Uso Rudo",
-        badge_en: "Tough Tools",
-        feature_es: "Calidad industrial • Garantía VEVOR",
-        feature_en: "Industrial Quality • VEVOR Guarantee",
-        url: "https://vevorca.pxf.io/2R6B7O"
-    },
-    {
-        id: "store-fitory",
-        cat: "moda",
-        hub: "FITORY",
-        name_es: "Fitory Footwear - Sandalias Ergonómicas y Calzado Ultra Cómodo",
-        name_en: "Fitory Footwear - Ergonomic Comfort Slides & Sandals",
-        desc_es: "Pantuflas y sandalias con soporte para el arco plantar, suelas acolchadas y materiales duraderos para descansar los pies todo el día.",
-        desc_en: "Arch support slide sandals and casual comfort footwear designed for all-day relaxation and support.",
-        img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=600&q=80",
-        badge_es: "Ergonómico",
-        badge_en: "Ergonomic",
-        feature_es: "Soporte de arco • Suela suave",
-        feature_en: "Arch Support • Soft Cushioning",
-        url: "https://jinyuinternationaltradingcolimited.sjv.io/5k1eAb"
-    },
-    {
-        id: "store-wooeye",
-        cat: "belleza",
-        hub: "WOOEYE",
-        name_es: "WOOEYE - Lentes de Contacto Cosméticos de Color de Alta Calidad",
-        name_en: "WOOEYE - Premium Cosmetic Colored Contact Lenses",
-        desc_es: "Lentillas cosméticas seguras, naturales y de cosplay, de alta hidratación, transpirables y certificadas para transformar tu mirada.",
-        desc_en: "Natural and cosplay colored contact lenses. Certified, breathable and moisturizing to enhance your eyes.",
-        img: "https://images.unsplash.com/photo-1516914943479-89db7d9ae7f2?auto=format&fit=crop&w=600&q=80",
-        badge_es: "Cosmético",
-        badge_en: "Cosmetic",
-        feature_es: "Certificados • Alta hidratación",
-        feature_en: "Certified Safe • High Moisture",
-        url: "https://jingjiangzhizaoeyewearindustryshenzhencoltd.sjv.io/enaa7Q"
-    }
-];
+/* Tiendas: enlaces de afiliado EXACTOS del sitio original.
+   confiabilidad = índice editorial 0-100.
+   entrega = rango típico ESTIMADO de la tienda (texto) + días típicos (número, solo para rankear). */
+const TIENDAS={
+ amazon:   {nombre:"Amazon",     confiabilidad:98, entregaTexto:"1-5 días",   entregaDias:3,  url:"https://www.amazon.com/?tag=ahorratodochi-20", busqueda:q=>"https://www.amazon.com/s?k="+encodeURIComponent(q)+"&tag=ahorratodochi-20", desc:"Catálogo global, garantía A a la Z y envío Prime."},
+ gemelos:  {nombre:"Tienda Mis Gemelos", confiabilidad:90, entregaTexto:"3-7 días", entregaDias:5, url:"https://muse.ai/s/pagina-web-de-la-tienda-mis-gemelos-xhn6xxxbxw4o1fv/2IoKTO2Ir-BNgAi8ndKcXUbN7aoaJcIITHjNSZ85guU", desc:"Tienda oficial con catálogo exclusivo."},
+ klook:    {nombre:"Klook Viajes", confiabilidad:93, entregaTexto:"Confirmación inmediata", entregaDias:0, url:"https://klook.tpx.lt/LKyeG1Fo", desc:"Hoteles, tours, atracciones y traslados."},
+ temu:     {nombre:"Temu",       confiabilidad:85, entregaTexto:"5-12 días",  entregaDias:8,  url:"https://temu.to/k/p3t3h4hf35v", desc:"Ofertas y cupones en millones de productos."},
+ ebay:     {nombre:"eBay",       confiabilidad:94, entregaTexto:"3-10 días",  entregaDias:6,  url:"https://www.ebay.com/?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339158162&customid=AhorraTodoChic&toolid=10001&mkevt=1", busqueda:q=>"https://www.ebay.com/?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339158162&customid=AhorraTodoChic&toolid=10001&mkevt=1&_nkw="+encodeURIComponent(q), desc:"Marketplace global, subastas y garantía eBay."},
+ aliexpress:{nombre:"AliExpress", confiabilidad:88, entregaTexto:"7-15 días", entregaDias:11, url:"https://rzekl.com/g/1e8d114494aacdd4579716525dc3e8/", desc:"Precios de fábrica y protección al comprador."},
+ alibaba:  {nombre:"Alibaba",    confiabilidad:90, entregaTexto:"10-25 días", entregaDias:17, url:"https://rzekl.com/g/pm1aev55claacdd45797219aa26f6f/", desc:"Mayorista B2B y fabricantes directos, Trade Assurance."},
+ vevor:    {nombre:"VEVOR",      confiabilidad:90, entregaTexto:"3-7 días",   entregaDias:5,  url:"https://vevorca.pxf.io/2R6B7O", desc:"Maquinaria, taller y herramientas robustas."},
+ promeed:  {nombre:"Promeed Silk", confiabilidad:88, entregaTexto:"5-10 días", entregaDias:7, url:"https://promeed.sjv.io/oNKaMe", desc:"Seda Mulberry 100% pura, grado 6A."},
+ flikeze:  {nombre:"FliKEZE",    confiabilidad:84, entregaTexto:"5-12 días",  entregaDias:8,  url:"https://hkbrightstartlimited.sjv.io/WOeP5O", desc:"Hogar inteligente y accesorios ergonómicos."},
+ fitory:   {nombre:"Fitory Footwear", confiabilidad:84, entregaTexto:"5-12 días", entregaDias:8, url:"https://jinyuinternationaltradingcolimited.sjv.io/5k1eAb", desc:"Calzado ergonómico y sandalias cómodas."},
+ wooeye:   {nombre:"WooEye Contacts", confiabilidad:82, entregaTexto:"7-14 días", entregaDias:10, url:"https://jingjiangzhizaoeyewearindustryshenzhencoltd.sjv.io/enaa7Q", desc:"Lentes de contacto cosméticos de color certificados."},
+ /* Fuentes INTERNAS opcionales (no se muestran como tarjetas): solo aparecen como resultado
+    del comparador cuando la búsqueda es de suscripciones / streaming. */
+ primevideo:{nombre:"Prime Video", confiabilidad:96, entregaTexto:"Activación inmediata", entregaDias:0, url:"https://link.amazon/B05E3UAdD", desc:"Películas, series y Amazon Originals."},
+ primeebt: {nombre:"Prime con EBT / SNAP", confiabilidad:96, entregaTexto:"Activación inmediata", entregaDias:0, url:"https://link.amazon/B0iARAsyg", desc:"Prime al 50% con EBT/Medicaid."},
+ amazonmusic:{nombre:"Amazon Music", confiabilidad:95, entregaTexto:"Activación inmediata", entregaDias:0, url:"https://link.amazon/A02OYdgFc", desc:"Streaming y podcasts sin anuncios."}
+};
 
-/* ================= 2. SUBPÁGINA EXCLUSIVA DE SUSCRIPCIONES ================= */
-const AMAZON_SUBPAGE_SERVICES = [
-    {
-        id: "sub-prime-video",
-        hub: "PRIME VIDEO",
-        name_es: "Prime Video - Películas, Series Exclusivas & Deportes",
-        name_en: "Prime Video - Movies, Originals & Live Sports",
-        desc_es: "Accede a miles de películas taquilleras, series galardonadas de Amazon Originals, canales en vivo y deportes con calidad 4K HDR.",
-        desc_en: "Watch thousands of blockbuster movies, award-winning Amazon Originals, live TV channels, and sports in stunning 4K HDR.",
-        img: "https://m.media-amazon.com/images/G/01/digital/video/acquisition/amazon_video_light_on_dark.png",
-        badge_es: "Streaming 4K HDR",
-        badge_en: "4K HDR Streaming",
-        feature_es: "Series Originals • Canales en Vivo",
-        feature_en: "Amazon Originals • Live Channels",
-        url: "https://link.amazon/B05E3UAdD"
-    },
-    {
-        id: "sub-amazon-ebt",
-        hub: "PRIME CON EBT / SNAP",
-        name_es: "Amazon Prime al 50% de Descuento (EBT / Medicaid)",
-        name_en: "Amazon Prime 50% Off (EBT / SNAP / Medicaid)",
-        desc_es: "Disfruta de todos los beneficios de Amazon Prime al 50% de descuento registrando tu tarjeta EBT o asistencia válida. Envíos gratis y ahorro en despensa.",
-        desc_en: "Get all Amazon Prime benefits at 50% off with a valid EBT or qualifying government assistance card. Free delivery & grocery savings.",
-        img: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
-        badge_es: "Beneficio Social 50%",
-        badge_en: "Social Benefit 50%",
-        feature_es: "50% Descuento Prime • Envíos Gratis",
-        feature_en: "50% Off Prime • Free Fast Shipping",
-        url: "https://link.amazon/B0iARAsyg"
-    },
-    {
-        id: "sub-amazon-music",
-        hub: "AMAZON MUSIC UNLIMITED",
-        name_es: "Amazon Music Unlimited - 100M+ Canciones & Podcasts",
-        name_en: "Amazon Music Unlimited - 100M+ Songs & Podcasts",
-        desc_es: "Escucha más de 100 millones de canciones en audio de alta definición (HD/Ultra HD), sin anuncios publicitarios, modo sin conexión y saltos ilimitados.",
-        desc_en: "Stream over 100 million songs in lossless HD and Ultra HD audio, ad-free listening, offline downloads, and unlimited skips.",
-        img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80",
-        badge_es: "Audio Espacial HD",
-        badge_en: "Spatial Audio HD",
-        feature_es: "Sin Anuncios • Calidad HD Ilimitada",
-        feature_en: "Ad-Free • Unlimited HD Quality",
-        url: "https://link.amazon/A02OYdgFc"
-    }
-];
+/* Rutas por nicho: a qué tiendas se envía cada búsqueda (semilla, sin precios) */
+const RUTAS_NICHO={
+ herramientas:["vevor","amazon","aliexpress","ebay"],
+ repuestos:["aliexpress","ebay","amazon","alibaba"],
+ belleza:["wooeye","amazon","aliexpress","temu"],
+ hogar:["promeed","flikeze","amazon","temu"],
+ moda:["fitory","temu","amazon","ebay"],
+ viajes:["klook"],
+ suscripciones:["primevideo","primeebt","amazonmusic","amazon"],
+ global:["amazon","gemelos","temu","aliexpress","ebay"]
+};
+const PALABRAS_NICHO={herramientas:["taladro","herramienta","soldadora","sierra","llave","torno","compresor"],repuestos:["repuesto","motor","freno","alternador","bomba","filtro","auto","carro"],belleza:["lente","contacto","maquillaje","seda","almohada","pijama","belleza","pelo","cabello"],hogar:["hogar","cocina","organizador","lámpara","lampara"],moda:["sandalia","zapato","calzado","tenis","ropa"],viajes:["hotel","tour","viaje","vuelo","atracción","atraccion","entrada"],suscripciones:["prime","streaming","suscripción","suscripcion","película","pelicula","música","musica","ebt","snap","medicaid","video","podcast"]};
 
-/* RENDER DE LA PÁGINA PRINCIPAL */
-function renderMainStores() {
-    const container = document.getElementById('dealsContainer');
-    const query = document.getElementById('dealSearch').value.toLowerCase().trim();
-    container.innerHTML = '';
-    
-    let matches = 0;
-    MAIN_STORES_DATABASE.forEach(item => {
-        if (activeCategory !== 'all' && item.cat !== activeCategory) return;
-        
-        const title = (currentLang === 'es' ? item.name_es : item.name_en).toLowerCase();
-        const desc = (currentLang === 'es' ? item.desc_es : item.desc_en).toLowerCase();
-        const hub = item.hub.toLowerCase();
-        if (query && !title.includes(query) && !desc.includes(query) && !hub.includes(query)) return;
-        
-        matches++;
-        const btnText = currentLang === 'es' ? 'IR A LA TIENDA OFICIAL →' : 'GO TO OFFICIAL STORE →';
+/* OFERTAS del feed diario (ofertas.json). precio/envio SOLO si vienen de un feed oficial; si no, null. */
+let OFERTAS=[];
+let FEED_ACTUALIZADO=null;
 
-        const card = document.createElement('div');
-        let cardSpecialClass = '';
-        if (item.featured === 'amazon') cardSpecialClass = 'amazon-featured';
-        if (item.featured === 'gemelos') cardSpecialClass = 'gemelos-featured';
-
-        card.className = `product-card ${cardSpecialClass}`;
-        
-        let extraSubpageLink = '';
-        if (item.featured === 'amazon') {
-            extraSubpageLink = `
-                <a href="javascript:void(0)" onclick="showSubpage()" class="btn-subpage-link-card">
-                    ${currentLang === 'es' ? '📦 Ver Prime Video, Prime EBT & Music →' : '📦 View Prime Video, Prime EBT & Music →'}
-                </a>
-            `;
-        }
-
-        card.innerHTML = `
-            <div class="card-top">
-                <div class="card-badges">
-                    <span class="amazon-tag" ${item.featured === 'amazon' ? 'style="border-color:#ff9900; color:#ff9900;"' : ''}>${item.hub}</span>
-                    <span class="verified-badge">${currentLang === 'es' ? item.badge_es : item.badge_en}</span>
-                </div>
-                <div class="product-img-wrap" ${item.featured === 'amazon' ? 'style="border-color: rgba(255,153,0,0.5);"' : (item.featured === 'gemelos' ? 'style="border-color: rgba(0,240,255,0.6);"' : '')}>
-                    <img src="${item.img}" alt="${currentLang === 'es' ? item.name_es : item.name_en}" class="product-img" loading="lazy">
-                </div>
-                <h4 class="product-title">${currentLang === 'es' ? item.name_es : item.name_en}</h4>
-                <p class="product-desc">${currentLang === 'es' ? item.desc_es : item.desc_en}</p>
-            </div>
-            <div>
-                <div class="product-features">
-                    <span>⚡ ${currentLang === 'es' ? item.feature_es : item.feature_en}</span>
-                </div>
-                <a href="${item.url}" target="_blank" rel="sponsored noopener" class="btn-amazon-buy ${item.featured === 'amazon' ? 'gold-btn' : ''}">
-                    ${btnText}
-                </a>
-                ${extraSubpageLink}
-            </div>
-        `;
-        container.appendChild(card);
-    });
-
-    if (matches === 0) {
-        container.innerHTML = `
-            <div style="grid-column: 1 / -1; text-align: center; padding: 20px; color: var(--text-muted); border: 1px dashed rgba(0,240,255,0.3); border-radius: 8px; background: rgba(8,14,28,0.5);">
-                <p style="font-size: 0.95em; color: #e2e8f0;">⚡ ${currentLang === 'es' ? 'No se encontraron tiendas con esa búsqueda.' : 'No partner stores matched your query.'}</p>
-            </div>
-        `;
-    }
+function detectarNicho(q,nicho){
+ if(nicho!=="todos") return nicho;
+ const t=q.toLowerCase();
+ for(const n in PALABRAS_NICHO){ if(PALABRAS_NICHO[n].some(w=>t.includes(w))) return n; }
+ return "global";
 }
-
-/* RENDER DE LA SUBPÁGINA DEDICADA DE SERVICIOS */
-function renderSubpageServices() {
-    const container = document.getElementById('amazonServicesContainer');
-    container.innerHTML = '';
-    
-    AMAZON_SUBPAGE_SERVICES.forEach(item => {
-        const btnText = currentLang === 'es' ? 'OBTENER SUSCRIPCIÓN OFICIAL →' : 'GET OFFICIAL SUBSCRIPTION →';
-
-        const card = document.createElement('div');
-        card.className = 'subpage-card';
-        card.innerHTML = `
-            <div class="card-top">
-                <div class="card-badges">
-                    <span class="amazon-tag" style="border-color: #ff9900; color: #ff9900;">${item.hub}</span>
-                    <span class="verified-badge">${currentLang === 'es' ? item.badge_es : item.badge_en}</span>
-                </div>
-                <div class="subpage-card-img-wrap">
-                    <img src="${item.img}" alt="${currentLang === 'es' ? item.name_es : item.name_en}" loading="lazy">
-                </div>
-                <h3 class="product-title" style="font-size: 0.95em; color: #ffffff;">${currentLang === 'es' ? item.name_es : item.name_en}</h3>
-                <p class="product-desc" style="min-height: auto; margin-bottom: 10px;">${currentLang === 'es' ? item.desc_es : item.desc_en}</p>
-            </div>
-            <div>
-                <div class="product-features" style="border-color: rgba(255, 153, 0, 0.4); color: #ffb74d;">
-                    <span>⚡ ${currentLang === 'es' ? item.feature_es : item.feature_en}</span>
-                </div>
-                <a href="${item.url}" target="_blank" rel="sponsored noopener" class="btn-amazon-buy gold-btn">
-                    ${btnText}
-                </a>
-            </div>
-        `;
-        container.appendChild(card);
-    });
+function enlaceTienda(tiendaId,q){
+ const t=TIENDAS[tiendaId];
+ if(q && t.busqueda) return t.busqueda(q); /* Amazon y eBay: búsqueda con afiliado */
+ return t.url; /* resto: enlace base de afiliado */
 }
-
-/* NAVEGACIÓN ENTRE PÁGINA PRINCIPAL Y SUBPÁGINA */
-function showSubpage() {
-    document.getElementById('mainCatalogView').style.display = 'none';
-    document.getElementById('amazonSubpageView').style.display = 'block';
-    renderSubpageServices();
-    window.scrollTo({ top: 180, behavior: 'smooth' });
+/* Scoring: costo real 50% + entrega 25% + confiabilidad 25%.
+   Sin precios en el feed, el costo no puntúa y se reparte: entrega 50% + confiabilidad 50%. */
+function puntuar(cands){
+ const conPrecio=cands.filter(c=>typeof c.costoReal==="number");
+ const dias=cands.map(c=>c.entregaDias), minD=Math.min(...dias), maxD=Math.max(...dias);
+ let minC=null,maxC=null;
+ if(conPrecio.length){ minC=Math.min(...conPrecio.map(c=>c.costoReal)); maxC=Math.max(...conPrecio.map(c=>c.costoReal)); }
+ cands.forEach(c=>{
+   const entregaScore=(maxD===minD?1:1-(c.entregaDias-minD)/(maxD-minD));
+   const confScore=c.confiabilidad/100;
+   if(typeof c.costoReal==="number" && maxC!==minC){
+     const costoScore=1-(c.costoReal-minC)/((maxC-minC)||1);
+     c.score=Math.round((costoScore*50+entregaScore*25+confScore*25)*10)/10;
+   } else if(typeof c.costoReal==="number"){
+     c.score=Math.round((50+entregaScore*25+confScore*25)*10)/10;
+   } else {
+     c.score=Math.round((entregaScore*50+confScore*50)*10)/10;
+   }
+ });
+ return cands.sort((a,b)=>b.score-a.score);
 }
-
-function showMainPage() {
-    document.getElementById('amazonSubpageView').style.display = 'none';
-    document.getElementById('mainCatalogView').style.display = 'block';
-    renderMainStores();
-    window.scrollTo({ top: 180, behavior: 'smooth' });
+function razones(top){
+ const conPrecio=top.filter(c=>typeof c.costoReal==="number");
+ let menorCosto=null,masRapida=null,masConfiable=null;
+ if(conPrecio.length) menorCosto=conPrecio.reduce((a,b)=>a.costoReal<=b.costoReal?a:b);
+ masRapida=top.reduce((a,b)=>a.entregaDias<=b.entregaDias?a:b);
+ masConfiable=top.reduce((a,b)=>a.confiabilidad>=b.confiabilidad?a:b);
+ top.forEach(c=>{
+   const r=[];
+   if(menorCosto===c) r.push("💰 Menor costo real");
+   if(masRapida===c) r.push("🚚 Entrega más rápida");
+   if(masConfiable===c) r.push("🛡️ Mayor confiabilidad");
+   if(!r.length) r.push("⚖️ Mejor balance costo / entrega / confiabilidad");
+   c.razon=r.join(" · ");
+ });
 }
-
-function handleSearch() {
-    renderMainStores();
+function comparar(){
+ const q=document.getElementById('q').value.trim();
+ const nichoSel=document.getElementById('nicho').value;
+ const nicho=detectarNicho(q,nichoSel);
+ const ruta=RUTAS_NICHO[nicho]||RUTAS_NICHO.global;
+ /* 1) Ofertas reales del feed para este nicho/producto */
+ let cands=OFERTAS.filter(o=>o.nicho===nicho && (typeof o.precio==="number") && (!q || (o.producto||"").toLowerCase().includes(q.toLowerCase())))
+   .map(o=>{const t=TIENDAS[o.tienda]||{};return{tiendaId:o.tienda,nombre:t.nombre||o.tienda,producto:o.producto,precio:o.precio,envio:o.envio||0,costoReal:o.precio+(o.envio||0),moneda:o.moneda||"USD",entregaDias:(typeof o.entregaDias==="number"?o.entregaDias:t.entregaDias),entregaTexto:t.entregaTexto,confiabilidad:(typeof o.confiabilidad==="number"?o.confiabilidad:t.confiabilidad),url:o.urlAfiliado||enlaceTienda(o.tienda,q),actualizado:o.actualizado||FEED_ACTUALIZADO};});
+ /* 2) Rutas semilla a tiendas del nicho (sin precio inventado) */
+ ruta.forEach(id=>{
+   if(cands.some(c=>c.tiendaId===id)) return;
+   const t=TIENDAS[id];
+   cands.push({tiendaId:id,nombre:t.nombre,producto:q||"",precio:null,envio:null,costoReal:null,entregaDias:t.entregaDias,entregaTexto:t.entregaTexto,confiabilidad:t.confiabilidad,url:enlaceTienda(id,q),actualizado:FEED_ACTUALIZADO});
+ });
+ const top=puntuar(cands).slice(0,3);
+ razones(top);
+ renderTop(top,nicho,q);
 }
-
-function selectCat(cat, btn) {
-    showMainPage();
-    activeCategory = cat;
-    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderMainStores();
+function renderTop(top,nicho,q){
+ const box=document.getElementById('resultados');
+ if(!top.length){box.innerHTML='<p class="note">Sin resultados para ese nicho todavía.</p>';return;}
+ box.innerHTML=top.map((c,i)=>`
+  <article class="top-card ${i===0?'rank1':''}">
+   <span class="rank">#${i+1} ${i===0?'MEJOR OPCIÓN':'VERIFICADA'}</span>
+   <h3>${c.nombre}</h3>
+   <div class="why">${c.razon}</div>
+   ${c.producto?`<div class="meta">Producto: <strong>${c.producto.replace(/</g,'&lt;')}</strong></div>`:''}
+   ${typeof c.costoReal==="number"
+     ? `<div class="price">${c.moneda} ${c.costoReal.toFixed(2)}</div><div class="meta">Costo real = precio ${c.precio.toFixed(2)} + envío ${c.envio.toFixed(2)}</div>`
+     : `<span class="chip">💲 Precio en vivo en la tienda oficial</span>`}
+   <div class="meta">🚚 Entrega típica estimada: <strong>${c.entregaTexto||c.entregaDias+' días'}</strong></div>
+   <div class="meta">🛡️ Confiabilidad: <strong>${c.confiabilidad}/100</strong> · Score: <strong>${c.score}/100</strong></div>
+   <div class="scorebar"><i style="width:${c.score}%"></i></div>
+   <div class="meta">🕒 Dato actualizado: <strong>${c.actualizado||FEED_ACTUALIZADO||'ruta verificada — precio en vivo en la tienda'}</strong></div>
+   <a class="btn-buy" href="${c.url}" target="_blank" rel="sponsored noopener">Ver oferta en ${c.nombre} →</a>
+  </article>`).join('');
 }
-
-function toggleLanguage() {
-    currentLang = currentLang === 'es' ? 'en' : 'es';
-    document.querySelectorAll('.es-text').forEach(el => el.style.display = currentLang === 'es' ? 'inline-block' : 'none');
-    document.querySelectorAll('.en-text').forEach(el => el.style.display = currentLang === 'en' ? 'inline-block' : 'none');
-    
-    const searchInput = document.getElementById('dealSearch');
-    if (searchInput) {
-        searchInput.placeholder = currentLang === 'es' 
-            ? "Busca una tienda (ej. amazon, mis gemelos, klook, temu)..."
-            : "Search a store (e.g. amazon, mis gemelos, klook, temu)...";
-    }
-    renderMainStores();
-    renderSubpageServices();
+/* Sin directorio visible: TIENDAS es solo la lista INTERNA de fuentes del comparador. */
+function estadoFeed(){
+ const el=document.getElementById('feedStatus');
+ if(!FEED_ACTUALIZADO){ el.innerHTML='📡 <strong>Datos actualizados:</strong> sin feed diario conectado todavía — mostramos rutas verificadas y el precio en vivo se ve en cada tienda. Conecta las APIs oficiales (ver README) para activar precios reales.'; return; }
+ const horas=(Date.now()-new Date(FEED_ACTUALIZADO).getTime())/36e5;
+ el.innerHTML='📡 <strong>Datos actualizados: '+FEED_ACTUALIZADO+'</strong>'+(horas>24?' · <span class="warn">⚠️ Este feed tiene más de 24 horas: verifica el precio en vivo en la tienda antes de comprar.</span>':' · Feed dentro de las últimas 24 horas.');
 }
+/* Carga opcional del feed diario ofertas.json (mismo directorio). Si no existe, la página funciona igual, sin precios. */
+fetch('ofertas.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
+ FEED_ACTUALIZADO=d.actualizado||null;
+ OFERTAS=(d.ofertas||[]).filter(o=>!o.ejemplo);
+ estadoFeed();
+}).catch(()=>{estadoFeed();});
 
-function updateRadar() {
-    const base = 28;
-    const variation = Math.floor(Math.sin(Date.now() / 15000) * 8);
-    const total = Math.max(20, base + variation);
-    const el = document.getElementById('activeUsers');
-    if (el) el.textContent = total;
+function toggleLanguage(){
+ currentLang=currentLang==='es'?'en':'es';
+ document.querySelectorAll('.es-text').forEach(e=>e.style.display=currentLang==='es'?'inline':'none');
+ document.querySelectorAll('.en-text').forEach(e=>e.style.display=currentLang==='en'?'inline':'none');
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-    const today = new Date();
-    const optionsEs = { day: 'numeric', month: 'short' };
-    const optionsEn = { month: 'short', day: 'numeric' };
-    const elDateEs = document.getElementById('todayDateEs');
-    const elDateEn = document.getElementById('todayDateEn');
-    const elYear = document.getElementById('yearCopy');
-    
-    if (elDateEs) elDateEs.textContent = today.toLocaleDateString('es-ES', optionsEs).toUpperCase();
-    if (elDateEn) elDateEn.textContent = today.toLocaleDateString('en-US', optionsEn).toUpperCase();
-    if (elYear) elYear.textContent = today.getFullYear();
-    
-    renderMainStores();
-    renderSubpageServices();
-    updateRadar();
-    setInterval(updateRadar, 6000);
-});
+document.getElementById('yr').textContent=new Date().getFullYear();
+estadoFeed(); comparar();
 </script>
-
 </body>
 </html>
