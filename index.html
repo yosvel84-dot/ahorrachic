@@ -32,10 +32,12 @@ h1,h2,h3,h4{font-family:var(--head)}
 .cardbox{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;backdrop-filter:blur(8px)}
 .cardbox h2{margin-bottom:6px}
 .cardbox .sub{color:var(--muted);font-size:.9em;margin-bottom:12px}
-.search-row{display:grid;grid-template-columns:1fr auto;gap:8px}
-input,select{width:100%;padding:10px 12px;background:rgba(4,9,20,.95);border:1px solid rgba(0,240,255,.35);border-radius:6px;color:#fff;font-family:var(--font);font-size:.95em}
-input:focus,select:focus{outline:none;border-color:var(--neon-cyan);box-shadow:0 0 10px rgba(0,240,255,.35)}
-.btn-main{background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));color:#fff;border:none;padding:10px 20px;border-radius:6px;font-weight:800;cursor:pointer;font-family:var(--font)}
+#comparador{border:2px solid var(--neon-cyan);border-radius:16px;padding:26px 22px;box-shadow:0 0 28px rgba(0,240,255,.28),inset 0 0 24px rgba(0,240,255,.05)}
+.search-row{display:grid;grid-template-columns:1fr auto;gap:12px}
+input,select{width:100%;padding:18px 20px;background:rgba(4,9,20,.95);border:2px solid var(--neon-cyan);border-radius:12px;color:#fff;font-family:var(--font);font-size:1.15em;box-shadow:0 0 16px rgba(0,240,255,.22)}
+input::placeholder{color:#94a3b8}
+input:focus,select:focus{outline:none;border-color:#fff;box-shadow:0 0 24px rgba(0,240,255,.5)}
+.btn-main{background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));color:#fff;border:none;padding:18px 34px;border-radius:12px;font-weight:800;cursor:pointer;font-family:var(--font);font-size:1.1em;white-space:nowrap}
 .btn-main:hover{background:#fff;color:#000}
 .feed-status{font-size:.8em;color:var(--muted);margin-top:10px}
 .feed-status .warn{color:#ffb74d;font-weight:700}
@@ -99,7 +101,7 @@ footer a{color:var(--neon-cyan)}
 <section class="cardbox" id="comparador">
 <h2>🔍 <span class="es-text">Buscador inteligente</span><span class="en-text">Smart search</span></h2>
 <p class="sub"><span class="es-text">Escribe el producto y pulsa Comparar: la búsqueda compara en <strong>todas nuestras tiendas afiliadas a la vez</strong>. Los resultados son <strong>productos concretos con su precio y su costo total</strong>, no tarjetas de tiendas. El botón “Comprar” de cada producto sale a la tienda a través de nuestro enlace oficial de afiliado de ese producto.</span><span class="en-text">Type the product and press Compare: the search compares <strong>all our affiliate stores at once</strong>. Results are <strong>actual products with their price and total cost</strong>, not store cards. Each product's “Buy” button goes to the store through our official affiliate link for that product.</span></p>
-<p style="font-size:1.05em;font-weight:700;color:var(--neon-cyan);margin:10px 0 8px;">👉 <span class="es-text">Escribe un producto y te mostramos las 3 mejores opciones</span><span class="en-text">Type a product and we'll show you the 3 best options</span></p>
+<p style="font-size:1.3em;font-weight:800;color:var(--neon-cyan);margin:10px 0 14px;text-align:center">🔍 <span class="es-text">Escribe un producto y te mostramos las 3 mejores opciones</span><span class="en-text">Type a product and we'll show you the 3 best options</span></p>
 <div class="search-row">
 <input type="text" id="q" placeholder="Ej. taladro inalámbrico, repuesto, lentes de color…" onkeydown="if(event.key==='Enter')comparar()">
 <button class="btn-main" onclick="comparar()"><span class="es-text">Comparar →</span><span class="en-text">Compare →</span></button>
