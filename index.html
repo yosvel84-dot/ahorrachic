@@ -30,7 +30,7 @@ h1,h2,h3,h4{font-family:var(--head)}
 .cardbox{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;backdrop-filter:blur(8px)}
 .cardbox h2{margin-bottom:6px}
 .cardbox .sub{color:var(--muted);font-size:.9em;margin-bottom:12px}
-.search-row{display:grid;grid-template-columns:1fr 200px auto;gap:8px}
+.search-row{display:grid;grid-template-columns:1fr auto;gap:8px}
 input,select{width:100%;padding:10px 12px;background:rgba(4,9,20,.95);border:1px solid rgba(0,240,255,.35);border-radius:6px;color:#fff;font-family:var(--font);font-size:.95em}
 input:focus,select:focus{outline:none;border-color:var(--neon-cyan);box-shadow:0 0 10px rgba(0,240,255,.35)}
 .btn-main{background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));color:#fff;border:none;padding:10px 20px;border-radius:6px;font-weight:800;cursor:pointer;font-family:var(--font)}
@@ -52,6 +52,13 @@ input:focus,select:focus{outline:none;border-color:var(--neon-cyan);box-shadow:0
 .btn-buy:hover{background:#fff;color:#000}
 .scorebar{height:6px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:8px}
 .scorebar i{display:block;height:100%;background:linear-gradient(90deg,var(--neon-cyan),var(--neon-magenta))}
+.prod-img{width:100%;height:160px;object-fit:cover;border-radius:8px;background:#0a1224;border:1px solid rgba(0,240,255,.2);margin-bottom:10px}
+.prod-img-ph{width:100%;height:160px;border-radius:8px;background:rgba(10,22,45,.85);border:1px dashed rgba(0,240,255,.35);margin-bottom:10px;display:flex;align-items:center;justify-content:center;font-size:2.2em}
+.total{font-family:var(--head);font-size:1.45em;font-weight:800;color:#fff;margin:6px 0 2px}
+.total small{font-size:.55em;color:var(--neon-cyan);font-weight:700;letter-spacing:.4px}
+.store-tag{display:inline-block;font-size:.72em;font-weight:800;color:#000;background:linear-gradient(135deg,var(--neon-cyan),#7dd3fc);padding:2px 9px;border-radius:20px;margin-bottom:6px}
+.route-tag{display:inline-block;font-size:.72em;font-weight:800;color:#ffb74d;border:1px dashed #ffb74d;padding:2px 9px;border-radius:20px;margin-bottom:6px}
+.fallback-msg{grid-column:1/-1;background:rgba(255,153,0,.08);border:1px dashed #ffb74d;border-radius:10px;padding:14px 16px;color:#ffe0b2;font-size:.92em}
 .legal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
 details{background:rgba(8,16,34,.7);border:1px solid rgba(0,240,255,.15);border-radius:6px}
 summary{padding:9px 11px;cursor:pointer;color:var(--neon-cyan);font-weight:600;font-size:.85em}
@@ -76,7 +83,7 @@ footer a{color:var(--neon-cyan)}
 <div class="wrap">
 <section class="hero">
 <h1><span class="es-text">Comparador inteligente — solo las <em>3 mejores opciones</em> verificadas</span><span class="en-text">Smart comparator — only the <em>top 3 verified</em> options</span></h1>
-<p><span class="es-text">Comprar en línea se volvió un caos: el mismo producto en Amazon, TikTok Shop, Temu, Shein, AliExpress y tiendas locales, cada uno con un precio, un envío y un tiempo distinto. Aquí no verás miles de resultados. Buscas un producto y te mostramos únicamente las 3 mejores opciones, rankeadas por <strong>costo real (precio + envío) + tiempo de entrega + confiabilidad</strong>, por nichos: repuestos, herramientas, belleza, hogar, moda y más.</span><span class="en-text">Online shopping became chaos: the same product across dozens of stores, each with a different price, shipping cost and delivery time. Here you will not see thousands of results. Search a product and we show only the top 3 options, ranked by <strong>real cost (price + shipping) + delivery time + reliability</strong>, by niche.</span></p>
+<p><span class="es-text">Comprar en línea se volvió un caos: el mismo producto en Amazon, TikTok Shop, Temu, Shein, AliExpress y tiendas locales, cada uno con un precio, un envío y un tiempo distinto. Aquí no verás miles de resultados ni una lista de tiendas. Buscas un producto —por ejemplo, “zapatos”— y te mostramos, aquí mismo, las ofertas concretas de ese producto: <strong>foto, nombre, precio, envío y costo total</strong>. Solo las 3 mejores, rankeadas por <strong>costo total (precio + envío) + tiempo de entrega + confiabilidad</strong>, por nichos: repuestos, herramientas, belleza, hogar, moda y más.</span><span class="en-text">Online shopping became chaos: the same product across dozens of stores, each with a different price, shipping cost and delivery time. Here you will not see thousands of results. Search a product and we show only the top 3 options, ranked by <strong>real cost (price + shipping) + delivery time + reliability</strong>, by niche.</span></p>
 <div class="pills">
 <span class="pill">🏆 <strong><span class="es-text">Solo top 3</span><span class="en-text">Top 3 only</span></strong></span>
 <span class="pill">💰 <strong><span class="es-text">Costo real: precio + envío</span><span class="en-text">Real cost: price + shipping</span></strong></span>
@@ -88,20 +95,10 @@ footer a{color:var(--neon-cyan)}
 
 <section class="cardbox" id="comparador">
 <h2>🔍 <span class="es-text">Buscador inteligente</span><span class="en-text">Smart search</span></h2>
-<p class="sub"><span class="es-text">Escribe el producto, elige el nicho y pulsa Comparar. Cada botón “Ver oferta” sale a la tienda a través de nuestro enlace oficial de afiliado de esa tienda.</span><span class="en-text">Type the product, pick the niche and press Compare. Every “See deal” button goes to the store through our official affiliate link for that store.</span></p>
+<p class="sub"><span class="es-text">Escribe el producto y pulsa Comparar: la búsqueda compara en <strong>todas nuestras tiendas afiliadas a la vez</strong>. Los resultados son <strong>productos concretos con su precio y su costo total</strong>, no tarjetas de tiendas. El botón “Comprar” de cada producto sale a la tienda a través de nuestro enlace oficial de afiliado de ese producto.</span><span class="en-text">Type the product and press Compare: the search compares <strong>all our affiliate stores at once</strong>. Results are <strong>actual products with their price and total cost</strong>, not store cards. Each product's “Buy” button goes to the store through our official affiliate link for that product.</span></p>
+<p style="font-size:1.05em;font-weight:700;color:var(--neon-cyan);margin:10px 0 8px;">👉 <span class="es-text">Escribe un producto y te mostramos las 3 mejores opciones</span><span class="en-text">Type a product and we'll show you the 3 best options</span></p>
 <div class="search-row">
 <input type="text" id="q" placeholder="Ej. taladro inalámbrico, repuesto, lentes de color…" onkeydown="if(event.key==='Enter')comparar()">
-<select id="nicho">
-<option value="todos">Todos los nichos</option>
-<option value="repuestos">🔩 Repuestos</option>
-<option value="herramientas">🔧 Herramientas</option>
-<option value="belleza">💄 Belleza</option>
-<option value="hogar">🏠 Hogar</option>
-<option value="moda">👟 Moda</option>
-<option value="viajes">✈️ Viajes</option>
-<option value="suscripciones">📦 Suscripciones / Streaming</option>
-<option value="global">🌐 Global</option>
-</select>
 <button class="btn-main" onclick="comparar()"><span class="es-text">Comparar →</span><span class="en-text">Compare →</span></button>
 </div>
 <div class="feed-status" id="feedStatus">Cargando estado del feed de ofertas…</div>
@@ -112,7 +109,7 @@ footer a{color:var(--neon-cyan)}
 <section class="cardbox">
 <h2 style="text-align:center;margin-bottom:12px">⚖️ <span class="es-text">Información legal y transparencia</span><span class="en-text">Legal &amp; transparency</span></h2>
 <div class="legal-grid">
-<details open><summary>📦 Divulgación de afiliados (FTC)</summary><div>AhorraTodo Chic participa en el Programa de Afiliados de Amazon Services LLC (incluyendo Prime Access EBT, Prime Video y Amazon Music), Tienda Mis Gemelos, Travelpayouts/Klook, Temu Affiliate Program, eBay Partner Network y redes globales como Impact y Admitad. Recibimos comisiones por compras, reservas y suscripciones realizadas a través de nuestros enlaces oficiales, sin costo adicional para ti. Cumplimiento FTC 16 CFR 255. Todos los botones “Ver oferta” de los resultados del comparador son enlaces de afiliado. Las tiendas aliadas no se muestran como directorio: funcionan como fuentes internas del comparador, que busca dentro de ellas y muestra solo las 3 mejores opciones.</div></details>
+<details open><summary>📦 Divulgación de afiliados (FTC)</summary><div>AhorraTodo Chic participa en el Programa de Afiliados de Amazon Services LLC (incluyendo Prime Access EBT, Prime Video y Amazon Music), Tienda Mis Gemelos, Travelpayouts/Klook, Temu Affiliate Program, eBay Partner Network y redes globales como Impact y Admitad. Recibimos comisiones por compras, reservas y suscripciones realizadas a través de nuestros enlaces oficiales, sin costo adicional para ti. Cumplimiento FTC 16 CFR 255. Todos los botones “Comprar” de los resultados del comparador son enlaces de afiliado. Las tiendas aliadas no se muestran como directorio: funcionan como fuentes internas del comparador, que busca productos dentro de ellas y muestra solo las 3 mejores ofertas de producto.</div></details>
 <details><summary>💲 Precios reales, sin inventos</summary><div>No inventamos precios. Los precios que se muestran provienen únicamente de feeds o APIs oficiales de afiliado de cada tienda, con su fecha de actualización visible. Si no hay un dato de un feed oficial para un producto, NO mostramos un precio estimado como si fuera real: te enviamos a ver el precio en vivo en la tienda oficial. Los precios y la disponibilidad son los de la tienda al momento de entrar y pueden cambiar en cualquier momento.</div></details>
 <details><summary>🔄 Actualización de datos</summary><div>El catálogo de ofertas se actualiza a diario desde fuentes oficiales permitidas, y al buscar también se puede consultar el precio en tiempo real en la tienda. Cada resultado muestra cuándo se actualizó su dato; si un feed tiene más de 24 horas, lo avisamos en el buscador.</div></details>
 <details><summary>🛡️ Descargo de responsabilidad</summary><div>No somos una tienda directa ni procesamos pagos. Pedidos, envíos, garantías, devoluciones y cancelaciones los gestiona exclusivamente cada plataforma oficial bajo sus propios términos. Los tiempos de entrega son rangos típicos estimados de cada tienda, no promesas de AhorraTodo Chic.</div></details>
@@ -167,9 +164,23 @@ const RUTAS_NICHO={
 };
 const PALABRAS_NICHO={herramientas:["taladro","herramienta","soldadora","sierra","llave","torno","compresor"],repuestos:["repuesto","motor","freno","alternador","bomba","filtro","auto","carro"],belleza:["lente","contacto","maquillaje","seda","almohada","pijama","belleza","pelo","cabello"],hogar:["hogar","cocina","organizador","lámpara","lampara"],moda:["sandalia","zapato","calzado","tenis","ropa"],viajes:["hotel","tour","viaje","vuelo","atracción","atraccion","entrada"],suscripciones:["prime","streaming","suscripción","suscripcion","película","pelicula","música","musica","ebt","snap","medicaid","video","podcast"]};
 
-/* OFERTAS del feed diario (ofertas.json). precio/envio SOLO si vienen de un feed oficial; si no, null. */
-let OFERTAS=[];
+/* PRODUCTOS del catálogo (ofertas.json): ofertas de PRODUCTO concretas cargadas
+   desde APIs/feeds oficiales de afiliado (ver actualizar-ofertas.js y README).
+   Cada producto trae: nombre, imagen, tienda, precio, envio, moneda,
+   entregaDias/entregaTexto, confiabilidad, urlAfiliado, fuente, actualizado.
+   La página IGNORA los marcados "ejemplo": true y cualquiera sin precio
+   numérico real: nunca se inventa un producto ni un precio. */
+let PRODUCTOS=[];
 let FEED_ACTUALIZADO=null;
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function coincide(p,q){
+ if(!q) return true;
+ const texto=norm((p.nombre||'')+' '+(p.producto||'')+' '+(p.tienda||'')+' '+(p.nicho||''));
+ return norm(q).split(/\s+/).filter(Boolean).every(tok=>texto.includes(tok));
+}
+function dinero(n,moneda){return (moneda||'USD')+' '+Number(n).toFixed(2);}
 
 function detectarNicho(q,nicho){
  if(nicho!=="todos") return nicho;
@@ -182,20 +193,20 @@ function enlaceTienda(tiendaId,q){
  if(q && t.busqueda) return t.busqueda(q); /* Amazon y eBay: búsqueda con afiliado */
  return t.url; /* resto: enlace base de afiliado */
 }
-/* Scoring: costo real 50% + entrega 25% + confiabilidad 25%.
-   Sin precios en el feed, el costo no puntúa y se reparte: entrega 50% + confiabilidad 50%. */
+/* Scoring (igual que v2): costo total 50% + entrega 25% + confiabilidad 25%.
+   costoTotal = precio + envío, solo con números reales del feed oficial. */
 function puntuar(cands){
- const conPrecio=cands.filter(c=>typeof c.costoReal==="number");
+ const conPrecio=cands.filter(c=>typeof c.costoTotal==="number");
  const dias=cands.map(c=>c.entregaDias), minD=Math.min(...dias), maxD=Math.max(...dias);
  let minC=null,maxC=null;
- if(conPrecio.length){ minC=Math.min(...conPrecio.map(c=>c.costoReal)); maxC=Math.max(...conPrecio.map(c=>c.costoReal)); }
+ if(conPrecio.length){ minC=Math.min(...conPrecio.map(c=>c.costoTotal)); maxC=Math.max(...conPrecio.map(c=>c.costoTotal)); }
  cands.forEach(c=>{
    const entregaScore=(maxD===minD?1:1-(c.entregaDias-minD)/(maxD-minD));
    const confScore=c.confiabilidad/100;
-   if(typeof c.costoReal==="number" && maxC!==minC){
-     const costoScore=1-(c.costoReal-minC)/((maxC-minC)||1);
+   if(typeof c.costoTotal==="number" && maxC!==minC){
+     const costoScore=1-(c.costoTotal-minC)/((maxC-minC)||1);
      c.score=Math.round((costoScore*50+entregaScore*25+confScore*25)*10)/10;
-   } else if(typeof c.costoReal==="number"){
+   } else if(typeof c.costoTotal==="number"){
      c.score=Math.round((50+entregaScore*25+confScore*25)*10)/10;
    } else {
      c.score=Math.round((entregaScore*50+confScore*50)*10)/10;
@@ -204,14 +215,14 @@ function puntuar(cands){
  return cands.sort((a,b)=>b.score-a.score);
 }
 function razones(top){
- const conPrecio=top.filter(c=>typeof c.costoReal==="number");
+ const conPrecio=top.filter(c=>typeof c.costoTotal==="number");
  let menorCosto=null,masRapida=null,masConfiable=null;
- if(conPrecio.length) menorCosto=conPrecio.reduce((a,b)=>a.costoReal<=b.costoReal?a:b);
+ if(conPrecio.length) menorCosto=conPrecio.reduce((a,b)=>a.costoTotal<=b.costoTotal?a:b);
  masRapida=top.reduce((a,b)=>a.entregaDias<=b.entregaDias?a:b);
  masConfiable=top.reduce((a,b)=>a.confiabilidad>=b.confiabilidad?a:b);
  top.forEach(c=>{
    const r=[];
-   if(menorCosto===c) r.push("💰 Menor costo real");
+   if(menorCosto===c) r.push("💰 Menor costo total");
    if(masRapida===c) r.push("🚚 Entrega más rápida");
    if(masConfiable===c) r.push("🛡️ Mayor confiabilidad");
    if(!r.length) r.push("⚖️ Mejor balance costo / entrega / confiabilidad");
@@ -219,55 +230,106 @@ function razones(top){
  });
 }
 function comparar(){
+ document.getElementById('resultados').dataset.buscado="1";
  const q=document.getElementById('q').value.trim();
- const nichoSel=document.getElementById('nicho').value;
- const nicho=detectarNicho(q,nichoSel);
- const ruta=RUTAS_NICHO[nicho]||RUTAS_NICHO.global;
- /* 1) Ofertas reales del feed para este nicho/producto */
- let cands=OFERTAS.filter(o=>o.nicho===nicho && (typeof o.precio==="number") && (!q || (o.producto||"").toLowerCase().includes(q.toLowerCase())))
-   .map(o=>{const t=TIENDAS[o.tienda]||{};return{tiendaId:o.tienda,nombre:t.nombre||o.tienda,producto:o.producto,precio:o.precio,envio:o.envio||0,costoReal:o.precio+(o.envio||0),moneda:o.moneda||"USD",entregaDias:(typeof o.entregaDias==="number"?o.entregaDias:t.entregaDias),entregaTexto:t.entregaTexto,confiabilidad:(typeof o.confiabilidad==="number"?o.confiabilidad:t.confiabilidad),url:o.urlAfiliado||enlaceTienda(o.tienda,q),actualizado:o.actualizado||FEED_ACTUALIZADO};});
- /* 2) Rutas semilla a tiendas del nicho (sin precio inventado) */
- ruta.forEach(id=>{
-   if(cands.some(c=>c.tiendaId===id)) return;
-   const t=TIENDAS[id];
-   cands.push({tiendaId:id,nombre:t.nombre,producto:q||"",precio:null,envio:null,costoReal:null,entregaDias:t.entregaDias,entregaTexto:t.entregaTexto,confiabilidad:t.confiabilidad,url:enlaceTienda(id,q),actualizado:FEED_ACTUALIZADO});
- });
- const top=puntuar(cands).slice(0,3);
- razones(top);
- renderTop(top,nicho,q);
+ /* Sin selector de nicho: toda búsqueda cubre TODO el catálogo y todas las
+    tiendas afiliadas a la vez. detectarNicho solo se usa por dentro para
+    elegir las rutas de respaldo cuando aún no hay productos cargados. */
+ const nicho=detectarNicho(q,"todos");
+ /* 1) OFERTAS DE PRODUCTO del catálogo: productos concretos que coinciden
+       con el texto buscado, en cualquier nicho. */
+ let prods=PRODUCTOS.filter(p=>
+   typeof p.precio==="number" && typeof p.envio==="number" &&
+   coincide(p,q)
+ ).map(p=>{const t=TIENDAS[p.tienda]||{};return{
+   tipo:"producto",
+   tiendaId:p.tienda,
+   tiendaNombre:t.nombre||p.tienda,
+   nombre:p.nombre||p.producto||"",
+   imagen:p.imagen||"",
+   precio:p.precio, envio:p.envio, costoTotal:p.precio+p.envio,
+   moneda:p.moneda||"USD",
+   entregaDias:(typeof p.entregaDias==="number"?p.entregaDias:(t.entregaDias||7)),
+   entregaTexto:p.entregaTexto||t.entregaTexto||"",
+   confiabilidad:(typeof p.confiabilidad==="number"?p.confiabilidad:(t.confiabilidad||80)),
+   url:p.urlAfiliado||enlaceTienda(p.tienda,q),
+   fuente:p.fuente||"", actualizado:p.actualizado||FEED_ACTUALIZADO
+ };});
+ if(prods.length){
+   const top=puntuar(prods).slice(0,3);
+   razones(top);
+   renderProductos(top,q);
+   return;
+ }
+ /* 2) RESPALDO: todavía no hay ofertas de producto cargadas para esta búsqueda.
+       Se avisa con claridad y se muestran, como máximo, 3 RUTAS de tienda
+       etiquetadas como rutas (nunca como ofertas de producto). */
+ const ruta=(RUTAS_NICHO[nicho]||RUTAS_NICHO.global).slice(0,3);
+ const rutas=ruta.map(id=>{const t=TIENDAS[id];return{
+   tipo:"ruta", tiendaId:id, tiendaNombre:t.nombre, nombre:t.desc||"",
+   entregaDias:t.entregaDias, entregaTexto:t.entregaTexto,
+   confiabilidad:t.confiabilidad, url:enlaceTienda(id,q)
+ };});
+ renderRutas(puntuar(rutas),q);
 }
-function renderTop(top,nicho,q){
+function renderProductos(top,q){
  const box=document.getElementById('resultados');
- if(!top.length){box.innerHTML='<p class="note">Sin resultados para ese nicho todavía.</p>';return;}
  box.innerHTML=top.map((c,i)=>`
   <article class="top-card ${i===0?'rank1':''}">
-   <span class="rank">#${i+1} ${i===0?'MEJOR OPCIÓN':'VERIFICADA'}</span>
-   <h3>${c.nombre}</h3>
+   <span class="rank">#${i+1} ${i===0?'MEJOR OFERTA':'OFERTA VERIFICADA'}</span>
+   ${c.imagen?`<img class="prod-img" src="${esc(c.imagen)}" alt="${esc(c.nombre)}" loading="lazy" onerror="this.outerHTML='<div class=\\'prod-img-ph\\'>🛍️</div>'">`:`<div class="prod-img-ph">🛍️</div>`}
+   <span class="store-tag">${esc(c.tiendaNombre)}</span>
+   <h3>${esc(c.nombre)}</h3>
    <div class="why">${c.razon}</div>
-   ${c.producto?`<div class="meta">Producto: <strong>${c.producto.replace(/</g,'&lt;')}</strong></div>`:''}
-   ${typeof c.costoReal==="number"
-     ? `<div class="price">${c.moneda} ${c.costoReal.toFixed(2)}</div><div class="meta">Costo real = precio ${c.precio.toFixed(2)} + envío ${c.envio.toFixed(2)}</div>`
-     : `<span class="chip">💲 Precio en vivo en la tienda oficial</span>`}
-   <div class="meta">🚚 Entrega típica estimada: <strong>${c.entregaTexto||c.entregaDias+' días'}</strong></div>
+   <div class="meta">Precio: <strong>${dinero(c.precio,c.moneda)}</strong> · Envío: <strong>${c.envio===0?'GRATIS':dinero(c.envio,c.moneda)}</strong></div>
+   <div class="total"><small>COSTO TOTAL</small><br>${dinero(c.costoTotal,c.moneda)}</div>
+   <div class="meta">🚚 Entrega: <strong>${esc(c.entregaTexto||(c.entregaDias+' días'))}</strong></div>
    <div class="meta">🛡️ Confiabilidad: <strong>${c.confiabilidad}/100</strong> · Score: <strong>${c.score}/100</strong></div>
    <div class="scorebar"><i style="width:${c.score}%"></i></div>
-   <div class="meta">🕒 Dato actualizado: <strong>${c.actualizado||FEED_ACTUALIZADO||'ruta verificada — precio en vivo en la tienda'}</strong></div>
-   <a class="btn-buy" href="${c.url}" target="_blank" rel="sponsored noopener">Ver oferta en ${c.nombre} →</a>
+   <div class="meta">🕒 Dato actualizado: <strong>${esc(c.actualizado||FEED_ACTUALIZADO||'—')}</strong>${c.fuente?` · Fuente: <strong>${esc(c.fuente)}</strong>`:''}</div>
+   <a class="btn-buy" href="${esc(c.url)}" target="_blank" rel="sponsored noopener">Comprar en ${esc(c.tiendaNombre)} →</a>
+  </article>`).join('');
+}
+function renderRutas(rutas,q){
+ const box=document.getElementById('resultados');
+ const aviso=`<div class="fallback-msg">🔎 <strong>Todavía no hay ofertas cargadas para “${esc(q||'esa búsqueda')}”.</strong> Cuando se conecten las APIs oficiales de afiliado (ver README), aquí saldrán los productos concretos con foto, precio, envío y costo total. Mientras tanto, estas son las tiendas donde buscarlo — son <strong>rutas de búsqueda, no ofertas de producto</strong>:</div>`;
+ box.innerHTML=aviso+rutas.map(c=>`
+  <article class="top-card">
+   <span class="route-tag">RUTA DE BÚSQUEDA — NO ES UNA OFERTA</span>
+   <h3>${esc(c.tiendaNombre)}</h3>
+   <div class="meta">${esc(c.nombre)}</div>
+   <div class="meta">🚚 Entrega típica estimada: <strong>${esc(c.entregaTexto||(c.entregaDias+' días'))}</strong></div>
+   <div class="meta">🛡️ Confiabilidad: <strong>${c.confiabilidad}/100</strong></div>
+   <a class="btn-buy" href="${esc(c.url)}" target="_blank" rel="sponsored noopener">Buscar en ${esc(c.tiendaNombre)} →</a>
   </article>`).join('');
 }
 /* Sin directorio visible: TIENDAS es solo la lista INTERNA de fuentes del comparador. */
 function estadoFeed(){
  const el=document.getElementById('feedStatus');
- if(!FEED_ACTUALIZADO){ el.innerHTML='📡 <strong>Datos actualizados:</strong> sin feed diario conectado todavía — mostramos rutas verificadas y el precio en vivo se ve en cada tienda. Conecta las APIs oficiales (ver README) para activar precios reales.'; return; }
+ if(!FEED_ACTUALIZADO){ el.innerHTML='📡 <strong>Datos actualizados:</strong> sin catálogo de productos conectado todavía — al buscar verás las tiendas donde buscar cada producto. Conecta las APIs oficiales (ver README) para activar ofertas de producto con precio, envío y costo total aquí dentro.'; return; }
  const horas=(Date.now()-new Date(FEED_ACTUALIZADO).getTime())/36e5;
  el.innerHTML='📡 <strong>Datos actualizados: '+FEED_ACTUALIZADO+'</strong>'+(horas>24?' · <span class="warn">⚠️ Este feed tiene más de 24 horas: verifica el precio en vivo en la tienda antes de comprar.</span>':' · Feed dentro de las últimas 24 horas.');
 }
-/* Carga opcional del feed diario ofertas.json (mismo directorio). Si no existe, la página funciona igual, sin precios. */
+/* Carga del catálogo de productos ofertas.json (mismo directorio).
+   Se ignoran los marcados "ejemplo": true y los que no traen precio numérico real. */
 fetch('ofertas.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
  FEED_ACTUALIZADO=d.actualizado||null;
- OFERTAS=(d.ofertas||[]).filter(o=>!o.ejemplo);
+ PRODUCTOS=(d.ofertas||[]).filter(o=>!o.ejemplo && typeof o.precio==="number");
  estadoFeed();
-}).catch(()=>{estadoFeed();});
+ inicio();
+}).catch(()=>{estadoFeed(); inicio();});
+
+/* Estado inicial: si ya hay productos reales cargados, muestra las 3 mejores
+   ofertas como destacadas; si no, un texto guía (nunca rutas disfrazadas). */
+function inicio(){
+ const box=document.getElementById('resultados');
+ if(!box || box.dataset.buscado) return;
+ if(PRODUCTOS.length){
+   const top=puntuar(PRODUCTOS.filter(p=>typeof p.envio==="number").map(p=>{const t=TIENDAS[p.tienda]||{};return{tipo:"producto",tiendaId:p.tienda,tiendaNombre:t.nombre||p.tienda,nombre:p.nombre||p.producto||"",imagen:p.imagen||"",precio:p.precio,envio:p.envio,costoTotal:p.precio+p.envio,moneda:p.moneda||"USD",entregaDias:(typeof p.entregaDias==="number"?p.entregaDias:(t.entregaDias||7)),entregaTexto:p.entregaTexto||t.entregaTexto||"",confiabilidad:(typeof p.confiabilidad==="number"?p.confiabilidad:(t.confiabilidad||80)),url:p.urlAfiliado||enlaceTienda(p.tienda,""),fuente:p.fuente||"",actualizado:p.actualizado||FEED_ACTUALIZADO};})).slice(0,3);
+   if(top.length){ razones(top); renderProductos(top,""); return; }
+ }
+ box.innerHTML='<p class="note">👆 Escribe un producto (ej. <strong>zapatos</strong>, <strong>taladro</strong>, <strong>lentes de color</strong>) y pulsa <strong>Comparar</strong>: aquí saldrán sus ofertas con foto, precio, envío y costo total.</p>';
+}
 
 function toggleLanguage(){
  currentLang=currentLang==='es'?'en':'es';
@@ -275,7 +337,7 @@ function toggleLanguage(){
  document.querySelectorAll('.en-text').forEach(e=>e.style.display=currentLang==='en'?'inline':'none');
 }
 document.getElementById('yr').textContent=new Date().getFullYear();
-estadoFeed(); comparar();
+estadoFeed();
 </script>
 </body>
 </html>
