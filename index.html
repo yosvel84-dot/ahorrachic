@@ -140,11 +140,11 @@ const TIENDAS={
  amazon:   {nombre:"Amazon",     confiabilidad:98, entregaTexto:"1-5 días",   entregaDias:3,  url:"https://www.amazon.com/?tag=ahorratodochi-20", busqueda:q=>"https://www.amazon.com/s?k="+encodeURIComponent(q)+"&tag=ahorratodochi-20", desc:"Catálogo global, garantía A a la Z y envío Prime."},
  gemelos:  {nombre:"Tienda Mis Gemelos", confiabilidad:90, entregaTexto:"3-7 días", entregaDias:5, url:"https://muse.ai/s/pagina-web-de-la-tienda-mis-gemelos-xhn6xxxbxw4o1fv/2IoKTO2Ir-BNgAi8ndKcXUbN7aoaJcIITHjNSZ85guU", desc:"Tienda oficial con catálogo exclusivo."},
  klook:    {nombre:"Klook Viajes", confiabilidad:93, entregaTexto:"Confirmación inmediata", entregaDias:0, url:"https://klook.tpx.lt/LKyeG1Fo", desc:"Hoteles, tours, atracciones y traslados."},
- temu:     {nombre:"Temu",       confiabilidad:85, entregaTexto:"5-12 días",  entregaDias:8,  url:"https://temu.to/k/p3t3h4hf35v", desc:"Ofertas y cupones en millones de productos."},
+ temu:     {nombre:"Temu",       confiabilidad:85, entregaTexto:"5-12 días",  entregaDias:8,  url:"https://temu.to/k/p3t3h4hf35v", busqueda:q=>"https://www.temu.com/search_result.html?search_key="+encodeURIComponent(q)+"&_x_ads_channel=kol_affiliate&_x_campaign=affiliate&_x_cid=6009619061kol_affiliate", desc:"Ofertas y cupones en millones de productos."},
  ebay:     {nombre:"eBay",       confiabilidad:94, entregaTexto:"3-10 días",  entregaDias:6,  url:"https://www.ebay.com/?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339158162&customid=AhorraTodoChic&toolid=10001&mkevt=1", busqueda:q=>"https://www.ebay.com/?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339158162&customid=AhorraTodoChic&toolid=10001&mkevt=1&_nkw="+encodeURIComponent(q), desc:"Marketplace global, subastas y garantía eBay."},
- aliexpress:{nombre:"AliExpress", confiabilidad:88, entregaTexto:"7-15 días", entregaDias:11, url:"https://rzekl.com/g/1e8d114494aacdd4579716525dc3e8/", desc:"Precios de fábrica y protección al comprador."},
+ aliexpress:{nombre:"AliExpress", confiabilidad:88, entregaTexto:"7-15 días", entregaDias:11, url:"https://rzekl.com/g/1e8d114494aacdd4579716525dc3e8/", busqueda:q=>"https://rzekl.com/g/1e8d114494aacdd4579716525dc3e8/?ulp="+encodeURIComponent("https://www.aliexpress.com/wholesale?SearchText="+q), desc:"Precios de fábrica y protección al comprador."},
  alibaba:  {nombre:"Alibaba",    confiabilidad:90, entregaTexto:"10-25 días", entregaDias:17, url:"https://rzekl.com/g/pm1aev55claacdd45797219aa26f6f/", desc:"Mayorista B2B y fabricantes directos, Trade Assurance."},
- vevor:    {nombre:"VEVOR",      confiabilidad:90, entregaTexto:"3-7 días",   entregaDias:5,  url:"https://vevorca.pxf.io/2R6B7O", desc:"Maquinaria, taller y herramientas robustas."},
+ vevor:    {nombre:"VEVOR",      confiabilidad:90, entregaTexto:"3-7 días",   entregaDias:5,  url:"https://vevorca.pxf.io/2R6B7O", busqueda:q=>"https://vevorca.pxf.io/2R6B7O?u="+encodeURIComponent("https://www.vevor.com/s/"+q), desc:"Maquinaria, taller y herramientas robustas."},
  promeed:  {nombre:"Promeed Silk", confiabilidad:88, entregaTexto:"5-10 días", entregaDias:7, url:"https://promeed.sjv.io/oNKaMe", desc:"Seda Mulberry 100% pura, grado 6A."},
  flikeze:  {nombre:"FliKEZE",    confiabilidad:84, entregaTexto:"5-12 días",  entregaDias:8,  url:"https://hkbrightstartlimited.sjv.io/WOeP5O", desc:"Hogar inteligente y accesorios ergonómicos."},
  fitory:   {nombre:"Fitory Footwear", confiabilidad:84, entregaTexto:"5-12 días", entregaDias:8, url:"https://jinyuinternationaltradingcolimited.sjv.io/5k1eAb", desc:"Calzado ergonómico y sandalias cómodas."},
@@ -165,9 +165,10 @@ const RUTAS_NICHO={
  moda:["fitory","temu","amazon","ebay"],
  viajes:["klook"],
  suscripciones:["primevideo","primeebt","amazonmusic","amazon"],
- global:["amazon","gemelos","temu","aliexpress","ebay"]
+ descanso:["amazon","temu","aliexpress","ebay"],
+ global:["amazon","temu","aliexpress","ebay"]
 };
-const PALABRAS_NICHO={herramientas:["taladro","herramienta","soldadora","sierra","llave","torno","compresor"],repuestos:["repuesto","motor","freno","alternador","bomba","filtro","auto","carro"],belleza:["lente","contacto","maquillaje","seda","almohada","pijama","belleza","pelo","cabello"],hogar:["hogar","cocina","organizador","lámpara","lampara"],moda:["sandalia","zapato","calzado","tenis","ropa"],viajes:["hotel","tour","viaje","vuelo","atracción","atraccion","entrada"],suscripciones:["prime","streaming","suscripción","suscripcion","película","pelicula","música","musica","ebt","snap","medicaid","video","podcast"]};
+const PALABRAS_NICHO={descanso:["colchon","colchón","cama","almohada","somier","edredon","edredón","sabana","sábana"],herramientas:["taladro","herramienta","soldadora","sierra","llave","torno","compresor"],repuestos:["repuesto","motor","freno","alternador","bomba","filtro","auto","carro"],belleza:["lente","contacto","maquillaje","seda","pijama","belleza","pelo","cabello"],hogar:["hogar","cocina","organizador","lámpara","lampara"],moda:["sandalia","zapato","calzado","tenis","ropa"],viajes:["hotel","tour","viaje","vuelo","atracción","atraccion","entrada"],suscripciones:["prime","streaming","suscripción","suscripcion","película","pelicula","música","musica","ebt","snap","medicaid","video","podcast"]};
 
 /* PRODUCTOS del catálogo (ofertas.json): ofertas de PRODUCTO concretas cargadas
    desde APIs/feeds oficiales de afiliado (ver actualizar-ofertas.js y README).
@@ -195,7 +196,7 @@ function detectarNicho(q,nicho){
 }
 function enlaceTienda(tiendaId,q){
  const t=TIENDAS[tiendaId];
- if(q && t.busqueda) return t.busqueda(q); /* Amazon y eBay: búsqueda con afiliado */
+ if(q && t.busqueda) return t.busqueda(q); /* Amazon, eBay, Temu, AliExpress y VEVOR: búsqueda exacta del producto con afiliado */
  return t.url; /* resto: enlace base de afiliado */
 }
 /* Scoring (igual que v2): costo total 50% + entrega 25% + confiabilidad 25%.
