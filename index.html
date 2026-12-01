@@ -170,7 +170,14 @@ const RUTAS_NICHO={
 };
 const PALABRAS_NICHO={descanso:["colchon","colchón","cama","almohada","somier","edredon","edredón","sabana","sábana"],herramientas:["taladro","herramienta","soldadora","sierra","llave","torno","compresor"],repuestos:["repuesto","motor","freno","alternador","bomba","filtro","auto","carro"],belleza:["lente","contacto","maquillaje","seda","pijama","belleza","pelo","cabello"],hogar:["hogar","cocina","organizador","lámpara","lampara"],moda:["sandalia","zapato","calzado","tenis","ropa"],viajes:["hotel","tour","viaje","vuelo","atracción","atraccion","entrada"],suscripciones:["prime","streaming","suscripción","suscripcion","película","pelicula","música","musica","ebt","snap","medicaid","video","podcast"]};
 
-/* PRODUCTOS del catálogo (ofertas.json): ofertas de PRODUCTO concretas cargadas
+/* VARIANTE BORRADOR — "Envío: a calcular en la tienda" — PENDIENTE de la decisión
+   de Yosvel (30 nov 2026). NO es la página activa: si la aprueba, este archivo
+   reemplaza a ahorratodo-chic-v3.html (y su actualizador gemelo reemplaza a
+   actualizar-ofertas.js) antes de la corrida de las 6:00 a. m. Diferencia única:
+   los productos con precio REAL pero envio: null ENTRAN al top 3 y la tarjeta
+   muestra "Envío: a calcular en la tienda" SIN costo total inventado (el ranking
+   usa entrega 50% + confiabilidad 50% para ellos, como ya hacía puntuar()).
+   PRODUCTOS del catálogo (ofertas.json): ofertas de PRODUCTO concretas cargadas
    desde APIs/feeds oficiales de afiliado (ver actualizar-ofertas.js y README).
    Cada producto trae: nombre, imagen, tienda, precio, envio, moneda,
    entregaDias/entregaTexto, confiabilidad, urlAfiliado, fuente, actualizado.
@@ -245,7 +252,7 @@ function comparar(){
  /* 1) OFERTAS DE PRODUCTO del catálogo: productos concretos que coinciden
        con el texto buscado, en cualquier nicho. */
  let prods=PRODUCTOS.filter(p=>
-   typeof p.precio==="number" && typeof p.envio==="number" &&
+   typeof p.precio==="number" && (typeof p.envio==="number" || p.envio===null) &&
    coincide(p,q)
  ).map(p=>{const t=TIENDAS[p.tienda]||{};return{
    tipo:"producto",
@@ -253,7 +260,7 @@ function comparar(){
    tiendaNombre:t.nombre||p.tienda,
    nombre:p.nombre||p.producto||"",
    imagen:p.imagen||"",
-   precio:p.precio, envio:p.envio, costoTotal:p.precio+p.envio,
+   precio:p.precio, envio:p.envio, costoTotal:(typeof p.envio==="number"?p.precio+p.envio:null),
    moneda:p.moneda||"USD",
    entregaDias:(typeof p.entregaDias==="number"?p.entregaDias:(t.entregaDias||7)),
    entregaTexto:p.entregaTexto||t.entregaTexto||"",
@@ -287,8 +294,8 @@ function renderProductos(top,q){
    <span class="store-tag">${esc(c.tiendaNombre)}</span>
    <h3>${esc(c.nombre)}</h3>
    <div class="why">${c.razon}</div>
-   <div class="meta">Precio: <strong>${dinero(c.precio,c.moneda)}</strong> · Envío: <strong>${c.envio===0?'GRATIS':dinero(c.envio,c.moneda)}</strong></div>
-   <div class="total"><small>COSTO TOTAL</small><br>${dinero(c.costoTotal,c.moneda)}</div>
+   <div class="meta">Precio <strong>antes de envío</strong>: <strong>${dinero(c.precio,c.moneda)}</strong> · Envío: <strong>${c.envio===0?'GRATIS':(typeof c.envio==="number"?dinero(c.envio,c.moneda):'a calcular en la tienda')}</strong></div>
+   ${typeof c.costoTotal==="number"?`<div class="total"><small>COSTO TOTAL</small><br>${dinero(c.costoTotal,c.moneda)}</div>`:`<div class="total"><small>PRECIO ANTES DE ENVÍO</small><br>${dinero(c.precio,c.moneda)}<br><small>+ envío a calcular en la tienda</small></div>`}
    <div class="meta">🚚 Entrega: <strong>${esc(c.entregaTexto||(c.entregaDias+' días'))}</strong></div>
    <div class="meta">🛡️ Confiabilidad: <strong>${c.confiabilidad}/100</strong> · Score: <strong>${c.score}/100</strong></div>
    <div class="scorebar"><i style="width:${c.score}%"></i></div>
@@ -330,7 +337,7 @@ function inicio(){
  const box=document.getElementById('resultados');
  if(!box || box.dataset.buscado) return;
  if(PRODUCTOS.length){
-   const top=puntuar(PRODUCTOS.filter(p=>typeof p.envio==="number").map(p=>{const t=TIENDAS[p.tienda]||{};return{tipo:"producto",tiendaId:p.tienda,tiendaNombre:t.nombre||p.tienda,nombre:p.nombre||p.producto||"",imagen:p.imagen||"",precio:p.precio,envio:p.envio,costoTotal:p.precio+p.envio,moneda:p.moneda||"USD",entregaDias:(typeof p.entregaDias==="number"?p.entregaDias:(t.entregaDias||7)),entregaTexto:p.entregaTexto||t.entregaTexto||"",confiabilidad:(typeof p.confiabilidad==="number"?p.confiabilidad:(t.confiabilidad||80)),url:p.urlAfiliado||enlaceTienda(p.tienda,""),fuente:p.fuente||"",actualizado:p.actualizado||FEED_ACTUALIZADO};})).slice(0,3);
+   const top=puntuar(PRODUCTOS.filter(p=>typeof p.envio==="number"||p.envio===null).map(p=>{const t=TIENDAS[p.tienda]||{};return{tipo:"producto",tiendaId:p.tienda,tiendaNombre:t.nombre||p.tienda,nombre:p.nombre||p.producto||"",imagen:p.imagen||"",precio:p.precio,envio:p.envio,costoTotal:(typeof p.envio==="number"?p.precio+p.envio:null),moneda:p.moneda||"USD",entregaDias:(typeof p.entregaDias==="number"?p.entregaDias:(t.entregaDias||7)),entregaTexto:p.entregaTexto||t.entregaTexto||"",confiabilidad:(typeof p.confiabilidad==="number"?p.confiabilidad:(t.confiabilidad||80)),url:p.urlAfiliado||enlaceTienda(p.tienda,""),fuente:p.fuente||"",actualizado:p.actualizado||FEED_ACTUALIZADO};})).slice(0,3);
    if(top.length){ razones(top); renderProductos(top,""); return; }
  }
  box.innerHTML='<p class="note">👆 Escribe un producto (ej. <strong>zapatos</strong>, <strong>taladro</strong>, <strong>lentes de color</strong>) y pulsa <strong>Comparar</strong>: aquí saldrán sus ofertas con foto, precio, envío y costo total.</p>';
