@@ -356,15 +356,12 @@ fetch('ofertas.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
  inicio();
 }).catch(()=>{estadoFeed(); inicio();});
 
-/* Estado inicial: si ya hay productos reales cargados, muestra las 3 mejores
-   ofertas como destacadas; si no, un texto guía (nunca rutas disfrazadas). */
+/* Estado inicial: la página abre LIMPIA, sin productos (decisión de Yosvel,
+   1 dic 2026). Solo un texto guía; los resultados salen únicamente cuando
+   el cliente busca algo y pulsa Comparar. */
 function inicio(){
  const box=document.getElementById('resultados');
  if(!box || box.dataset.buscado) return;
- if(PRODUCTOS.length){
-   const ranked=puntuar(PRODUCTOS.filter(p=>typeof p.envio==="number"||p.envio===null).map(p=>{const t=TIENDAS[p.tienda]||{};return{tipo:"producto",tiendaId:p.tienda,tiendaNombre:t.nombre||p.tienda,nombre:p.nombre||p.producto||"",imagen:p.imagen||"",precio:p.precio,envio:p.envio,costoTotal:(typeof p.envio==="number"?p.precio+p.envio:null),moneda:p.moneda||"USD",entregaDias:(typeof p.entregaDias==="number"?p.entregaDias:(t.entregaDias||7)),entregaTexto:p.entregaTexto||t.entregaTexto||"",confiabilidad:(typeof p.confiabilidad==="number"?p.confiabilidad:(t.confiabilidad||80)),url:p.urlAfiliado||enlaceTienda(p.tienda,""),fuente:p.fuente||"",actualizado:p.actualizado||FEED_ACTUALIZADO};})).slice(0,10);
-   if(ranked.length){ razones(ranked); renderProductos(ranked.slice(0,3),ranked.slice(3),""); return; }
- }
  box.innerHTML='<p class="note">👆 Escribe un producto (ej. <strong>zapatos</strong>, <strong>taladro</strong>, <strong>lentes de color</strong>) y pulsa <strong>Comparar</strong>: aquí saldrán sus ofertas con foto y precio.</p>';
 }
 
