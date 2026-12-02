@@ -37,8 +37,15 @@ h1,h2,h3,h4{font-family:var(--head)}
 input,select{width:100%;padding:18px 20px;background:rgba(4,9,20,.95);border:2px solid var(--neon-cyan);border-radius:12px;color:#fff;font-family:var(--font);font-size:1.15em;box-shadow:0 0 16px rgba(0,240,255,.22)}
 input::placeholder{color:#94a3b8}
 input:focus,select:focus{outline:none;border-color:#fff;box-shadow:0 0 24px rgba(0,240,255,.5)}
-.btn-main{background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));color:#fff;border:none;padding:18px 34px;border-radius:12px;font-weight:800;cursor:pointer;font-family:var(--font);font-size:1.1em;white-space:nowrap}
-.btn-main:hover{background:#fff;color:#000}
+/* Buscador y botón Comparar en ÁMBAR/DORADO (pedido de Yosvel, 2 dic 2026):
+   el cian se camuflaba con el resto de la página; el ámbar contrasta con el
+   fondo azul oscuro y con los neones cian/magenta, se localiza de un vistazo
+   y combina con el dorado ya usado en la oferta #1. */
+#comparador input{border:3px solid #ffb300;background:rgba(26,18,4,.97);box-shadow:0 0 22px rgba(255,179,0,.45)}
+#comparador input::placeholder{color:#d8c49a}
+#comparador input:focus{border-color:#ffd54f;box-shadow:0 0 30px rgba(255,179,0,.7)}
+.btn-main{background:linear-gradient(135deg,#ffb300,#ff6f00);color:#1a1000;border:none;padding:18px 34px;border-radius:12px;font-weight:800;cursor:pointer;font-family:var(--font);font-size:1.1em;white-space:nowrap;box-shadow:0 0 22px rgba(255,150,0,.5)}
+.btn-main:hover{background:#ffd54f;color:#1a1000}
 .feed-status{font-size:.8em;color:var(--muted);margin-top:10px}
 .feed-status .warn{color:#ffb74d;font-weight:700}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
