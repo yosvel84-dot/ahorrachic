@@ -47,9 +47,11 @@ input:focus,select:focus{outline:none;border-color:#fff;box-shadow:0 0 24px rgba
 .btn-main{background:linear-gradient(135deg,#ffb300,#ff6f00);color:#1a1000;border:none;padding:18px 34px;border-radius:12px;font-weight:800;cursor:pointer;font-family:var(--font);font-size:1.1em;white-space:nowrap;box-shadow:0 0 22px rgba(255,150,0,.5)}
 .btn-main:hover{background:#ffd54f;color:#1a1000}
 .feed-status{font-size:.8em;color:var(--muted);margin-top:10px}
-.coupon-card{background:rgba(26,18,4,.92);border:2px dashed #ffb300;border-radius:10px;padding:14px;position:relative}
-.coupon-card h3{margin:6px 0 4px;font-size:.98em}
-.coupon-disc{font-family:var(--head);font-size:1.5em;font-weight:800;color:#ffb300}
+ .coupon-card{background:rgba(26,18,4,.92);border:2px dashed #ffb300;border-radius:10px;padding:10px;position:relative;overflow:hidden;overflow-wrap:anywhere;word-break:break-word}
+.coupon-card h3{margin:4px 0 2px;font-size:.88em}
+.coupon-disc{font-family:var(--head);font-size:1.25em;font-weight:800;color:#ffb300}
+#cuponesGrid,#rebajasGrid{grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}
+#cuponesBox .top-card{overflow:hidden;overflow-wrap:anywhere;word-break:break-word;padding:12px}
 .coupon-code{display:inline-block;background:#ffb300;color:#1a1000;font-weight:800;border-radius:6px;padding:4px 10px;margin:6px 0;cursor:pointer;letter-spacing:.5px}
 .deal-off{position:absolute;top:-11px;right:12px;background:linear-gradient(135deg,#ff5722,#ffb300);color:#1a1000;font-weight:800;font-size:.78em;padding:3px 10px;border-radius:20px}
 .old-price{text-decoration:line-through;color:var(--muted);font-size:.85em}
