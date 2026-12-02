@@ -145,10 +145,10 @@ const TIENDAS={
  gemelos:  {nombre:"Tienda Mis Gemelos", confiabilidad:90, entregaTexto:"3-7 días", entregaDias:5, url:"https://muse.ai/s/pagina-web-de-la-tienda-mis-gemelos-xhn6xxxbxw4o1fv/2IoKTO2Ir-BNgAi8ndKcXUbN7aoaJcIITHjNSZ85guU", desc:"Tienda oficial con catálogo exclusivo."},
  klook:    {nombre:"Klook Viajes", confiabilidad:93, entregaTexto:"Confirmación inmediata", entregaDias:0, url:"https://klook.tpx.lt/LKyeG1Fo", desc:"Hoteles, tours, atracciones y traslados."},
  temu:     {nombre:"Temu",       confiabilidad:85, entregaTexto:"5-12 días",  entregaDias:8,  url:"https://temu.to/k/p3t3h4hf35v", busqueda:q=>"https://www.temu.com/search_result.html?search_key="+encodeURIComponent(q)+"&_x_ads_channel=kol_affiliate&_x_campaign=affiliate&_x_cid=6009619061kol_affiliate", desc:"Ofertas y cupones en millones de productos."},
- ebay:     {nombre:"eBay",       confiabilidad:94, entregaTexto:"3-10 días",  entregaDias:6,  url:"https://www.ebay.com/?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339158162&customid=AhorraTodoChic&toolid=10001&mkevt=1", busqueda:q=>"https://www.ebay.com/?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339158162&customid=AhorraTodoChic&toolid=10001&mkevt=1&_nkw="+encodeURIComponent(q), desc:"Marketplace global, subastas y garantía eBay."},
+ ebay:     {nombre:"eBay",       confiabilidad:94, entregaTexto:"3-10 días",  entregaDias:6,  url:"https://www.ebay.com/?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339158162&customid=AhorraTodoChic&toolid=10001&mkevt=1", busqueda:q=>"https://www.ebay.com/sch/i.html?_nkw="+encodeURIComponent(q)+"&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339158162&customid=AhorraTodoChic&toolid=10001&mkevt=1", desc:"Marketplace global, subastas y garantía eBay."},
  aliexpress:{nombre:"AliExpress", confiabilidad:88, entregaTexto:"7-15 días", entregaDias:11, url:"https://rzekl.com/g/1e8d114494aacdd4579716525dc3e8/", busqueda:q=>"https://rzekl.com/g/1e8d114494aacdd4579716525dc3e8/?ulp="+encodeURIComponent("https://www.aliexpress.com/wholesale?SearchText="+q), desc:"Precios de fábrica y protección al comprador."},
  alibaba:  {nombre:"Alibaba",    confiabilidad:90, entregaTexto:"10-25 días", entregaDias:17, url:"https://rzekl.com/g/pm1aev55claacdd45797219aa26f6f/", desc:"Mayorista B2B y fabricantes directos, Trade Assurance."},
- vevor:    {nombre:"VEVOR",      confiabilidad:90, entregaTexto:"3-7 días",   entregaDias:5,  url:"https://vevorca.pxf.io/2R6B7O", busqueda:q=>"https://vevorca.pxf.io/2R6B7O?u="+encodeURIComponent("https://www.vevor.com/s/"+q), desc:"Maquinaria, taller y herramientas robustas."},
+ vevor:    {nombre:"VEVOR",      confiabilidad:90, entregaTexto:"3-7 días",   entregaDias:5,  url:"https://vevorca.pxf.io/2R6B7O", busqueda:q=>"https://vevorca.pxf.io/2R6B7O?u="+encodeURIComponent("https://www.vevor.ca/s/"+traducirBusqueda(q)), desc:"Maquinaria, taller y herramientas robustas."},
  promeed:  {nombre:"Promeed Silk", confiabilidad:88, entregaTexto:"5-10 días", entregaDias:7, url:"https://promeed.sjv.io/oNKaMe", desc:"Seda Mulberry 100% pura, grado 6A."},
  flikeze:  {nombre:"FliKEZE",    confiabilidad:84, entregaTexto:"5-12 días",  entregaDias:8,  url:"https://hkbrightstartlimited.sjv.io/WOeP5O", desc:"Hogar inteligente y accesorios ergonómicos."},
  fitory:   {nombre:"Fitory Footwear", confiabilidad:84, entregaTexto:"5-12 días", entregaDias:8, url:"https://jinyuinternationaltradingcolimited.sjv.io/5k1eAb", desc:"Calzado ergonómico y sandalias cómodas."},
@@ -204,6 +204,14 @@ function detectarNicho(q,nicho){
  const t=q.toLowerCase();
  for(const n in PALABRAS_NICHO){ if(PALABRAS_NICHO[n].some(w=>t.includes(w))) return n; }
  return "global";
+}
+/* Traducción ES→EN SOLO para el enlace de búsqueda de VEVOR: su campaña de
+   afiliado es de Canadá (vevor.ca) y su buscador es en inglés; con el término
+   en español no da resultados y con destino vevor.com el enlace da error
+   (verificado en vivo el 1 dic 2026). No altera ningún dato del catálogo. */
+const TRADUCE_BUSQUEDA={taladro:"drill",taladros:"drill",soldadora:"welder",sierra:"saw",llave:"wrench",llaves:"wrench",compresor:"compressor",herramienta:"tools",herramientas:"tools",repuesto:"parts",repuestos:"parts",inalambrico:"cordless","inalámbrico":"cordless",toalla:"towel",toallas:"towels",zapato:"shoes",zapatos:"shoes",sandalia:"sandals",sandalias:"sandals",cama:"bed",colchon:"mattress","colchón":"mattress",filtro:"filter",freno:"brake",bomba:"pump",cocina:"kitchen",lampara:"lamp","lámpara":"lamp",silla:"chair",mesa:"table",puerta:"door",piscina:"pool",carpa:"tent",bicicleta:"bike",manguera:"hose",generador:"generator",escalera:"ladder",aspiradora:"vacuum",ventilador:"fan",horno:"oven",nevera:"fridge",lavadora:"washer"};
+function traducirBusqueda(q){
+ return String(q||'').split(/\s+/).map(w=>TRADUCE_BUSQUEDA[w.toLowerCase()]||w).join(' ');
 }
 function enlaceTienda(tiendaId,q){
  const t=TIENDAS[tiendaId];
