@@ -47,6 +47,12 @@ input:focus,select:focus{outline:none;border-color:#fff;box-shadow:0 0 24px rgba
 .btn-main{background:linear-gradient(135deg,#ffb300,#ff6f00);color:#1a1000;border:none;padding:18px 34px;border-radius:12px;font-weight:800;cursor:pointer;font-family:var(--font);font-size:1.1em;white-space:nowrap;box-shadow:0 0 22px rgba(255,150,0,.5)}
 .btn-main:hover{background:#ffd54f;color:#1a1000}
 .feed-status{font-size:.8em;color:var(--muted);margin-top:10px}
+.coupon-card{background:rgba(26,18,4,.92);border:2px dashed #ffb300;border-radius:10px;padding:14px;position:relative}
+.coupon-card h3{margin:6px 0 4px;font-size:.98em}
+.coupon-disc{font-family:var(--head);font-size:1.5em;font-weight:800;color:#ffb300}
+.coupon-code{display:inline-block;background:#ffb300;color:#1a1000;font-weight:800;border-radius:6px;padding:4px 10px;margin:6px 0;cursor:pointer;letter-spacing:.5px}
+.deal-off{position:absolute;top:-11px;right:12px;background:linear-gradient(135deg,#ff5722,#ffb300);color:#1a1000;font-weight:800;font-size:.78em;padding:3px 10px;border-radius:20px}
+.old-price{text-decoration:line-through;color:var(--muted);font-size:.85em}
 .feed-status .warn{color:#ffb74d;font-weight:700}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
 .top-card{background:rgba(8,16,34,.92);border:1px solid var(--neon-cyan);border-radius:10px;padding:16px;position:relative}
@@ -122,6 +128,14 @@ footer a{color:var(--neon-cyan)}
 <p class="note" style="margin-top:12px"><span class="es-text">Los tiempos de entrega mostrados son rangos típicos estimados de cada tienda, no promesas. El precio y la disponibilidad definitivos son los de la tienda al momento de entrar, y pueden cambiar.</span><span class="en-text">Delivery times are typical estimated ranges from each store, not promises. Final price and availability are the store's at the moment you enter, and may change.</span></p>
 </section>
 
+<section class="cardbox" id="cuponesBox" style="display:none">
+<h2>🎟️ <span class="es-text">Cupones y ofertas del día</span><span class="en-text">Today's coupons &amp; deals</span></h2>
+<p class="sub"><span class="es-text">Cupones oficiales vigentes de nuestras tiendas afiliadas y las mayores rebajas del catálogo de hoy. Se actualizan a diario; si un cupón venció, desaparece solo.</span><span class="en-text">Current official coupons from our affiliated stores and today's biggest catalog discounts. Updated daily; expired coupons disappear on their own.</span></p>
+<div class="grid3" id="cuponesGrid"></div>
+<h3 id="rebajasTitulo" style="margin:18px 0 4px;display:none">🔥 <span class="es-text">Mayores rebajas de hoy</span><span class="en-text">Today's biggest price drops</span></h3>
+<div class="grid3" id="rebajasGrid"></div>
+</section>
+
 <section class="cardbox">
 <h2 style="text-align:center;margin-bottom:12px">⚖️ <span class="es-text">Información legal y transparencia</span><span class="en-text">Legal &amp; transparency</span></h2>
 <div class="legal-grid">
@@ -195,6 +209,7 @@ const PALABRAS_NICHO={descanso:["colchon","colchón","cama","almohada","somier",
    La página IGNORA los marcados "ejemplo": true y cualquiera sin precio
    numérico real: nunca se inventa un producto ni un precio. */
 let PRODUCTOS=[];
+let CUPONES=[];
 let FEED_ACTUALIZADO=null;
 let FEED_VENCIDO=false;
 const FEED_MAX_HORAS=48; // Protección aprobada por Yosvel (2 dic 2026): si el feed pasa de 48 h, no se muestran precios viejos.
@@ -291,7 +306,7 @@ function comparar(){
    tiendaNombre:t.nombre||p.tienda,
    nombre:p.nombre||p.producto||"",
    imagen:p.imagen||"",
-   precio:p.precio, envio:p.envio, costoTotal:(typeof p.envio==="number"?p.precio+p.envio:null),
+   precio:p.precio, precioAnterior:(typeof p.precioAnterior==="number"?p.precioAnterior:null), envio:p.envio, costoTotal:(typeof p.envio==="number"?p.precio+p.envio:null),
    moneda:p.moneda||"USD",
    entregaDias:(typeof p.entregaDias==="number"?p.entregaDias:(t.entregaDias||7)),
    entregaTexto:p.entregaTexto||t.entregaTexto||"",
@@ -329,7 +344,7 @@ function tarjetaProducto(c,i){
    <span class="store-tag">${esc(c.tiendaNombre)}</span>
    <h3>${esc(c.nombre)}</h3>
    <div class="why">${c.razon}</div>
-   <div class="meta">Precio <strong>antes de envío</strong>: <strong>${dinero(c.precio,c.moneda)}</strong> · Envío: <strong>${c.envio===0?'GRATIS':(typeof c.envio==="number"?dinero(c.envio,c.moneda):'a calcular en la tienda')}</strong></div>
+   <div class="meta">Precio <strong>antes de envío</strong>: <strong>${dinero(c.precio,c.moneda)}</strong>${c.precioAnterior&&c.precioAnterior>c.precio?` · <span class="old-price">${dinero(c.precioAnterior,c.moneda)}</span> <strong style="color:#ffb300">-${Math.round((1-c.precio/c.precioAnterior)*100)}%</strong>`:''} · Envío: <strong>${c.envio===0?'GRATIS':(typeof c.envio==="number"?dinero(c.envio,c.moneda):'a calcular en la tienda')}</strong></div>
    ${typeof c.costoTotal==="number"?`<div class="total"><small>COSTO TOTAL</small><br>${dinero(c.costoTotal,c.moneda)}</div>`:`<div class="total"><small>PRECIO ANTES DE ENVÍO</small><br>${dinero(c.precio,c.moneda)}<br><small>+ envío a calcular en la tienda</small></div>`}
    <div class="meta">🚚 Entrega: <strong>${esc(c.entregaTexto||(c.entregaDias+' días'))}</strong></div>
    <div class="meta">🛡️ Confiabilidad: <strong>${c.confiabilidad}/100</strong> · Score: <strong>${c.score}/100</strong></div>
@@ -374,12 +389,14 @@ function estadoFeed(){
    Se ignoran los marcados "ejemplo": true y los que no traen precio numérico real. */
 fetch('ofertas.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
  FEED_ACTUALIZADO=d.actualizado||null;
+ CUPONES=Array.isArray(d.cupones)?d.cupones:[];
  FEED_VENCIDO=feedExpirado();
  // Si el catálogo está vencido (>48 h o sin fecha válida), se ocultan los
  // productos con precio y la búsqueda cae en las rutas oficiales de tienda.
  PRODUCTOS=FEED_VENCIDO?[]:(d.ofertas||[]).filter(o=>!o.ejemplo && typeof o.precio==="number");
  estadoFeed();
  inicio();
+ renderCupones();
 }).catch(()=>{estadoFeed(); inicio();});
 
 /* Estado inicial: la página abre LIMPIA, sin productos (decisión de Yosvel,
@@ -391,6 +408,51 @@ function inicio(){
  box.innerHTML='<p class="note">👆 Escribe un producto (ej. <strong>zapatos</strong>, <strong>taladro</strong>, <strong>lentes de color</strong>) y pulsa <strong>Comparar</strong>: aquí saldrán sus ofertas con foto y precio.</p>';
 }
 
+/* Sección "Cupones y ofertas del día" (pedida por Yosvel, 2 dic 2026):
+   cupones oficiales vigentes del feed (Admitad) + mayores rebajas del
+   catálogo calculadas con el precio anterior real del feed. Si el feed
+   está vencido (>48 h) la sección entera se oculta, igual que los
+   productos con precio. */
+function renderCupones(){
+ const box=document.getElementById('cuponesBox');
+ if(!box) return;
+ if(FEED_VENCIDO || feedExpirado()){ box.style.display='none'; return; }
+ const cg=document.getElementById('cuponesGrid');
+ cg.innerHTML=(CUPONES||[]).slice(0,6).map(c=>{
+   const t=TIENDAS[c.tienda]||{};
+   const url=c.url||enlaceTienda(c.tienda,'');
+   return `<article class="coupon-card">
+    <span class="store-tag">${esc(t.nombre||c.tienda)}</span>
+    ${c.descuento?`<div class="coupon-disc">${esc(c.descuento)} <small style="font-size:.5em">OFF</small></div>`:''}
+    <h3>${esc(c.nombre)}</h3>
+    ${c.descripcion?`<div class="meta">${esc(c.descripcion)}</div>`:''}
+    ${c.codigo?`<span class="coupon-code" title="Toca para copiar" onclick="if(navigator.clipboard)navigator.clipboard.writeText('${esc(c.codigo)}');this.textContent='¡Copiado! ${esc(c.codigo)}';">${esc(c.codigo)}</span>`:''}
+    ${c.vence?`<div class="meta">⏳ Vence: <strong>${esc(String(c.vence).slice(0,10))}</strong></div>`:''}
+    <a class="btn-buy" href="${esc(url)}" target="_blank" rel="sponsored noopener">Usar en ${esc(t.nombre||c.tienda)} →</a>
+   </article>`;
+ }).join('');
+ const rebajas=(PRODUCTOS||[]).filter(x=>typeof x.precioAnterior==="number" && x.precioAnterior>x.precio)
+   .map(x=>({...x,descPct:Math.round((1-x.precio/x.precioAnterior)*100)}))
+   .filter(x=>x.descPct>=15).sort((a,b)=>b.descPct-a.descPct).slice(0,6);
+ const rt=document.getElementById('rebajasTitulo');
+ const rg=document.getElementById('rebajasGrid');
+ if(rebajas.length){
+   rt.style.display='block';
+   rg.innerHTML=rebajas.map(x=>{
+     const t=TIENDAS[x.tienda]||{};
+     return `<article class="top-card">
+      <span class="deal-off">-${x.descPct}%</span>
+      ${x.imagen?`<img class="prod-img" src="${esc(x.imagen)}" alt="${esc(x.nombre||'')}" loading="lazy" onerror="this.outerHTML='<div class=\'prod-img-ph\'>🛍️</div>'">`:`<div class="prod-img-ph">🛍️</div>`}
+      <span class="store-tag">${esc(t.nombre||x.tienda)}</span>
+      <h3>${esc(x.nombre||x.producto||'')}</h3>
+      <div class="meta">Precio <strong>antes de envío</strong> · Envío: <strong>a calcular en la tienda</strong></div>
+      <div class="total"><small>PRECIO ANTES DE ENVÍO</small><br>${dinero(x.precio,x.moneda)} <span class="old-price">${dinero(x.precioAnterior,x.moneda)}</span></div>
+      <a class="btn-buy" href="${esc(x.urlAfiliado||enlaceTienda(x.tienda,''))}" target="_blank" rel="sponsored noopener">Comprar en ${esc(t.nombre||x.tienda)} →</a>
+     </article>`;
+   }).join('');
+ } else { rt.style.display='none'; rg.innerHTML=''; }
+ box.style.display=(cg.innerHTML||rebajas.length)?'block':'none';
+}
 function toggleLanguage(){
  currentLang=currentLang==='es'?'en':'es';
  document.querySelectorAll('.es-text').forEach(e=>e.style.display=currentLang==='es'?'inline':'none');
