@@ -63,6 +63,10 @@ input:focus,select:focus{outline:none;border-color:#fff;box-shadow:0 0 24px rgba
 .store-tag{display:inline-block;font-size:.72em;font-weight:800;color:#000;background:linear-gradient(135deg,var(--neon-cyan),#7dd3fc);padding:2px 9px;border-radius:20px;margin-bottom:6px}
 .route-tag{display:inline-block;font-size:.72em;font-weight:800;color:#ffb74d;border:1px dashed #ffb74d;padding:2px 9px;border-radius:20px;margin-bottom:6px}
 .fallback-msg{grid-column:1/-1;background:rgba(255,153,0,.08);border:1px dashed #ffb74d;border-radius:10px;padding:14px 16px;color:#ffe0b2;font-size:.92em}
+.more-wrap{grid-column:1/-1;text-align:center}
+.more-btn{background:transparent;border:2px solid var(--neon-cyan);color:var(--neon-cyan);padding:10px 22px;border-radius:8px;font-weight:800;cursor:pointer;font-size:.95em}
+.more-btn:hover{background:rgba(0,240,255,.12)}
+.extra-grid{display:contents}
 .legal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
 details{background:rgba(8,16,34,.7);border:1px solid rgba(0,240,255,.15);border-radius:6px}
 summary{padding:9px 11px;cursor:pointer;color:var(--neon-cyan);font-weight:600;font-size:.85em}
@@ -158,15 +162,15 @@ const TIENDAS={
 
 /* Rutas por nicho: a qué tiendas se envía cada búsqueda (semilla, sin precios) */
 const RUTAS_NICHO={
- herramientas:["vevor","amazon","aliexpress","ebay"],
+ herramientas:["vevor","amazon","aliexpress","ebay","alibaba"],
  repuestos:["aliexpress","ebay","amazon","alibaba"],
- belleza:["wooeye","amazon","aliexpress","temu"],
- hogar:["promeed","flikeze","amazon","temu"],
- moda:["fitory","temu","amazon","ebay"],
+ belleza:["wooeye","amazon","aliexpress","temu","promeed"],
+ hogar:["promeed","flikeze","amazon","temu","aliexpress","ebay"],
+ moda:["fitory","temu","amazon","ebay","aliexpress"],
  viajes:["klook"],
  suscripciones:["primevideo","primeebt","amazonmusic","amazon"],
  descanso:["amazon","temu","aliexpress","ebay"],
- global:["amazon","temu","aliexpress","ebay"]
+ global:["amazon","temu","aliexpress","ebay","alibaba"]
 };
 const PALABRAS_NICHO={descanso:["colchon","colchón","cama","almohada","somier","edredon","edredón","sabana","sábana"],herramientas:["taladro","herramienta","soldadora","sierra","llave","torno","compresor"],repuestos:["repuesto","motor","freno","alternador","bomba","filtro","auto","carro"],belleza:["lente","contacto","maquillaje","seda","pijama","belleza","pelo","cabello"],hogar:["hogar","cocina","organizador","lámpara","lampara"],moda:["sandalia","zapato","calzado","tenis","ropa"],viajes:["hotel","tour","viaje","vuelo","atracción","atraccion","entrada"],suscripciones:["prime","streaming","suscripción","suscripcion","película","pelicula","música","musica","ebt","snap","medicaid","video","podcast"]};
 
@@ -269,25 +273,29 @@ function comparar(){
    fuente:p.fuente||"", actualizado:p.actualizado||FEED_ACTUALIZADO
  };});
  if(prods.length){
-   const top=puntuar(prods).slice(0,3);
-   razones(top);
-   renderProductos(top,q);
+   const ranked=puntuar(prods).slice(0,10);
+   razones(ranked);
+   renderProductos(ranked.slice(0,3),ranked.slice(3),q);
    return;
  }
  /* 2) RESPALDO: todavía no hay ofertas de producto cargadas para esta búsqueda.
        Se avisa con claridad y se muestran, como máximo, 3 RUTAS de tienda
        etiquetadas como rutas (nunca como ofertas de producto). */
- const ruta=(RUTAS_NICHO[nicho]||RUTAS_NICHO.global).slice(0,3);
+ const ruta=(RUTAS_NICHO[nicho]||RUTAS_NICHO.global).slice(0,10);
  const rutas=ruta.map(id=>{const t=TIENDAS[id];return{
    tipo:"ruta", tiendaId:id, tiendaNombre:t.nombre, nombre:t.desc||"",
    entregaDias:t.entregaDias, entregaTexto:t.entregaTexto,
    confiabilidad:t.confiabilidad, url:enlaceTienda(id,q)
  };});
- renderRutas(puntuar(rutas),q);
+ const rankedR=puntuar(rutas);
+ renderRutas(rankedR.slice(0,3),rankedR.slice(3),q);
 }
-function renderProductos(top,q){
- const box=document.getElementById('resultados');
- box.innerHTML=top.map((c,i)=>`
+function bloqueMas(htmlExtra,cantidad){
+ if(!htmlExtra) return '';
+ return `<div class="more-wrap"><button type="button" class="more-btn" onclick="var e=document.getElementById('extraOpciones');var abierto=e.style.display!=='none';e.style.display=abierto?'none':'contents';this.textContent=abierto?'Ver más opciones (${cantidad}) ▾':'Ver menos ▴';">Ver más opciones (${cantidad}) ▾</button></div><div id="extraOpciones" class="extra-grid" style="display:none">${htmlExtra}</div>`;
+}
+function tarjetaProducto(c,i){
+ return `
   <article class="top-card ${i===0?'rank1':''}">
    <span class="rank">#${i+1} ${i===0?'MEJOR OFERTA':'OFERTA VERIFICADA'}</span>
    ${c.imagen?`<img class="prod-img" src="${esc(c.imagen)}" alt="${esc(c.nombre)}" loading="lazy" onerror="this.outerHTML='<div class=\\'prod-img-ph\\'>🛍️</div>'">`:`<div class="prod-img-ph">🛍️</div>`}
@@ -301,19 +309,28 @@ function renderProductos(top,q){
    <div class="scorebar"><i style="width:${c.score}%"></i></div>
    <div class="meta">🕒 Dato actualizado: <strong>${esc(c.actualizado||FEED_ACTUALIZADO||'—')}</strong>${c.fuente?` · Fuente: <strong>${esc(c.fuente)}</strong>`:''}</div>
    <a class="btn-buy" href="${esc(c.url)}" target="_blank" rel="sponsored noopener">Comprar en ${esc(c.tiendaNombre)} →</a>
-  </article>`).join('');
+  </article>`;
 }
-function renderRutas(rutas,q){
+function renderProductos(top,extra,q){
  const box=document.getElementById('resultados');
- const aviso=`<div class="fallback-msg">🔎 <strong>Estas son las mejores tiendas para buscar “${esc(q||'esa búsqueda')}”.</strong> Entra por aquí y compara el precio en vivo en cada tienda oficial:</div>`;
- box.innerHTML=aviso+rutas.map(c=>`
+ const htmlExtra=(extra||[]).map((c,j)=>tarjetaProducto(c,j+3)).join('');
+ box.innerHTML=top.map((c,i)=>tarjetaProducto(c,i)).join('')+bloqueMas(htmlExtra,(extra||[]).length);
+}
+function tarjetaRuta(c){
+ return `
   <article class="top-card">
    <h3>${esc(c.tiendaNombre)}</h3>
    <div class="meta">${esc(c.nombre)}</div>
    <div class="meta">🚚 Entrega típica estimada: <strong>${esc(c.entregaTexto||(c.entregaDias+' días'))}</strong></div>
    <div class="meta">🛡️ Confiabilidad: <strong>${c.confiabilidad}/100</strong></div>
    <a class="btn-buy" href="${esc(c.url)}" target="_blank" rel="sponsored noopener">Buscar en ${esc(c.tiendaNombre)} →</a>
-  </article>`).join('');
+  </article>`;
+}
+function renderRutas(rutas,extra,q){
+ const box=document.getElementById('resultados');
+ const aviso=`<div class="fallback-msg">🔎 <strong>Estas son las mejores tiendas para buscar “${esc(q||'esa búsqueda')}”.</strong> Entra por aquí y compara el precio en vivo en cada tienda oficial:</div>`;
+ const htmlExtra=(extra||[]).map(c=>tarjetaRuta(c)).join('');
+ box.innerHTML=aviso+rutas.map(c=>tarjetaRuta(c)).join('')+bloqueMas(htmlExtra,(extra||[]).length);
 }
 /* Sin directorio visible: TIENDAS es solo la lista INTERNA de fuentes del comparador. */
 function estadoFeed(){
@@ -337,8 +354,8 @@ function inicio(){
  const box=document.getElementById('resultados');
  if(!box || box.dataset.buscado) return;
  if(PRODUCTOS.length){
-   const top=puntuar(PRODUCTOS.filter(p=>typeof p.envio==="number"||p.envio===null).map(p=>{const t=TIENDAS[p.tienda]||{};return{tipo:"producto",tiendaId:p.tienda,tiendaNombre:t.nombre||p.tienda,nombre:p.nombre||p.producto||"",imagen:p.imagen||"",precio:p.precio,envio:p.envio,costoTotal:(typeof p.envio==="number"?p.precio+p.envio:null),moneda:p.moneda||"USD",entregaDias:(typeof p.entregaDias==="number"?p.entregaDias:(t.entregaDias||7)),entregaTexto:p.entregaTexto||t.entregaTexto||"",confiabilidad:(typeof p.confiabilidad==="number"?p.confiabilidad:(t.confiabilidad||80)),url:p.urlAfiliado||enlaceTienda(p.tienda,""),fuente:p.fuente||"",actualizado:p.actualizado||FEED_ACTUALIZADO};})).slice(0,3);
-   if(top.length){ razones(top); renderProductos(top,""); return; }
+   const ranked=puntuar(PRODUCTOS.filter(p=>typeof p.envio==="number"||p.envio===null).map(p=>{const t=TIENDAS[p.tienda]||{};return{tipo:"producto",tiendaId:p.tienda,tiendaNombre:t.nombre||p.tienda,nombre:p.nombre||p.producto||"",imagen:p.imagen||"",precio:p.precio,envio:p.envio,costoTotal:(typeof p.envio==="number"?p.precio+p.envio:null),moneda:p.moneda||"USD",entregaDias:(typeof p.entregaDias==="number"?p.entregaDias:(t.entregaDias||7)),entregaTexto:p.entregaTexto||t.entregaTexto||"",confiabilidad:(typeof p.confiabilidad==="number"?p.confiabilidad:(t.confiabilidad||80)),url:p.urlAfiliado||enlaceTienda(p.tienda,""),fuente:p.fuente||"",actualizado:p.actualizado||FEED_ACTUALIZADO};})).slice(0,10);
+   if(ranked.length){ razones(ranked); renderProductos(ranked.slice(0,3),ranked.slice(3),""); return; }
  }
  box.innerHTML='<p class="note">👆 Escribe un producto (ej. <strong>zapatos</strong>, <strong>taladro</strong>, <strong>lentes de color</strong>) y pulsa <strong>Comparar</strong>: aquí saldrán sus ofertas con foto, precio, envío y costo total.</p>';
 }
