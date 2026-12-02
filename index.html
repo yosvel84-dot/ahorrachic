@@ -189,6 +189,18 @@ const PALABRAS_NICHO={descanso:["colchon","colchón","cama","almohada","somier",
    numérico real: nunca se inventa un producto ni un precio. */
 let PRODUCTOS=[];
 let FEED_ACTUALIZADO=null;
+let FEED_VENCIDO=false;
+const FEED_MAX_HORAS=48; // Protección aprobada por Yosvel (2 dic 2026): si el feed pasa de 48 h, no se muestran precios viejos.
+function edadFeedHoras(){
+ if(!FEED_ACTUALIZADO) return null;
+ const t=new Date(FEED_ACTUALIZADO).getTime();
+ if(!Number.isFinite(t)) return null;
+ return (Date.now()-t)/36e5;
+}
+function feedExpirado(){
+ const h=edadFeedHoras();
+ return h===null || h>FEED_MAX_HORAS;
+}
 
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
@@ -344,14 +356,21 @@ function renderRutas(rutas,extra,q){
 function estadoFeed(){
  const el=document.getElementById('feedStatus');
  if(!FEED_ACTUALIZADO){ el.innerHTML='📡 Comparamos en <strong>todas nuestras tiendas afiliadas</strong> para darte las mejores opciones por precio, entrega y confiabilidad.'; return; }
- const horas=(Date.now()-new Date(FEED_ACTUALIZADO).getTime())/36e5;
+ const horas=edadFeedHoras();
+ if(FEED_VENCIDO || feedExpirado()){
+   el.innerHTML='📡 <strong>Datos actualizados: '+FEED_ACTUALIZADO+'</strong> · <span class="warn">⚠️ Este catálogo pasó de 48 horas: ocultamos los precios hasta la próxima actualización. Puedes seguir comparando entrando a cada tienda oficial.</span>';
+   return;
+ }
  el.innerHTML='📡 <strong>Datos actualizados: '+FEED_ACTUALIZADO+'</strong>'+(horas>24?' · <span class="warn">⚠️ Este feed tiene más de 24 horas: verifica el precio en vivo en la tienda antes de comprar.</span>':' · Feed dentro de las últimas 24 horas.');
 }
 /* Carga del catálogo de productos ofertas.json (mismo directorio).
    Se ignoran los marcados "ejemplo": true y los que no traen precio numérico real. */
 fetch('ofertas.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
  FEED_ACTUALIZADO=d.actualizado||null;
- PRODUCTOS=(d.ofertas||[]).filter(o=>!o.ejemplo && typeof o.precio==="number");
+ FEED_VENCIDO=feedExpirado();
+ // Si el catálogo está vencido (>48 h o sin fecha válida), se ocultan los
+ // productos con precio y la búsqueda cae en las rutas oficiales de tienda.
+ PRODUCTOS=FEED_VENCIDO?[]:(d.ofertas||[]).filter(o=>!o.ejemplo && typeof o.precio==="number");
  estadoFeed();
  inicio();
 }).catch(()=>{estadoFeed(); inicio();});
