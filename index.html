@@ -17,7 +17,12 @@
 <meta name="theme-color" content="#00f0ff">
 <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) — pedida por Yosvel, 2 dic 2026.
      La imagen og-image.jpg debe estar en la misma carpeta del repo que index.html. -->
+<link rel="canonical" href="https://www.ahorratodochic.com/">
+<link rel="icon" type="image/png" href="favicon.png">
 <meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"AhorraTodo Chic","url":"https://www.ahorratodochic.com/","description":"Comparador inteligente de compras: buscamos entre tiendas afiliadas y mostramos las 3 mejores opciones que encontramos, con cupones y ofertas del día.","potentialAction":{"@type":"SearchAction","target":"https://www.ahorratodochic.com/?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
 <meta property="og:site_name" content="AhorraTodo Chic">
 <meta property="og:title" content="AhorraTodo Chic — Comparador inteligente: las 3 mejores opciones que encontramos para ti">
 <meta property="og:description" content="Escribe un producto y buscamos por ti entre Amazon, Temu, AliExpress, eBay, Alibaba y más. Las 3 mejores opciones que encontramos, con precio claro, cupones y ofertas del día.">
@@ -81,6 +86,8 @@ input:focus,select:focus{outline:none;border-color:#fff;box-shadow:0 0 24px rgba
 #rebajasGrid .total{font-size:1.12em;margin:4px 0 2px}
 #rebajasGrid .total .old-price{white-space:nowrap}
 #rebajasGrid .btn-buy{margin-top:6px;padding:7px}
+/* Resultados de búsqueda: título recortado a 3 líneas (misma auditoría) */
+#resultados .top-card h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #cuponesBox .top-card{overflow:hidden;overflow-wrap:anywhere;word-break:break-word;padding:12px}
 .coupon-code{display:inline-block;background:#ffb300;color:#1a1000;font-weight:800;border-radius:6px;padding:4px 10px;margin:6px 0;cursor:pointer;letter-spacing:.5px}
 .deal-off{position:absolute;top:-11px;right:12px;background:linear-gradient(135deg,#ff5722,#ffb300);color:#1a1000;font-weight:800;font-size:.78em;padding:3px 10px;border-radius:20px}
@@ -467,9 +474,16 @@ function renderCupones(){
     <a class="btn-buy" href="${esc(url)}" target="_blank" rel="sponsored noopener">Usar en ${esc(t.nombre||c.tienda)} →</a>
    </article>`;
  }).join('');
- const rebajas=(PRODUCTOS||[]).filter(x=>typeof x.precioAnterior==="number" && x.precioAnterior>x.precio)
+ const rebajasBase=(PRODUCTOS||[]).filter(x=>typeof x.precioAnterior==="number" && x.precioAnterior>x.precio)
    .map(x=>({...x,descPct:Math.round((1-x.precio/x.precioAnterior)*100)}))
-   .filter(x=>x.descPct>=15).sort((a,b)=>b.descPct-a.descPct).slice(0,6);
+   .filter(x=>x.descPct>=15).sort((a,b)=>b.descPct-a.descPct);
+ const rebajas=[]; const clavesReb=[];
+ for(const x of rebajasBase){
+   const clave=norm(x.nombre||'').replace(/[^a-z0-9 ]/g,'').slice(0,45);
+   if(clavesReb.some(c=>c===clave)) continue; // mismo producto, otra variante
+   clavesReb.push(clave); rebajas.push(x);
+   if(rebajas.length>=6) break;
+ }
  const rt=document.getElementById('rebajasTitulo');
  const rg=document.getElementById('rebajasGrid');
  if(rebajas.length){
