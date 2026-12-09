@@ -512,12 +512,25 @@ function renderCupones(){
  const rebajasBase=(PRODUCTOS||[]).filter(x=>typeof x.precioAnterior==="number" && x.precioAnterior>x.precio)
    .map(x=>({...x,descPct:Math.round((1-x.precio/x.precioAnterior)*100)}))
    .filter(x=>x.descPct>=15).sort((a,b)=>b.descPct-a.descPct);
+ // Mezcla por tienda (pedido de Yosvel, 9 dic 2026): las rebajas son las
+ // REALES de cada feed (precioAnterior oficial); solo cambia el reparto
+ // de los 6 puestos, turnando tiendas para que no salga una sola.
+ const porTienda={};
+ for(const x of rebajasBase){ (porTienda[x.tienda]=porTienda[x.tienda]||[]).push(x); }
+ const colas=Object.values(porTienda);
  const rebajas=[]; const clavesReb=[];
- for(const x of rebajasBase){
-   const clave=norm(x.nombre||'').replace(/[^a-z0-9 ]/g,'').slice(0,45);
-   if(clavesReb.some(c=>c===clave)) continue; // mismo producto, otra variante
-   clavesReb.push(clave); rebajas.push(x);
-   if(rebajas.length>=6) break;
+ let quedan=true;
+ while(rebajas.length<6 && quedan){
+   quedan=false;
+   for(const cola of colas){
+     while(cola.length){
+       const x=cola.shift(); quedan=true;
+       const clave=norm(x.nombre||'').replace(/[^a-z0-9 ]/g,'').slice(0,45);
+       if(clavesReb.some(c=>c===clave)) continue; // mismo producto, otra variante
+       clavesReb.push(clave); rebajas.push(x); break;
+     }
+     if(rebajas.length>=6) break;
+   }
  }
  const rt=document.getElementById('rebajasTitulo');
  const rg=document.getElementById('rebajasGrid');
