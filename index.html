@@ -72,6 +72,15 @@ input:focus,select:focus{outline:none;border-color:#fff;box-shadow:0 0 24px rgba
 .coupon-card h3{margin:4px 0 2px;font-size:.88em}
 .coupon-disc{font-family:var(--head);font-size:1.25em;font-weight:800;color:#ffb300}
 #cuponesGrid,#rebajasGrid{grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}
+/* Rebajas compactas (9 dic 2026): foto más baja, título recortado a 2 líneas,
+   menos relleno y precio en una sola línea — las tarjetas quedaban muy largas. */
+#rebajasGrid .top-card{padding:10px}
+#rebajasGrid .prod-img,#rebajasGrid .prod-img-ph{height:100px;margin-bottom:6px}
+#rebajasGrid h3{font-size:.92em;line-height:1.25;margin:4px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#rebajasGrid .meta{font-size:.75em;margin-bottom:2px}
+#rebajasGrid .total{font-size:1.12em;margin:4px 0 2px}
+#rebajasGrid .total .old-price{white-space:nowrap}
+#rebajasGrid .btn-buy{margin-top:6px;padding:7px}
 #cuponesBox .top-card{overflow:hidden;overflow-wrap:anywhere;word-break:break-word;padding:12px}
 .coupon-code{display:inline-block;background:#ffb300;color:#1a1000;font-weight:800;border-radius:6px;padding:4px 10px;margin:6px 0;cursor:pointer;letter-spacing:.5px}
 .deal-off{position:absolute;top:-11px;right:12px;background:linear-gradient(135deg,#ff5722,#ffb300);color:#1a1000;font-weight:800;font-size:.78em;padding:3px 10px;border-radius:20px}
@@ -441,7 +450,11 @@ function renderCupones(){
  if(!box) return;
  if(FEED_VENCIDO || feedExpirado()){ box.style.display='none'; return; }
  const cg=document.getElementById('cuponesGrid');
- cg.innerHTML=(CUPONES||[]).slice(0,6).map(c=>{
+ /* Cupones vencidos se ocultan solos en el navegador: aunque el archivo
+    ofertas.json tenga un día de atraso, nunca se muestra un cupón caducado. */
+ const ahora=new Date();
+ const vigentes=(CUPONES||[]).filter(c=>!c.vence || new Date(c.vence)>=ahora);
+ cg.innerHTML=vigentes.slice(0,6).map(c=>{
    const t=TIENDAS[c.tienda]||{};
    const url=c.url||enlaceTienda(c.tienda,'');
    return `<article class="coupon-card">
@@ -468,7 +481,7 @@ function renderCupones(){
       ${x.imagen?`<img class="prod-img" src="${esc(x.imagen)}" alt="${esc(x.nombre||'')}" loading="lazy" onerror="this.outerHTML='<div class=\'prod-img-ph\'>🛍️</div>'">`:`<div class="prod-img-ph">🛍️</div>`}
       <span class="store-tag">${esc(t.nombre||x.tienda)}</span>
       <h3>${esc(x.nombre||x.producto||'')}</h3>
-      <div class="meta">Precio <strong>antes de envío</strong> · Envío: <strong>a calcular en la tienda</strong></div>
+      <div class="meta">Precio antes de envío · envío a calcular en la tienda</div>
       <div class="total"><small>PRECIO ANTES DE ENVÍO</small><br>${dinero(x.precio,x.moneda)} <span class="old-price">${dinero(x.precioAnterior,x.moneda)}</span></div>
       <a class="btn-buy" href="${esc(x.urlAfiliado||enlaceTienda(x.tienda,''))}" target="_blank" rel="sponsored noopener">Comprar en ${esc(t.nombre||x.tienda)} →</a>
      </article>`;
