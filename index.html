@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -112,6 +113,15 @@ input:focus,select:focus{outline:none;border-color:#fff;box-shadow:0 0 24px rgba
 .prod-img-ph{width:100%;height:160px;border-radius:8px;background:rgba(10,22,45,.85);border:1px dashed rgba(0,240,255,.35);margin-bottom:10px;display:flex;align-items:center;justify-content:center;font-size:2.2em}
 .total{font-family:var(--head);font-size:1.45em;font-weight:800;color:#fff;margin:6px 0 2px}
 .total small{font-size:.55em;color:var(--neon-cyan);font-weight:700;letter-spacing:.4px}
+/* Suscripciones (pedido de Yosvel, 9 dic 2026): pestaña visible y llamativa
+   con sus 3 servicios de Amazon; enlaces fijos de afiliado, sin precios. */
+#subsBox{border:2px solid transparent;border-radius:14px;background:linear-gradient(rgba(10,14,30,.96),rgba(10,14,30,.96)) padding-box,linear-gradient(120deg,#ffb300,var(--neon-magenta),var(--neon-cyan)) border-box}
+.subs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.sub-card{background:rgba(255,179,0,.06);border:1px solid rgba(255,179,0,.45);border-radius:12px;padding:16px 14px;text-align:center}
+.sub-card .sub-ico{font-size:2.3em;line-height:1}
+.sub-card h3{margin:8px 0 4px;font-size:1.08em}
+.sub-card p{color:var(--muted);font-size:.88em;margin:0 0 6px}
+.sub-card .btn-buy{margin-top:8px}
 .store-tag{display:inline-block;font-size:.72em;font-weight:800;color:#000;background:linear-gradient(135deg,var(--neon-cyan),#7dd3fc);padding:2px 9px;border-radius:20px;margin-bottom:6px}
 .route-tag{display:inline-block;font-size:.72em;font-weight:800;color:#ffb74d;border:1px dashed #ffb74d;padding:2px 9px;border-radius:20px;margin-bottom:6px}
 .fallback-msg{grid-column:1/-1;background:rgba(255,153,0,.08);border:1px dashed #ffb74d;border-radius:10px;padding:14px 16px;color:#ffe0b2;font-size:.92em}
@@ -173,6 +183,31 @@ footer a{color:var(--neon-cyan)}
 <div class="grid3" id="cuponesGrid"></div>
 <h3 id="rebajasTitulo" style="margin:18px 0 4px;display:none">🔥 <span class="es-text">Mayores rebajas de hoy</span><span class="en-text">Today's biggest price drops</span></h3>
 <div class="grid3" id="rebajasGrid"></div>
+</section>
+
+<section class="cardbox" id="subsBox">
+<h2 style="text-align:center">📺 <span class="es-text">Suscripciones y servicios</span><span class="en-text">Subscriptions &amp; services</span></h2>
+<p class="sub" style="text-align:center"><span class="es-text">Los servicios de Amazon que te recomendamos, con activación inmediata. Entra por aquí y la suscripción cuenta a nuestro favor, sin costo extra para ti.</span><span class="en-text">The Amazon services we recommend, with instant activation. Sign up through here and the subscription counts in our favor, at no extra cost to you.</span></p>
+<div class="subs-grid">
+ <article class="sub-card">
+  <div class="sub-ico">📺</div>
+  <h3>Prime Video</h3>
+  <p><span class="es-text">Películas, series y Amazon Originals en streaming.</span><span class="en-text">Movies, series and Amazon Originals streaming.</span></p>
+  <a class="btn-buy" href="https://link.amazon/B05E3UAdD" target="_blank" rel="sponsored noopener"><span class="es-text">Ver Prime Video →</span><span class="en-text">See Prime Video →</span></a>
+ </article>
+ <article class="sub-card">
+  <div class="sub-ico">🎵</div>
+  <h3>Amazon Music</h3>
+  <p><span class="es-text">Millones de canciones en streaming, donde quieras.</span><span class="en-text">Millions of songs streaming, anywhere you go.</span></p>
+  <a class="btn-buy" href="https://link.amazon/A02OYdgFc" target="_blank" rel="sponsored noopener"><span class="es-text">Ver Amazon Music →</span><span class="en-text">See Amazon Music →</span></a>
+ </article>
+ <article class="sub-card">
+  <div class="sub-ico">💳</div>
+  <h3>Prime con EBT / SNAP</h3>
+  <p><span class="es-text">Amazon Prime a mitad de precio si recibes EBT o Medicaid.</span><span class="en-text">Amazon Prime at half price if you receive EBT or Medicaid.</span></p>
+  <a class="btn-buy" href="https://link.amazon/B0iARAsyg" target="_blank" rel="sponsored noopener"><span class="es-text">Ver Prime con EBT →</span><span class="en-text">See Prime with EBT →</span></a>
+ </article>
+</div>
 </section>
 
 <section class="cardbox">
