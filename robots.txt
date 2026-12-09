@@ -1,4 +1,3 @@
-[robots.txt](https://github.com/user-attachments/files/36098825/robots.txt)
 User-agent: *
 Allow: /
 
