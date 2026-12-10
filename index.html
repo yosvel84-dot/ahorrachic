@@ -121,6 +121,14 @@ input:focus,select:focus{outline:none;border-color:#fff;box-shadow:0 0 24px rgba
 .sub-card h3{margin:8px 0 4px;font-size:1.08em}
 .sub-card p{color:var(--muted);font-size:.88em;margin:0 0 6px}
 .sub-card .btn-buy{margin-top:8px}
+/* Destacado de hoy (pedido de Yosvel, 10 dic 2026): una suscripción
+   distinta cada día, rotación automática por fecha, justo debajo del
+   buscador para que se vea. Enlaces fijos de afiliado, sin precios. */
+#destacadoBox{border:2px solid transparent;border-radius:14px;background:linear-gradient(rgba(10,14,30,.96),rgba(10,14,30,.96)) padding-box,linear-gradient(120deg,#ffb300,var(--neon-magenta),var(--neon-cyan)) border-box;text-align:center}
+#destacadoBox .dest-ico{font-size:2.6em;line-height:1}
+#destacadoBox h2{margin:6px 0 2px}
+#destacadoBox .dest-gancho{color:var(--muted);font-size:1em;max-width:560px;margin:4px auto 10px}
+#destacadoBox .btn-buy{font-size:1.05em;padding:12px 26px}
 .store-tag{display:inline-block;font-size:.72em;font-weight:800;color:#000;background:linear-gradient(135deg,var(--neon-cyan),#7dd3fc);padding:2px 9px;border-radius:20px;margin-bottom:6px}
 .route-tag{display:inline-block;font-size:.72em;font-weight:800;color:#ffb74d;border:1px dashed #ffb74d;padding:2px 9px;border-radius:20px;margin-bottom:6px}
 .fallback-msg{grid-column:1/-1;background:rgba(255,153,0,.08);border:1px dashed #ffb74d;border-radius:10px;padding:14px 16px;color:#ffe0b2;font-size:.92em}
@@ -198,6 +206,13 @@ footer a{color:var(--neon-cyan)}
 <div class="feed-status" id="feedStatus">Cargando estado del feed de ofertas…</div>
 <div class="grid3" id="resultados"></div>
 <p class="note" style="margin-top:12px"><span class="es-text">Los tiempos de entrega mostrados son rangos típicos estimados de cada tienda, no promesas. El precio y la disponibilidad definitivos son los de la tienda al momento de entrar, y pueden cambiar.</span><span class="en-text">Delivery times are typical estimated ranges from each store, not promises. Final price and availability are the store's at the moment you enter, and may change.</span></p>
+</section>
+
+<section class="cardbox" id="destacadoBox">
+<div class="dest-ico" id="destIco">📺</div>
+<h2>⭐ <span class="es-text">Destacado de hoy:</span><span class="en-text">Today's highlight:</span> <span id="destTitulo">Prime Video</span></h2>
+<p class="dest-gancho" id="destGancho"></p>
+<a class="btn-buy" id="destBtn" href="https://link.amazon/B05E3UAdD" target="_blank" rel="sponsored noopener">Activar →</a>
 </section>
 
 <section class="cardbox" id="cuponesBox" style="display:none">
@@ -579,9 +594,35 @@ function toggleLanguage(){
  document.querySelectorAll('.es-text').forEach(e=>e.style.display=currentLang==='es'?'inline':'none');
  document.querySelectorAll('.en-text').forEach(e=>e.style.display=currentLang==='en'?'inline':'none');
 }
+/* Destacado de hoy: rota solo cada día entre las 3 suscripciones de
+   Yosvel (enlaces fijos de afiliado, sin precios inventados). */
+const DESTACADOS=[
+ {ico:"📺",titulo:"Prime Video",url:"https://link.amazon/B05E3UAdD",
+  es:"¿Noche de película? Películas, series y Amazon Originals en streaming, cuando quieras.",
+  en:"Movie night? Movies, series and Amazon Originals streaming, anytime.",
+  btnEs:"Activar Prime Video →",btnEn:"Get Prime Video →"},
+ {ico:"🎵",titulo:"Amazon Music",url:"https://link.amazon/A02OYdgFc",
+  es:"Tu música donde vayas: millones de canciones en streaming para el carro, la casa y el trabajo.",
+  en:"Your music everywhere: millions of songs streaming for the car, home and work.",
+  btnEs:"Activar Amazon Music →",btnEn:"Get Amazon Music →"},
+ {ico:"💳",titulo:"Prime con EBT / SNAP",url:"https://link.amazon/B0iARAsyg",
+  es:"¿Recibes EBT o Medicaid? Amazon Prime a mitad de precio, con envíos rápidos y Prime Video incluido.",
+  en:"On EBT or Medicaid? Amazon Prime at half price, with fast shipping and Prime Video included.",
+  btnEs:"Ver Prime con EBT →",btnEn:"See Prime with EBT →"}
+];
+function pintarDestacado(){
+ const d=DESTACADOS[Math.floor(Date.now()/86400000)%DESTACADOS.length];
+ document.getElementById('destIco').textContent=d.ico;
+ document.getElementById('destTitulo').textContent=d.titulo;
+ document.getElementById('destGancho').innerHTML='<span class="es-text">'+d.es+'</span><span class="en-text">'+d.en+'</span>';
+ const b=document.getElementById('destBtn');
+ b.href=d.url;
+ b.innerHTML='<span class="es-text">'+d.btnEs+'</span><span class="en-text">'+d.btnEn+'</span>';
+ if(currentLang==='en'){document.querySelectorAll('#destacadoBox .es-text').forEach(e=>e.style.display='none');document.querySelectorAll('#destacadoBox .en-text').forEach(e=>e.style.display='inline');}
+}
+pintarDestacado();
 document.getElementById('yr').textContent=new Date().getFullYear();
 estadoFeed();
 </script>
 </body>
 </html>
-
