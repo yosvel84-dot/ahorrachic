@@ -179,6 +179,25 @@ body.letra-grande{font-size:18px}
 .fav-item .btn-buy{margin-top:0;padding:8px 12px;font-size:.85em;white-space:nowrap}
 .ajuste-fila{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid rgba(0,240,255,.15)}
 .ajuste-fila button{background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.45);color:#e8fbff;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+/* Tarjetas compactas (rebajas/bajadas) rediseñadas 10 dic 2026 a pedido de
+   Yosvel: el producto manda, la letra acompaña. Foto grande, texto mínimo,
+   íconos de cristal neón sobre la foto, botón corto a todo el ancho. */
+#rebajasGrid .top-card,#bajadasGrid .top-card{padding:8px}
+#rebajasGrid .prod-img,#rebajasGrid .prod-img-ph,#bajadasGrid .prod-img,#bajadasGrid .prod-img-ph{height:138px;margin-bottom:6px;border-radius:8px}
+#rebajasGrid h3,#bajadasGrid h3{font-size:.82em;line-height:1.22;margin:3px 0 2px;font-weight:600;color:#d7e9f5}
+#rebajasGrid .store-tag,#bajadasGrid .store-tag{font-size:.62em;padding:2px 8px}
+.precio-fila{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:3px 0 1px}
+.precio-fila .precio{color:#2bff9d;font-weight:800;font-size:1.18em;text-shadow:0 0 10px rgba(43,255,157,.45)}
+.precio-fila .old-price{font-size:.8em}
+.nota-envio{font-size:.64em;color:var(--muted);margin-bottom:7px}
+#rebajasGrid .btn-buy,#bajadasGrid .btn-buy{margin-top:0;padding:9px;font-size:.92em}
+.img-wrap{position:relative}
+.iconos-foto{position:absolute;top:7px;left:7px;display:flex;gap:6px;z-index:3}
+.iconos-foto .icon-btn{width:34px;height:34px;border-radius:50%;background:rgba(4,10,26,.62);border:1px solid rgba(0,240,255,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 0 10px rgba(0,240,255,.35)}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:#00f0ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(0,240,255,.8))}
+.icon-btn.fav-on{border-color:#ff2e88;background:rgba(255,46,136,.22);box-shadow:0 0 12px rgba(255,46,136,.55)}
+.icon-btn.fav-on svg{fill:#ff2e88;stroke:#ff2e88;filter:drop-shadow(0 0 5px rgba(255,46,136,.9))}
+.card-actions .icon-btn{display:flex;align-items:center;justify-content:center}
 /* ===== Toque futurista aprobado por Yosvel (9 dic 2026) =====
    Solo lo acordado: estrellitas en la cabecera, tarjetas tipo cristal
    y precios en verde neón. NO se toca: buscador y botón ámbar, paleta
@@ -682,13 +701,13 @@ function renderCupones(){
    rg.innerHTML=rebajas.map(x=>{
      const t=TIENDAS[x.tienda]||{};
      return `<article class="top-card">
-      <span class="deal-off">-${x.descPct}%</span>
-      ${x.imagen?`<img class="prod-img" src="${esc(x.imagen)}" alt="${esc(x.nombre||'')}" loading="lazy" onerror="this.outerHTML='<div class=\'prod-img-ph\'>🛍️</div>'">`:`<div class="prod-img-ph">🛍️</div>`}
+      <div class="img-wrap"><span class="deal-off">-${x.descPct}%</span><span class="iconos-foto">${botonesTarjeta(x.nombre,x.imagen,t.nombre||x.tienda,x.precio,x.moneda,x.urlAfiliado||enlaceTienda(x.tienda,''))}</span>
+      ${x.imagen?`<img class="prod-img" src="${esc(x.imagen)}" alt="${esc(x.nombre||'')}" loading="lazy" onerror="this.outerHTML='<div class=\'prod-img-ph\'>🛍️</div>'">`:`<div class="prod-img-ph">🛍️</div>`}</div>
       <span class="store-tag">${esc(t.nombre||x.tienda)}</span>
       <h3>${esc(x.nombre||x.producto||'')}</h3>
-      <div class="meta">Precio antes de envío · envío a calcular en la tienda</div>
-      <div class="total"><small>PRECIO ANTES DE ENVÍO</small><br>${dinero(x.precio,x.moneda)} <span class="old-price">${dinero(x.precioAnterior,x.moneda)}</span></div>
-      <div class="card-actions"><a class="btn-buy" href="${esc(x.urlAfiliado||enlaceTienda(x.tienda,''))}" target="_blank" rel="sponsored noopener">Comprar en ${esc(t.nombre||x.tienda)} →</a>${botonesTarjeta(x.nombre,x.imagen,t.nombre||x.tienda,x.precio,x.moneda,x.urlAfiliado||enlaceTienda(x.tienda,''))}</div>
+      <div class="precio-fila"><span class="precio">${dinero(x.precio,x.moneda)}</span><span class="old-price">${dinero(x.precioAnterior,x.moneda)}</span></div>
+      <div class="nota-envio">antes de envío · se calcula en la tienda</div>
+      <a class="btn-buy" href="${esc(x.urlAfiliado||enlaceTienda(x.tienda,''))}" target="_blank" rel="sponsored noopener">Comprar →</a>
      </article>`;
    }).join('');
  } else { rt.style.display='none'; rg.innerHTML=''; }
@@ -706,13 +725,13 @@ function renderBajadas(){
    const t=TIENDAS[x.tienda]||{};
    const pct=x.descPct||Math.round((1-x.precio/x.precioAyer)*100);
    return `<article class="top-card">
-      <span class="deal-off">-${pct}%</span>
-      ${x.imagen?`<img class="prod-img" src="${esc(x.imagen)}" alt="${esc(x.nombre||'')}" loading="lazy" onerror="this.outerHTML='<div class=\'prod-img-ph\'>🛍️</div>'">`:`<div class="prod-img-ph">🛍️</div>`}
+      <div class="img-wrap"><span class="deal-off">-${pct}%</span><span class="iconos-foto">${botonesTarjeta(x.nombre,x.imagen,t.nombre||x.tienda,x.precio,x.moneda,x.urlAfiliado||enlaceTienda(x.tienda,''))}</span>
+      ${x.imagen?`<img class="prod-img" src="${esc(x.imagen)}" alt="${esc(x.nombre||'')}" loading="lazy" onerror="this.outerHTML='<div class=\'prod-img-ph\'>🛍️</div>'">`:`<div class="prod-img-ph">🛍️</div>`}</div>
       <span class="store-tag">${esc(t.nombre||x.tienda)}</span>
       <h3>${esc(x.nombre||'')}</h3>
-      <div class="meta">Ayer ${dinero(x.precioAyer,x.moneda)} · hoy bajó</div>
-      <div class="total"><small>PRECIO DE HOY</small><br>${dinero(x.precio,x.moneda)} <span class="old-price">${dinero(x.precioAyer,x.moneda)}</span></div>
-      <div class="card-actions"><a class="btn-buy" href="${esc(x.urlAfiliado||enlaceTienda(x.tienda,''))}" target="_blank" rel="sponsored noopener">Comprar en ${esc(t.nombre||x.tienda)} →</a>${botonesTarjeta(x.nombre,x.imagen,t.nombre||x.tienda,x.precio,x.moneda,x.urlAfiliado||enlaceTienda(x.tienda,''))}</div>
+      <div class="precio-fila"><span class="precio">${dinero(x.precio,x.moneda)}</span><span class="old-price">${dinero(x.precioAyer,x.moneda)}</span></div>
+      <div class="nota-envio">ayer ${dinero(x.precioAyer,x.moneda)} · hoy bajó · antes de envío</div>
+      <a class="btn-buy" href="${esc(x.urlAfiliado||enlaceTienda(x.tienda,''))}" target="_blank" rel="sponsored noopener">Comprar →</a>
      </article>`;
  }).join('');
  box.style.display='block';
@@ -761,7 +780,9 @@ let FAVORITOS=leerLocal('atc_favoritos',[]);
 function esFavorito(url){return FAVORITOS.some(f=>f.url===url);}
 function botonesTarjeta(nombre,imagen,tienda,precio,moneda,url){
  const datos=esc(JSON.stringify({nombre:nombre||'',imagen:imagen||'',tienda:tienda||'',precio:precio,moneda:moneda||'USD',url:url||''}));
- return `<button type="button" class="icon-btn fav-btn ${esFavorito(url)?'fav-on':''}" data-fav="${datos}" title="Guardar en favoritos">${esFavorito(url)?'❤️':'🤍'}</button><button type="button" class="icon-btn share-btn" data-share="${datos}" title="Compartir">📤</button>`;
+ const icoCorazon='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg>';
+ const icoCompartir='<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/></svg>';
+ return `<button type="button" class="icon-btn fav-btn ${esFavorito(url)?'fav-on':''}" data-fav="${datos}" title="Guardar en favoritos">${icoCorazon}</button><button type="button" class="icon-btn share-btn" data-share="${datos}" title="Compartir">${icoCompartir}</button>`;
 }
 function pintarBadgeFavoritos(){
  const b=document.getElementById('favBadge');
@@ -795,8 +816,8 @@ document.addEventListener('click',function(ev){
  const fav=ev.target.closest('.fav-btn');
  if(fav){
    const datos=JSON.parse(fav.getAttribute('data-fav'));
-   if(esFavorito(datos.url)){ FAVORITOS=FAVORITOS.filter(f=>f.url!==datos.url); fav.classList.remove('fav-on'); fav.textContent='🤍'; }
-   else { FAVORITOS.unshift(datos); fav.classList.add('fav-on'); fav.textContent='❤️'; }
+   if(esFavorito(datos.url)){ FAVORITOS=FAVORITOS.filter(f=>f.url!==datos.url); fav.classList.remove('fav-on'); }
+   else { FAVORITOS.unshift(datos); fav.classList.add('fav-on'); }
    guardarLocal('atc_favoritos',FAVORITOS); pintarBadgeFavoritos(); pintarFavoritos();
    return;
  }
@@ -804,7 +825,7 @@ document.addEventListener('click',function(ev){
  if(quitar){
    FAVORITOS=FAVORITOS.filter(f=>f.url!==quitar.getAttribute('data-quitar'));
    guardarLocal('atc_favoritos',FAVORITOS); pintarFavoritos();
-   document.querySelectorAll('.fav-btn').forEach(b=>{try{const d=JSON.parse(b.getAttribute('data-fav'));if(!esFavorito(d.url)){b.classList.remove('fav-on');b.textContent='🤍';}}catch(e){}});
+   document.querySelectorAll('.fav-btn').forEach(b=>{try{const d=JSON.parse(b.getAttribute('data-fav'));if(!esFavorito(d.url)){b.classList.remove('fav-on');}}catch(e){}});
    return;
  }
  const share=ev.target.closest('.share-btn');
@@ -812,7 +833,7 @@ document.addEventListener('click',function(ev){
    const d=JSON.parse(share.getAttribute('data-share'));
    const texto='Mira esto en AhorraTodo Chic: '+d.nombre+' — '+dinero(d.precio,d.moneda)+' en '+d.tienda+'. Compáralo aquí: https://www.ahorratodochic.com';
    if(navigator.share){ navigator.share({title:'AhorraTodo Chic',text:texto,url:d.url}).catch(()=>{}); }
-   else if(navigator.clipboard){ navigator.clipboard.writeText(texto+' '+d.url); share.textContent='✅'; setTimeout(()=>share.textContent='📤',1500); }
+   else if(navigator.clipboard){ navigator.clipboard.writeText(texto+' '+d.url); share.classList.add('fav-on'); setTimeout(()=>share.classList.remove('fav-on'),1500); }
  }
 });
 function abrirPanel(id){ cerrarPaneles(); if(id==='panelFavoritos') pintarFavoritos(); aplicarIdiomaPaneles(); document.getElementById(id).classList.add('abierto'); }
