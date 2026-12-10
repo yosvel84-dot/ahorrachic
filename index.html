@@ -345,10 +345,34 @@ function feedExpirado(){
 
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-function coincide(p,q){
- if(!q) return true;
+/* Coincidencia precisa (auditoría del buscador, 10 dic 2026): el cliente
+   escribe como habla — plurales («sillas»), sinónimos («tenis», «gafas»,
+   «batidora»), palabras de relleno («zapatos DE mujer») y a veces en
+   inglés («shoes»). Se normaliza cada palabra (sin acentos, sin plural,
+   con sinónimos) y se puntúa cuántas coinciden; primero salen las
+   coincidencias completas y, si no hay, las que coinciden en la categoría
+   del producto, antes de caer en rutas de tienda. */
+const SINONIMOS_BUSQUEDA={tenis:"zapato",zapatilla:"zapato",calzado:"zapato",shoes:"zapato",sneakers:"zapato",gafa:"lente",anteojo:"lente",auricular:"audifono",headphones:"audifono",earbuds:"audifono",batidora:"licuadora",blender:"licuadora",lampara:"luces",foco:"luces",lamp:"luces",colonia:"perfume",bolso:"mochila",morral:"mochila",backpack:"mochila",cafe:"cafetera",espresso:"cafetera",coffee:"cafetera",sillon:"silla",asiento:"silla",chair:"silla",watch:"reloj",mattress:"colchon",sandals:"sandalia",toys:"juguete",smartwatch:"reloj"};
+const PALABRAS_VACIAS=new Set(["de","la","el","los","las","un","una","unos","unas","para","con","en","y","a","del","al","por","que","es"]);
+function raizBusqueda(tok){
+ let t=SINONIMOS_BUSQUEDA[tok]||tok;
+ if(t.length>4 && t.endsWith("es")) t=t.slice(0,-2);
+ else if(t.length>3 && t.endsWith("s")) t=t.slice(0,-1);
+ return SINONIMOS_BUSQUEDA[t]||t;
+}
+function tokensBusqueda(q){
+ return norm(q).split(/[^a-z0-9]+/).filter(t=>t && !PALABRAS_VACIAS.has(t)).map(raizBusqueda);
+}
+function puntajeCoincidencia(p,tokens){
+ if(!tokens.length) return {total:0,enProducto:0};
  const texto=norm((p.nombre||'')+' '+(p.producto||'')+' '+(p.tienda||'')+' '+(p.nicho||''));
- return norm(q).split(/\s+/).filter(Boolean).every(tok=>texto.includes(tok));
+ const prod=norm(p.producto||'');
+ let total=0,enProducto=0;
+ for(const tok of tokens){
+   if(texto.includes(tok)) total++;
+   if(prod.includes(tok)) enProducto++;
+ }
+ return {total,enProducto};
 }
 function dinero(n,moneda){return (moneda||'USD')+' '+Number(n).toFixed(2);}
 
@@ -416,10 +440,17 @@ function comparar(){
  const nicho=detectarNicho(q,"todos");
  /* 1) OFERTAS DE PRODUCTO del catálogo: productos concretos que coinciden
        con el texto buscado, en cualquier nicho. */
- let prods=PRODUCTOS.filter(p=>
-   typeof p.precio==="number" && (typeof p.envio==="number" || p.envio===null) &&
-   coincide(p,q)
- ).map(p=>{const t=TIENDAS[p.tienda]||{};return{
+ const tokens=tokensBusqueda(q);
+ let candidatos=PRODUCTOS.filter(p=>
+   typeof p.precio==="number" && (typeof p.envio==="number" || p.envio===null)
+ ).map(p=>({p,pc:puntajeCoincidencia(p,tokens)}));
+ /* Precisión: primero coincidencias completas; si no hay ninguna, las que
+    coinciden al menos en la categoría del producto (ej. «silla gamer» →
+    sillas; «zapatos de mujer» → zapatos y ropa de mujer). */
+ let elegidos=candidatos.filter(c=>tokens.length && c.pc.total===tokens.length);
+ if(!elegidos.length) elegidos=candidatos.filter(c=>c.pc.enProducto>=1);
+ elegidos.sort((a,b)=>b.pc.total-a.pc.total);
+ let prods=elegidos.map(({p})=>{const t=TIENDAS[p.tienda]||{};return{
    tipo:"producto",
    tiendaId:p.tienda,
    tiendaNombre:t.nombre||p.tienda,
