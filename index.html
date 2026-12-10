@@ -145,6 +145,15 @@ footer a{color:var(--neon-cyan)}
 .en-text{display:none}
 .note{font-size:.8em;color:var(--muted)}
 @media(max-width:700px){.search-row{grid-template-columns:1fr}}
+/* Pantallas anchas (computadora): aprovechar el monitor ensanchando el
+   contenido a 1500px; las tarjetas se reparten en más columnas y la
+   página se acorta. En el teléfono no cambia nada (pedido de Yosvel,
+   10 dic 2026). */
+@media(min-width:1280px){
+ .wrap,.top-bar{max-width:1500px}
+ .search-row{max-width:980px;margin:0 auto}
+ #comparador .sub,#comparador>p{text-align:center}
+}
 /* ===== Paquete tipo app (pedido de Yosvel, 10 dic 2026) =====
    Barra inferior de navegación, favoritos con corazón, panel de ajustes,
    categorías con íconos, búsquedas recientes y botón compartir.
