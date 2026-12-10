@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -60,6 +61,12 @@ h1,h2,h3,h4{font-family:var(--head)}
 .cardbox .sub{color:var(--muted);font-size:.86em;margin-bottom:9px;line-height:1.45}
 #comparador{border:2px solid var(--neon-cyan);border-radius:16px;padding:26px 22px;box-shadow:0 0 28px rgba(0,240,255,.28),inset 0 0 24px rgba(0,240,255,.05)}
 .search-row{display:grid;grid-template-columns:1fr auto;gap:12px}
+.search-wrap{position:relative}
+.search-wrap input{width:100%;box-sizing:border-box;padding-right:52px}
+.btn-borrar-busqueda{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(4,10,26,.55);border:1px solid rgba(255,179,0,.65);display:none;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 0 10px rgba(255,179,0,.35);z-index:2}
+.btn-borrar-busqueda svg{width:17px;height:17px;fill:none;stroke:#ffb300;stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(255,179,0,.8))}
+.btn-borrar-busqueda:active{border-color:#ff2e88;box-shadow:0 0 12px rgba(255,46,136,.55)}
+.btn-borrar-busqueda:active svg{stroke:#ff2e88}
 input,select{width:100%;padding:18px 20px;background:rgba(4,9,20,.95);border:2px solid var(--neon-cyan);border-radius:12px;color:#fff;font-family:var(--font);font-size:1.15em;box-shadow:0 0 16px rgba(0,240,255,.22)}
 input::placeholder{color:#94a3b8}
 input:focus,select:focus{outline:none;border-color:#fff;box-shadow:0 0 24px rgba(0,240,255,.5)}
@@ -264,7 +271,7 @@ body.letra-grande{font-size:18px}
 <p class="sub"><span class="es-text">Buscamos en <strong>todas nuestras tiendas afiliadas a la vez</strong> y te mostramos productos con su precio. Si la tienda no informa el envío, lo marcamos claro: <strong>antes de envío</strong>.</span><span class="en-text">We search <strong>all our affiliate stores at once</strong> and show products with their price. If the store doesn't report shipping, we mark it clearly: <strong>before shipping</strong>.</span></p>
 <p style="font-size:1.3em;font-weight:800;color:var(--neon-cyan);margin:10px 0 14px;text-align:center">🔍 <span class="es-text">Escribe un producto y te mostramos las 3 mejores opciones que encontramos</span><span class="en-text">Type a product and we'll show you the 3 best options we find</span></p>
 <div class="search-row">
-<input type="text" id="q" placeholder="Ej. taladro inalámbrico, repuesto, lentes de color…" onkeydown="if(event.key==='Enter')comparar()">
+<div class="search-wrap"><input type="text" id="q" placeholder="Ej. taladro inalámbrico, repuesto, lentes de color…" onkeydown="if(event.key==='Enter')comparar()" oninput="pintarBotonBorrar()"><button type="button" class="btn-borrar-busqueda" id="btnBorrarBusqueda" title="Borrar todo" onclick="borrarBusqueda()"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <button class="btn-main" onclick="comparar()"><span class="es-text">Comparar →</span><span class="en-text">Compare →</span></button>
 </div>
 <div class="cat-row" id="catRow"></div>
@@ -869,6 +876,7 @@ function pintarCategorias(){
  fila.innerHTML=CATEGORIAS.map(c=>`<button type="button" class="cat-chip" data-cat="${esc(c[2])}">${c[0]} ${esc(c[1])}</button>`).join('');
  fila.querySelectorAll('.cat-chip').forEach(b=>b.addEventListener('click',()=>{
    document.getElementById('q').value=b.getAttribute('data-cat');
+   pintarBotonBorrar();
    comparar();
    document.getElementById('resultados').scrollIntoView({behavior:'smooth'});
  }));
@@ -882,6 +890,7 @@ function pintarRecientes(){
  caja.innerHTML='<span>🕒</span>'+rec.map(r=>`<button type="button" class="rec-chip" data-rec="${esc(r)}">${esc(r)}</button>`).join('');
  caja.querySelectorAll('.rec-chip').forEach(b=>b.addEventListener('click',()=>{
    document.getElementById('q').value=b.getAttribute('data-rec');
+   pintarBotonBorrar();
    comparar();
    document.getElementById('resultados').scrollIntoView({behavior:'smooth'});
  }));
@@ -891,6 +900,17 @@ function guardarReciente(q){
  let rec=leerLocal('atc_recientes',[]).filter(r=>norm(r)!==norm(q));
  rec.unshift(q); rec=rec.slice(0,6);
  guardarLocal('atc_recientes',rec); pintarRecientes();
+}
+function pintarBotonBorrar(){
+ const q=document.getElementById('q');
+ const b=document.getElementById('btnBorrarBusqueda');
+ if(q&&b) b.style.display=q.value?'flex':'none';
+}
+function borrarBusqueda(){
+ const q=document.getElementById('q');
+ q.value='';
+ pintarBotonBorrar();
+ q.focus();
 }
 pintarCategorias();
 pintarRecientes();
