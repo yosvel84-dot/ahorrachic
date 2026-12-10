@@ -145,6 +145,40 @@ footer a{color:var(--neon-cyan)}
 .en-text{display:none}
 .note{font-size:.8em;color:var(--muted)}
 @media(max-width:700px){.search-row{grid-template-columns:1fr}}
+/* ===== Paquete tipo app (pedido de Yosvel, 10 dic 2026) =====
+   Barra inferior de navegación, favoritos con corazón, panel de ajustes,
+   categorías con íconos, búsquedas recientes y botón compartir.
+   Todo local en el navegador del cliente; sin cuentas ni servidor. */
+body{padding-bottom:76px}
+body.letra-grande{font-size:18px}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:space-around;background:rgba(6,10,24,.97);border-top:1px solid rgba(0,240,255,.35);backdrop-filter:blur(10px);padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+.bottom-nav button{background:none;border:none;color:var(--muted);font-size:.68em;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;padding:4px 8px;position:relative;font-family:inherit}
+.bottom-nav button .nav-ico{font-size:1.7em;line-height:1}
+.bottom-nav button:active{color:var(--neon-cyan)}
+.nav-badge{position:absolute;top:0;right:2px;background:#ff2e88;color:#fff;font-size:.85em;font-weight:800;min-width:17px;height:17px;border-radius:10px;display:none;align-items:center;justify-content:center;padding:0 4px}
+.cat-row{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.cat-row::-webkit-scrollbar{display:none}
+.cat-chip{flex:0 0 auto;background:rgba(0,240,255,.08);border:1px solid rgba(0,240,255,.4);color:#e8fbff;border-radius:20px;padding:8px 14px;font-weight:700;font-size:.88em;cursor:pointer;font-family:inherit}
+.cat-chip:active{background:rgba(0,240,255,.25)}
+.recientes{display:none;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.82em;color:var(--muted)}
+.rec-chip{background:rgba(255,179,0,.1);border:1px solid rgba(255,179,0,.45);color:#ffe0b2;border-radius:16px;padding:5px 11px;cursor:pointer;font-family:inherit;font-size:.95em}
+.card-actions{display:flex;gap:8px;margin-top:8px}
+.card-actions .btn-buy{flex:1;margin-top:0}
+.icon-btn{background:rgba(255,255,255,.06);border:1px solid rgba(0,240,255,.35);border-radius:8px;width:44px;font-size:1.15em;cursor:pointer;color:#fff}
+.icon-btn.fav-on{border-color:#ff2e88;background:rgba(255,46,136,.18)}
+.panel-fondo{position:fixed;inset:0;background:rgba(2,4,12,.72);z-index:70;display:none;align-items:flex-end;justify-content:center}
+.panel-fondo.abierto{display:flex}
+.panel{background:#0a1226;border:1px solid rgba(0,240,255,.4);border-bottom:none;border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:82vh;overflow-y:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.panel h2{margin:0 0 4px;text-align:center}
+.panel .panel-cerrar{float:right;background:none;border:none;color:var(--muted);font-size:1.3em;cursor:pointer}
+.fav-item{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(0,240,255,.2);border-radius:12px;padding:10px;margin-top:10px}
+.fav-item img{width:58px;height:58px;object-fit:cover;border-radius:8px;background:#0a1224}
+.fav-item .fav-info{flex:1;min-width:0}
+.fav-item h3{margin:0;font-size:.9em;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fav-item .fav-precio{color:#2bff9d;font-weight:800}
+.fav-item .btn-buy{margin-top:0;padding:8px 12px;font-size:.85em;white-space:nowrap}
+.ajuste-fila{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid rgba(0,240,255,.15)}
+.ajuste-fila button{background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.45);color:#e8fbff;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;font-family:inherit}
 /* ===== Toque futurista aprobado por Yosvel (9 dic 2026) =====
    Solo lo acordado: estrellitas en la cabecera, tarjetas tipo cristal
    y precios en verde neón. NO se toca: buscador y botón ámbar, paleta
@@ -203,6 +237,8 @@ footer a{color:var(--neon-cyan)}
 <input type="text" id="q" placeholder="Ej. taladro inalámbrico, repuesto, lentes de color…" onkeydown="if(event.key==='Enter')comparar()">
 <button class="btn-main" onclick="comparar()"><span class="es-text">Comparar →</span><span class="en-text">Compare →</span></button>
 </div>
+<div class="cat-row" id="catRow"></div>
+<div class="recientes" id="recientes"></div>
 <div class="feed-status" id="feedStatus">Cargando estado del feed de ofertas…</div>
 <div class="grid3" id="resultados"></div>
 <p class="note" style="margin-top:12px"><span class="es-text">Los tiempos de entrega mostrados son rangos típicos estimados de cada tienda, no promesas. El precio y la disponibilidad definitivos son los de la tienda al momento de entrar, y pueden cambiar.</span><span class="en-text">Delivery times are typical estimated ranges from each store, not promises. Final price and availability are the store's at the moment you enter, and may change.</span></p>
@@ -267,6 +303,34 @@ footer a{color:var(--neon-cyan)}
 </section>
 </div>
 <footer>© <span id="yr"></span> AhorraTodo Chic • Miami, FL • <a href="mailto:ahorratodochic@gmail.com">ahorratodochic@gmail.com</a></footer>
+
+<nav class="bottom-nav">
+<button onclick="navInicio()"><span class="nav-ico">🏠</span><span class="es-text">Inicio</span><span class="en-text">Home</span></button>
+<button onclick="navBuscar()"><span class="nav-ico">🔍</span><span class="es-text">Buscar</span><span class="en-text">Search</span></button>
+<button onclick="abrirPanel('panelFavoritos')"><span class="nav-ico">❤️</span><span class="es-text">Favoritos</span><span class="en-text">Favorites</span><span class="nav-badge" id="favBadge">0</span></button>
+<button onclick="navCupones()"><span class="nav-ico">🎟️</span><span class="es-text">Cupones</span><span class="en-text">Coupons</span></button>
+<button onclick="abrirPanel('panelAjustes')"><span class="nav-ico">⚙️</span><span class="es-text">Ajustes</span><span class="en-text">Settings</span></button>
+</nav>
+
+<div class="panel-fondo" id="panelFavoritos" onclick="if(event.target===this)cerrarPaneles()">
+ <div class="panel">
+  <button class="panel-cerrar" onclick="cerrarPaneles()">✕</button>
+  <h2>❤️ <span class="es-text">Mis favoritos</span><span class="en-text">My favorites</span></h2>
+  <p class="sub" style="text-align:center"><span class="es-text">Guardados en este dispositivo. Toca Comprar y la compra se hace en la tienda, por nuestro enlace de afiliado.</span><span class="en-text">Saved on this device. Tap Buy and the purchase happens at the store, through our affiliate link.</span></p>
+  <div id="favLista"></div>
+ </div>
+</div>
+
+<div class="panel-fondo" id="panelAjustes" onclick="if(event.target===this)cerrarPaneles()">
+ <div class="panel">
+  <button class="panel-cerrar" onclick="cerrarPaneles()">✕</button>
+  <h2>⚙️ <span class="es-text">Ajustes</span><span class="en-text">Settings</span></h2>
+  <div class="ajuste-fila"><span>🌐 <span class="es-text">Idioma</span><span class="en-text">Language</span></span><button onclick="toggleLanguage()">ES / EN</button></div>
+  <div class="ajuste-fila"><span>🔠 <span class="es-text">Letra más grande</span><span class="en-text">Larger text</span></span><button id="btnLetra" onclick="toggleLetra()">OFF</button></div>
+  <div class="ajuste-fila"><span>📤 <span class="es-text">Compartir AhorraTodo Chic</span><span class="en-text">Share AhorraTodo Chic</span></span><button onclick="compartirPagina()"><span class="es-text">Compartir</span><span class="en-text">Share</span></button></div>
+  <p class="note" style="margin-top:14px;text-align:center">AhorraTodo Chic · Miami, FL · ahorratodochic@gmail.com</p>
+ </div>
+</div>
 
 <script>
 /* ============ MOTOR DEL COMPARADOR INTELIGENTE ============
@@ -434,6 +498,7 @@ function razones(top){
 function comparar(){
  document.getElementById('resultados').dataset.buscado="1";
  const q=document.getElementById('q').value.trim();
+ guardarReciente(q);
  /* Sin selector de nicho: toda búsqueda cubre TODO el catálogo y todas las
     tiendas afiliadas a la vez. detectarNicho solo se usa por dentro para
     elegir las rutas de respaldo cuando aún no hay productos cargados. */
@@ -500,7 +565,7 @@ function tarjetaProducto(c,i){
    <div class="meta">🛡️ Confiabilidad: <strong>${c.confiabilidad}/100</strong> · Score: <strong>${c.score}/100</strong></div>
    <div class="scorebar"><i style="width:${c.score}%"></i></div>
    <div class="meta">🕒 Dato actualizado: <strong>${esc(c.actualizado||FEED_ACTUALIZADO||'—')}</strong>${c.fuente?` · Fuente: <strong>${esc(c.fuente)}</strong>`:''}</div>
-   <a class="btn-buy" href="${esc(c.url)}" target="_blank" rel="sponsored noopener">Comprar en ${esc(c.tiendaNombre)} →</a>
+   <div class="card-actions"><a class="btn-buy" href="${esc(c.url)}" target="_blank" rel="sponsored noopener">Comprar en ${esc(c.tiendaNombre)} →</a>${botonesTarjeta(c.nombre,c.imagen,c.tiendaNombre,c.precio,c.moneda,c.url)}</div>
   </article>`;
 }
 function renderProductos(top,extra,q){
@@ -623,7 +688,7 @@ function renderCupones(){
       <h3>${esc(x.nombre||x.producto||'')}</h3>
       <div class="meta">Precio antes de envío · envío a calcular en la tienda</div>
       <div class="total"><small>PRECIO ANTES DE ENVÍO</small><br>${dinero(x.precio,x.moneda)} <span class="old-price">${dinero(x.precioAnterior,x.moneda)}</span></div>
-      <a class="btn-buy" href="${esc(x.urlAfiliado||enlaceTienda(x.tienda,''))}" target="_blank" rel="sponsored noopener">Comprar en ${esc(t.nombre||x.tienda)} →</a>
+      <div class="card-actions"><a class="btn-buy" href="${esc(x.urlAfiliado||enlaceTienda(x.tienda,''))}" target="_blank" rel="sponsored noopener">Comprar en ${esc(t.nombre||x.tienda)} →</a>${botonesTarjeta(x.nombre,x.imagen,t.nombre||x.tienda,x.precio,x.moneda,x.urlAfiliado||enlaceTienda(x.tienda,''))}</div>
      </article>`;
    }).join('');
  } else { rt.style.display='none'; rg.innerHTML=''; }
@@ -647,7 +712,7 @@ function renderBajadas(){
       <h3>${esc(x.nombre||'')}</h3>
       <div class="meta">Ayer ${dinero(x.precioAyer,x.moneda)} · hoy bajó</div>
       <div class="total"><small>PRECIO DE HOY</small><br>${dinero(x.precio,x.moneda)} <span class="old-price">${dinero(x.precioAyer,x.moneda)}</span></div>
-      <a class="btn-buy" href="${esc(x.urlAfiliado||enlaceTienda(x.tienda,''))}" target="_blank" rel="sponsored noopener">Comprar en ${esc(t.nombre||x.tienda)} →</a>
+      <div class="card-actions"><a class="btn-buy" href="${esc(x.urlAfiliado||enlaceTienda(x.tienda,''))}" target="_blank" rel="sponsored noopener">Comprar en ${esc(t.nombre||x.tienda)} →</a>${botonesTarjeta(x.nombre,x.imagen,t.nombre||x.tienda,x.precio,x.moneda,x.urlAfiliado||enlaceTienda(x.tienda,''))}</div>
      </article>`;
  }).join('');
  box.style.display='block';
@@ -656,6 +721,7 @@ function toggleLanguage(){
  currentLang=currentLang==='es'?'en':'es';
  document.querySelectorAll('.es-text').forEach(e=>e.style.display=currentLang==='es'?'inline':'none');
  document.querySelectorAll('.en-text').forEach(e=>e.style.display=currentLang==='en'?'inline':'none');
+ if(typeof aplicarIdiomaPaneles==='function') aplicarIdiomaPaneles();
 }
 /* Destacado de hoy: rota solo cada día entre las 3 suscripciones de
    Yosvel (enlaces fijos de afiliado, sin precios inventados). */
@@ -684,6 +750,120 @@ function pintarDestacado(){
  if(currentLang==='en'){document.querySelectorAll('#destacadoBox .es-text').forEach(e=>e.style.display='none');document.querySelectorAll('#destacadoBox .en-text').forEach(e=>e.style.display='inline');}
 }
 pintarDestacado();
+
+/* ===== Paquete tipo app (10 dic 2026): favoritos, ajustes, categorías,
+   búsquedas recientes y compartir. Todo se guarda local en el navegador
+   del cliente (localStorage); la compra siempre sale a la tienda por el
+   enlace de afiliado de Yosvel. */
+function leerLocal(clave,defecto){try{const v=localStorage.getItem(clave);return v?JSON.parse(v):defecto;}catch(e){return defecto;}}
+function guardarLocal(clave,valor){try{localStorage.setItem(clave,JSON.stringify(valor));}catch(e){}}
+let FAVORITOS=leerLocal('atc_favoritos',[]);
+function esFavorito(url){return FAVORITOS.some(f=>f.url===url);}
+function botonesTarjeta(nombre,imagen,tienda,precio,moneda,url){
+ const datos=esc(JSON.stringify({nombre:nombre||'',imagen:imagen||'',tienda:tienda||'',precio:precio,moneda:moneda||'USD',url:url||''}));
+ return `<button type="button" class="icon-btn fav-btn ${esFavorito(url)?'fav-on':''}" data-fav="${datos}" title="Guardar en favoritos">${esFavorito(url)?'❤️':'🤍'}</button><button type="button" class="icon-btn share-btn" data-share="${datos}" title="Compartir">📤</button>`;
+}
+function pintarBadgeFavoritos(){
+ const b=document.getElementById('favBadge');
+ if(!b) return;
+ b.textContent=FAVORITOS.length;
+ b.style.display=FAVORITOS.length?'flex':'none';
+}
+function pintarFavoritos(){
+ const lista=document.getElementById('favLista');
+ if(!lista) return;
+ if(!FAVORITOS.length){
+   lista.innerHTML='<p class="note" style="text-align:center;margin-top:16px"><span class="es-text">Todavía no guardaste nada. Toca el 🤍 en cualquier producto y queda aquí.</span><span class="en-text">Nothing saved yet. Tap 🤍 on any product and it stays here.</span></p>';
+ } else {
+   lista.innerHTML=FAVORITOS.map(f=>`<div class="fav-item">
+     ${f.imagen?`<img src="${esc(f.imagen)}" alt="" loading="lazy" onerror="this.style.display='none'">`:''}
+     <div class="fav-info"><span class="store-tag">${esc(f.tienda)}</span><h3>${esc(f.nombre)}</h3><span class="fav-precio">${dinero(f.precio,f.moneda)}</span></div>
+     <a class="btn-buy" href="${esc(f.url)}" target="_blank" rel="sponsored noopener">Comprar →</a>
+     <button type="button" class="icon-btn" data-quitar="${esc(f.url)}" title="Quitar">🗑️</button>
+   </div>`).join('');
+ }
+ aplicarIdiomaPaneles();
+ pintarBadgeFavoritos();
+}
+function aplicarIdiomaPaneles(){
+ document.querySelectorAll('.panel .es-text').forEach(e=>e.style.display=currentLang==='es'?'inline':'none');
+ document.querySelectorAll('.panel .en-text').forEach(e=>e.style.display=currentLang==='en'?'inline':'none');
+ document.querySelectorAll('.bottom-nav .es-text').forEach(e=>e.style.display=currentLang==='es'?'inline':'none');
+ document.querySelectorAll('.bottom-nav .en-text').forEach(e=>e.style.display=currentLang==='en'?'inline':'none');
+}
+document.addEventListener('click',function(ev){
+ const fav=ev.target.closest('.fav-btn');
+ if(fav){
+   const datos=JSON.parse(fav.getAttribute('data-fav'));
+   if(esFavorito(datos.url)){ FAVORITOS=FAVORITOS.filter(f=>f.url!==datos.url); fav.classList.remove('fav-on'); fav.textContent='🤍'; }
+   else { FAVORITOS.unshift(datos); fav.classList.add('fav-on'); fav.textContent='❤️'; }
+   guardarLocal('atc_favoritos',FAVORITOS); pintarBadgeFavoritos(); pintarFavoritos();
+   return;
+ }
+ const quitar=ev.target.closest('[data-quitar]');
+ if(quitar){
+   FAVORITOS=FAVORITOS.filter(f=>f.url!==quitar.getAttribute('data-quitar'));
+   guardarLocal('atc_favoritos',FAVORITOS); pintarFavoritos();
+   document.querySelectorAll('.fav-btn').forEach(b=>{try{const d=JSON.parse(b.getAttribute('data-fav'));if(!esFavorito(d.url)){b.classList.remove('fav-on');b.textContent='🤍';}}catch(e){}});
+   return;
+ }
+ const share=ev.target.closest('.share-btn');
+ if(share){
+   const d=JSON.parse(share.getAttribute('data-share'));
+   const texto='Mira esto en AhorraTodo Chic: '+d.nombre+' — '+dinero(d.precio,d.moneda)+' en '+d.tienda+'. Compáralo aquí: https://www.ahorratodochic.com';
+   if(navigator.share){ navigator.share({title:'AhorraTodo Chic',text:texto,url:d.url}).catch(()=>{}); }
+   else if(navigator.clipboard){ navigator.clipboard.writeText(texto+' '+d.url); share.textContent='✅'; setTimeout(()=>share.textContent='📤',1500); }
+ }
+});
+function abrirPanel(id){ cerrarPaneles(); if(id==='panelFavoritos') pintarFavoritos(); aplicarIdiomaPaneles(); document.getElementById(id).classList.add('abierto'); }
+function cerrarPaneles(){ document.querySelectorAll('.panel-fondo').forEach(p=>p.classList.remove('abierto')); }
+function navInicio(){ cerrarPaneles(); window.scrollTo({top:0,behavior:'smooth'}); }
+function navBuscar(){ cerrarPaneles(); document.getElementById('comparador').scrollIntoView({behavior:'smooth'}); setTimeout(()=>document.getElementById('q').focus(),450); }
+function navCupones(){ cerrarPaneles(); const c=document.getElementById('cuponesBox'); const b=document.getElementById('bajadasBox'); const destino=(b&&b.style.display!=='none')?b:c; if(destino) destino.scrollIntoView({behavior:'smooth'}); }
+function toggleLetra(){
+ const activa=document.body.classList.toggle('letra-grande');
+ guardarLocal('atc_letra_grande',activa);
+ document.getElementById('btnLetra').textContent=activa?'ON':'OFF';
+}
+function compartirPagina(){
+ const texto='Compara precios en Amazon, Temu, AliExpress y más, y quédate con las 3 mejores opciones que encontramos: https://www.ahorratodochic.com';
+ if(navigator.share){ navigator.share({title:'AhorraTodo Chic',text:texto,url:'https://www.ahorratodochic.com'}).catch(()=>{}); }
+ else if(navigator.clipboard){ navigator.clipboard.writeText(texto); }
+}
+const CATEGORIAS=[['👟','Zapatos','zapatos'],['🎧','Audífonos','audífonos'],['⌚','Relojes','reloj inteligente'],['🪑','Sillas','silla'],['💡','Luces LED','luces led'],['👜','Mochilas','mochila'],['☕','Cafeteras','cafetera'],['🧴','Perfumes','perfume'],['🧸','Juguetes','juguetes'],['👗','Ropa de mujer','ropa de mujer'],['🔧','Repuestos','repuestos de auto'],['👁️','Lentes','lentes de contacto'],['🛏️','Colchones','colchón'],['🥤','Licuadoras','licuadora']];
+function pintarCategorias(){
+ const fila=document.getElementById('catRow');
+ if(!fila) return;
+ fila.innerHTML=CATEGORIAS.map(c=>`<button type="button" class="cat-chip" data-cat="${esc(c[2])}">${c[0]} ${esc(c[1])}</button>`).join('');
+ fila.querySelectorAll('.cat-chip').forEach(b=>b.addEventListener('click',()=>{
+   document.getElementById('q').value=b.getAttribute('data-cat');
+   comparar();
+   document.getElementById('resultados').scrollIntoView({behavior:'smooth'});
+ }));
+}
+function pintarRecientes(){
+ const caja=document.getElementById('recientes');
+ if(!caja) return;
+ const rec=leerLocal('atc_recientes',[]);
+ if(!rec.length){ caja.style.display='none'; caja.innerHTML=''; return; }
+ caja.style.display='flex';
+ caja.innerHTML='<span>🕒</span>'+rec.map(r=>`<button type="button" class="rec-chip" data-rec="${esc(r)}">${esc(r)}</button>`).join('');
+ caja.querySelectorAll('.rec-chip').forEach(b=>b.addEventListener('click',()=>{
+   document.getElementById('q').value=b.getAttribute('data-rec');
+   comparar();
+   document.getElementById('resultados').scrollIntoView({behavior:'smooth'});
+ }));
+}
+function guardarReciente(q){
+ if(!q) return;
+ let rec=leerLocal('atc_recientes',[]).filter(r=>norm(r)!==norm(q));
+ rec.unshift(q); rec=rec.slice(0,6);
+ guardarLocal('atc_recientes',rec); pintarRecientes();
+}
+pintarCategorias();
+pintarRecientes();
+pintarBadgeFavoritos();
+if(leerLocal('atc_letra_grande',false)){ document.body.classList.add('letra-grande'); const bl=document.getElementById('btnLetra'); if(bl) bl.textContent='ON'; }
 document.getElementById('yr').textContent=new Date().getFullYear();
 estadoFeed();
 </script>
