@@ -1141,9 +1141,8 @@ function reordenarResultados(){
  renderProductos(lista.slice(0,3),lista.slice(3),q,lista.length<3?rutasExtra:[]);
 }
 /* Opiniones reales de visitantes (11 dic 2026): estrellas + comentario
-   enviados desde la página al correo de AhorraTodo Chic vía FormSubmit
-   (servicio gratuito de formularios; la primera vez pide activar el
-   correo con un clic). Nada se publica solo: Yosvel decide qué mostrar. */
+   enviados desde la página al correo de AhorraTodo Chic vía Web3Forms
+   (clave pública del formulario creada por Yosvel el 11 dic 2026). Nada se publica solo: Yosvel decide qué mostrar. */
 let OPINION_ESTRELLAS=0;
 function pintarOpinionEstrellas(){
  const caja=document.getElementById('opinionEstrellas');
@@ -1166,15 +1165,16 @@ async function enviarOpinion(){
  btn.disabled=true;
  estado.textContent='Enviando…';
  try{
-   const r=await fetch('https://formsubmit.co/ajax/ahorratodochic@gmail.com',{
+   const r=await fetch('https://api.web3forms.com/submit',{
      method:'POST',
      headers:{'Content-Type':'application/json','Accept':'application/json'},
      body:JSON.stringify({
-       _subject:'⭐ Nueva opinión en AhorraTodo Chic: '+OPINION_ESTRELLAS+'/5',
+       access_key:'bb4f589c-1e47-4471-9d1e-7a8d77fe1ab2',
+       subject:'⭐ Nueva opinión en AhorraTodo Chic: '+OPINION_ESTRELLAS+'/5',
+       from_name:'AhorraTodo Chic — Opiniones',
        estrellas:OPINION_ESTRELLAS+' de 5',
        nombre:nombre||'(sin nombre)',
-       comentario:texto,
-       _template:'table'
+       comentario:texto
      })
    });
    if(!r.ok) throw 0;
