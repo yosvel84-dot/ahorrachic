@@ -208,6 +208,12 @@ body.letra-grande{font-size:18px}
 .precio-fila .old-price{font-size:.8em}
 .nota-envio{font-size:.64em;color:var(--muted);margin-bottom:7px}
 #rebajasGrid .btn-buy,#bajadasGrid .btn-buy{margin-top:0;padding:9px;font-size:.92em}
+#vitrinaGrid .top-card{padding:8px}
+#vitrinaGrid .prod-img,#vitrinaGrid .prod-img-ph{height:138px;margin-bottom:6px;border-radius:8px}
+#vitrinaGrid h3{font-size:.82em;line-height:1.22;margin:3px 0 2px;font-weight:600;color:#d7e9f5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#vitrinaGrid .store-tag{font-size:.62em;padding:2px 8px}
+#vitrinaGrid .btn-buy{margin-top:0;padding:9px;font-size:.92em}
+#vitrinaGrid{grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}
 .img-wrap{position:relative}
 .iconos-foto{position:absolute;top:7px;left:7px;display:flex;gap:6px;z-index:3}
 .iconos-foto .icon-btn{width:34px;height:34px;border-radius:50%;background:rgba(4,10,26,.62);border:1px solid rgba(0,240,255,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 0 10px rgba(0,240,255,.35)}
@@ -285,6 +291,13 @@ body.letra-grande{font-size:18px}
 <h2>⭐ <span class="es-text">Destacado de hoy:</span><span class="en-text">Today's highlight:</span> <span id="destTitulo">Prime Video</span></h2>
 <p class="dest-gancho" id="destGancho"></p>
 <a class="btn-buy" id="destBtn" href="https://link.amazon/B05E3UAdD" target="_blank" rel="sponsored noopener">Activar →</a>
+</section>
+
+<section class="cardbox" id="vitrinaBox" style="display:none">
+<h2>🔥 <span class="es-text">Para descubrir hoy</span><span class="en-text">Discover today</span></h2>
+<p class="sub"><span class="es-text">Sin buscar nada: ofertas reales de nuestras tiendas afiliadas para curiosear. Cambian cada día.</span><span class="en-text">No searching needed: real deals from our affiliate stores to browse. They change daily.</span></p>
+<div class="grid3" id="vitrinaGrid"></div>
+<div class="more-wrap"><button type="button" class="more-btn" id="vitrinaMas" onclick="pintarVitrina(true)"><span class="es-text">Ver más para descubrir ▾</span><span class="en-text">See more to discover ▾</span></button></div>
 </section>
 
 <section class="cardbox" id="bajadasBox" style="display:none">
@@ -619,11 +632,17 @@ function tarjetaProducto(c,i){
 }
 function renderProductos(top,extra,q,rutasExtra){
  const box=document.getElementById('resultados');
- const htmlExtra=(extra||[]).map((c,j)=>tarjetaProducto(c,j+3)).join('');
+ /* Orden sin encierro (11 dic 2026): top 3 destacadas, las siguientes
+    opciones visibles para seguir explorando y el resto tras el botón. */
+ const visibles=(extra||[]).slice(0,6);
+ const resto=(extra||[]).slice(6);
+ const htmlVisibles=visibles.length?`<div class="fallback-msg" style="grid-column:1/-1">👀 <strong>Más opciones para explorar:</strong> sigue mirando, a veces la buena es otra:</div>`+visibles.map((c,j)=>tarjetaProducto(c,j+3)).join(''):'';
+ const htmlExtra=resto.map((c,j)=>tarjetaProducto(c,j+9)).join('');
  const htmlRutas=(rutasExtra&&rutasExtra.length)
    ? `<div class="fallback-msg">🔎 <strong>También puedes buscar “${esc(q||'')}” en vivo en estas tiendas:</strong> entra por aquí y compara el precio directo en cada tienda oficial:</div>`+rutasExtra.map(c=>tarjetaRuta(c)).join('')
    : '';
- box.innerHTML=top.map((c,i)=>tarjetaProducto(c,i)).join('')+htmlRutas+bloqueMas(htmlExtra,(extra||[]).length);
+ const urlsMostradas=new Set([...top,...(extra||[])].map(c=>c.url));
+ box.innerHTML=top.map((c,i)=>tarjetaProducto(c,i)).join('')+htmlRutas+htmlVisibles+bloqueMas(htmlExtra,resto.length)+descubrimientoResultados(urlsMostradas);
 }
 function tarjetaRuta(c){
  return `
@@ -666,6 +685,8 @@ fetch('ofertas.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
  inicio();
  renderCupones();
  renderBajadas();
+ prepararVitrina();
+ pintarVitrina(false);
 }).catch(()=>{estadoFeed(); inicio();});
 
 /* Estado inicial: la página abre LIMPIA, sin productos (decisión de Yosvel,
@@ -749,6 +770,66 @@ function renderCupones(){
 /* Sección "Bajaron de precio hoy" (gancho pedido por Yosvel, 10 dic 2026):
    bajadas reales detectadas por el actualizador comparando el precio de
    hoy contra el de ayer. Se oculta si no hay bajadas o el feed venció. */
+/* Vitrina de descubrimiento (idea de Yosvel, 11 dic 2026): la gente entra
+   por un producto y termina comprando otro; la página debe dejar curiosear,
+   no solo comparar 3 opciones cerradas. Productos reales del catálogo,
+   mezclados por categoría, orden que rota cada día. */
+function tarjetaCompacta(x){
+ const t=TIENDAS[x.tienda]||{};
+ const pct=(typeof x.precioAnterior==="number"&&x.precioAnterior>x.precio)?Math.round((1-x.precio/x.precioAnterior)*100):0;
+ return `<article class="top-card">
+  <div class="img-wrap">${pct>=15?`<span class="deal-off">-${pct}%</span>`:''}<span class="iconos-foto">${botonesTarjeta(x.nombre,x.imagen,t.nombre||x.tienda,x.precio,x.moneda,x.urlAfiliado||enlaceTienda(x.tienda,''))}</span>
+  ${x.imagen?`<img class="prod-img" src="${esc(x.imagen)}" alt="${esc(x.nombre||'')}" loading="lazy" onerror="this.outerHTML='<div class=\'prod-img-ph\'>🛍️</div>'">`:`<div class="prod-img-ph">🛍️</div>`}</div>
+  <span class="store-tag">${esc(t.nombre||x.tienda)}</span>
+  <h3>${esc(x.nombre||x.producto||'')}</h3>
+  <div class="precio-fila"><span class="precio">${dinero(x.precio,x.moneda)}</span>${pct?`<span class="old-price">${dinero(x.precioAnterior,x.moneda)}</span>`:''}</div>
+  <div class="nota-envio">antes de envío · se calcula en la tienda</div>
+  <a class="btn-buy" href="${esc(x.urlAfiliado||enlaceTienda(x.tienda,''))}" target="_blank" rel="sponsored noopener">Comprar →</a>
+ </article>`;
+}
+let VITRINA_ORDEN=[]; let VITRINA_VISTOS=0;
+function prepararVitrina(){
+ const semilla=Math.floor(Date.now()/86400000);
+ const base=(PRODUCTOS||[]).filter(x=>typeof x.precio==="number"&&x.imagen);
+ const porCat={};
+ for(const x of base){ (porCat[x.producto||x.tienda]=porCat[x.producto||x.tienda]||[]).push(x); }
+ for(const k in porCat){
+   porCat[k].sort((a,b)=>{
+     const pa=(typeof a.precioAnterior==="number"&&a.precioAnterior>a.precio)?1:0;
+     const pb=(typeof b.precioAnterior==="number"&&b.precioAnterior>b.precio)?1:0;
+     return pb-pa;
+   });
+   const r=semilla%Math.max(1,porCat[k].length);
+   porCat[k]=porCat[k].slice(r).concat(porCat[k].slice(0,r));
+ }
+ const colas=Object.values(porCat);
+ VITRINA_ORDEN=[];
+ let quedan=true;
+ while(quedan){
+   quedan=false;
+   for(const cola of colas){ if(cola.length){ VITRINA_ORDEN.push(cola.shift()); quedan=true; } }
+ }
+ VITRINA_VISTOS=0;
+}
+function pintarVitrina(mas){
+ const box=document.getElementById('vitrinaBox');
+ const grid=document.getElementById('vitrinaGrid');
+ if(!box||!grid) return;
+ if(FEED_VENCIDO||feedExpirado()||!VITRINA_ORDEN.length){ box.style.display='none'; return; }
+ const paso=12;
+ const hasta=Math.min(VITRINA_ORDEN.length,(mas?VITRINA_VISTOS:0)+paso);
+ VITRINA_VISTOS=hasta;
+ grid.innerHTML=VITRINA_ORDEN.slice(0,hasta).map(tarjetaCompacta).join('');
+ box.style.display='block';
+ const btn=document.getElementById('vitrinaMas');
+ if(btn) btn.style.display=hasta<VITRINA_ORDEN.length?'inline-block':'none';
+}
+function descubrimientoResultados(excluirUrls){
+ if(FEED_VENCIDO||feedExpirado()||!VITRINA_ORDEN.length) return '';
+ const lista=VITRINA_ORDEN.filter(x=>!excluirUrls.has(x.urlAfiliado)).slice(0,6);
+ if(!lista.length) return '';
+ return `<div class="fallback-msg" style="grid-column:1/-1">✨ <strong>También te puede gustar:</strong> otras ofertas reales de hoy para seguir mirando:</div><div class="grid3" id="vitrinaGrid" style="grid-column:1/-1">${lista.map(tarjetaCompacta).join('')}</div>`;
+}
 function renderBajadas(){
  const box=document.getElementById('bajadasBox');
  if(!box) return;
