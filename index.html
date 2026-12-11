@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -567,7 +568,21 @@ function comparar(){
  if(prods.length){
    const ranked=puntuar(prods).slice(0,10);
    razones(ranked);
-   renderProductos(ranked.slice(0,3),ranked.slice(3),q);
+   /* Si hay menos de 3 productos cargados (ej. «taladro»: 1 solo), se
+      completan las opciones con rutas directas a la búsqueda en las
+      tiendas de esa categoría, para que el cliente nunca se quede con
+      una sola tarjeta ni con la sensación de que no salió nada
+      (corrección pedida por Yosvel, 10 dic 2026). */
+   let rutasExtra=[];
+   if(ranked.length<3){
+     const ids=(RUTAS_NICHO[nicho]||RUTAS_NICHO.global).filter(id=>!ranked.some(c=>c.tiendaId===id));
+     rutasExtra=ids.slice(0,3-ranked.length).map(id=>{const t=TIENDAS[id];return{
+       tipo:"ruta", tiendaId:id, tiendaNombre:t.nombre, nombre:t.desc||"",
+       entregaDias:t.entregaDias, entregaTexto:t.entregaTexto,
+       confiabilidad:t.confiabilidad, url:enlaceTienda(id,q)
+     };});
+   }
+   renderProductos(ranked.slice(0,3),ranked.slice(3),q,rutasExtra);
    return;
  }
  /* 2) RESPALDO: todavía no hay ofertas de producto cargadas para esta búsqueda.
@@ -603,10 +618,13 @@ function tarjetaProducto(c,i){
    <div class="card-actions"><a class="btn-buy" href="${esc(c.url)}" target="_blank" rel="sponsored noopener">Comprar en ${esc(c.tiendaNombre)} →</a>${botonesTarjeta(c.nombre,c.imagen,c.tiendaNombre,c.precio,c.moneda,c.url)}</div>
   </article>`;
 }
-function renderProductos(top,extra,q){
+function renderProductos(top,extra,q,rutasExtra){
  const box=document.getElementById('resultados');
  const htmlExtra=(extra||[]).map((c,j)=>tarjetaProducto(c,j+3)).join('');
- box.innerHTML=top.map((c,i)=>tarjetaProducto(c,i)).join('')+bloqueMas(htmlExtra,(extra||[]).length);
+ const htmlRutas=(rutasExtra&&rutasExtra.length)
+   ? `<div class="fallback-msg">🔎 <strong>También puedes buscar “${esc(q||'')}” en vivo en estas tiendas:</strong> entra por aquí y compara el precio directo en cada tienda oficial:</div>`+rutasExtra.map(c=>tarjetaRuta(c)).join('')
+   : '';
+ box.innerHTML=top.map((c,i)=>tarjetaProducto(c,i)).join('')+htmlRutas+bloqueMas(htmlExtra,(extra||[]).length);
 }
 function tarjetaRuta(c){
  return `
