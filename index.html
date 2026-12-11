@@ -80,6 +80,14 @@ h1,h2,h3,h4{font-family:var(--head)}
 .voto-estrellas button{background:none;border:none;padding:1px;cursor:pointer;line-height:0}
 .voto-estrellas svg{width:20px;height:20px}
 .voto-estrellas svg.votada{fill:#ff2e88;stroke:#ff2e88}
+.opinion-form{max-width:560px;margin:0 auto;text-align:center}
+.opinion-estrellas{display:flex;justify-content:center;gap:6px;margin:8px 0}
+.opinion-estrellas button{background:none;border:none;cursor:pointer;line-height:0;padding:2px}
+.opinion-estrellas svg{width:38px;height:38px;fill:none;stroke:#ffb300;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(255,179,0,.6))}
+.opinion-estrellas svg.llena{fill:#ffb300}
+.opinion-form input,.opinion-form textarea{width:100%;box-sizing:border-box;background:rgba(6,12,28,.85);border:1px solid rgba(0,240,255,.4);border-radius:12px;color:#e8fbff;padding:13px 15px;font-family:inherit;font-size:1em;margin:6px 0}
+.opinion-form textarea{min-height:96px;resize:vertical}
+.opinion-estado{min-height:1.4em;font-weight:700;margin-top:8px}
 input,select{width:100%;padding:18px 20px;background:rgba(4,9,20,.95);border:2px solid var(--neon-cyan);border-radius:12px;color:#fff;font-family:var(--font);font-size:1.15em;box-shadow:0 0 16px rgba(0,240,255,.22)}
 input::placeholder{color:#94a3b8}
 input:focus,select:focus{outline:none;border-color:#fff;box-shadow:0 0 24px rgba(0,240,255,.5)}
@@ -360,6 +368,18 @@ body.letra-grande{font-size:18px}
   <p><span class="es-text">Amazon Prime a mitad de precio si recibes EBT o Medicaid.</span><span class="en-text">Amazon Prime at half price if you receive EBT or Medicaid.</span></p>
   <a class="btn-buy" href="https://link.amazon/B0iARAsyg" target="_blank" rel="sponsored noopener"><span class="es-text">Ver Prime con EBT →</span><span class="en-text">See Prime with EBT →</span></a>
  </article>
+</div>
+</section>
+
+<section class="cardbox" id="opinionesBox">
+<h2 style="text-align:center">⭐ <span class="es-text">Califica AhorraTodo Chic</span><span class="en-text">Rate AhorraTodo Chic</span></h2>
+<p class="sub" style="text-align:center"><span class="es-text">Tu opinión es real y nos ayuda a mejorar: dinos qué te gustó y qué debemos arreglar.</span><span class="en-text">Your opinion is real and helps us improve: tell us what you liked and what we should fix.</span></p>
+<div class="opinion-form">
+<div class="opinion-estrellas" id="opinionEstrellas"></div>
+<input type="text" id="opinionNombre" maxlength="60" placeholder="Tu nombre (opcional)">
+<textarea id="opinionTexto" maxlength="800" placeholder="Tu comentario: ¿qué debemos mejorar?"></textarea>
+<button type="button" class="btn-buy" id="opinionEnviar" onclick="enviarOpinion()"><span class="es-text">Enviar mi opinión →</span><span class="en-text">Send my opinion →</span></button>
+<div class="opinion-estado" id="opinionEstado"></div>
 </div>
 </section>
 
@@ -1120,6 +1140,55 @@ function reordenarResultados(){
  pintarFiltros(ranked);
  renderProductos(lista.slice(0,3),lista.slice(3),q,lista.length<3?rutasExtra:[]);
 }
+/* Opiniones reales de visitantes (11 dic 2026): estrellas + comentario
+   enviados desde la página al correo de AhorraTodo Chic vía FormSubmit
+   (servicio gratuito de formularios; la primera vez pide activar el
+   correo con un clic). Nada se publica solo: Yosvel decide qué mostrar. */
+let OPINION_ESTRELLAS=0;
+function pintarOpinionEstrellas(){
+ const caja=document.getElementById('opinionEstrellas');
+ if(!caja) return;
+ let html='';
+ for(let i=1;i<=5;i++) html+=`<button type="button" data-opinion-estrella="${i}" title="${i} estrella${i>1?'s':''}">${svgEstrella(i<=OPINION_ESTRELLAS)}</button>`;
+ caja.innerHTML=html;
+ caja.querySelectorAll('[data-opinion-estrella]').forEach(b=>b.addEventListener('click',()=>{
+   OPINION_ESTRELLAS=parseInt(b.getAttribute('data-opinion-estrella'),10);
+   pintarOpinionEstrellas();
+ }));
+}
+async function enviarOpinion(){
+ const estado=document.getElementById('opinionEstado');
+ const nombre=(document.getElementById('opinionNombre').value||'').trim();
+ const texto=(document.getElementById('opinionTexto').value||'').trim();
+ if(!OPINION_ESTRELLAS){ estado.textContent='⭐ Toca las estrellas para calificarnos.'; return; }
+ if(texto.length<3){ estado.textContent='✍️ Escribe un comentario corto, por favor.'; return; }
+ const btn=document.getElementById('opinionEnviar');
+ btn.disabled=true;
+ estado.textContent='Enviando…';
+ try{
+   const r=await fetch('https://formsubmit.co/ajax/ahorratodochic@gmail.com',{
+     method:'POST',
+     headers:{'Content-Type':'application/json','Accept':'application/json'},
+     body:JSON.stringify({
+       _subject:'⭐ Nueva opinión en AhorraTodo Chic: '+OPINION_ESTRELLAS+'/5',
+       estrellas:OPINION_ESTRELLAS+' de 5',
+       nombre:nombre||'(sin nombre)',
+       comentario:texto,
+       _template:'table'
+     })
+   });
+   if(!r.ok) throw 0;
+   estado.textContent='✅ ¡Gracias! Tu opinión llegó. La leemos para mejorar.';
+   document.getElementById('opinionTexto').value='';
+   document.getElementById('opinionNombre').value='';
+   OPINION_ESTRELLAS=0;
+   pintarOpinionEstrellas();
+ }catch(e){
+   estado.innerHTML='No se pudo enviar desde aquí. Mándanosla por <a href="https://wa.me/13054911906?text='+encodeURIComponent('⭐ Mi opinión de AhorraTodo Chic: '+OPINION_ESTRELLAS+'/5 — '+texto)+'" target="_blank" rel="noopener">WhatsApp</a>.';
+ }
+ btn.disabled=false;
+}
+pintarOpinionEstrellas();
 function pintarBotonBorrar(){
  const q=document.getElementById('q');
  const b=document.getElementById('btnBorrarBusqueda');
