@@ -410,6 +410,10 @@ body.letra-grande{font-size:18px}
   <div class="ajuste-fila"><span>🌐 <span class="es-text">Idioma</span><span class="en-text">Language</span></span><button onclick="toggleLanguage()">ES / EN</button></div>
   <div class="ajuste-fila"><span>🔠 <span class="es-text">Letra más grande</span><span class="en-text">Larger text</span></span><button id="btnLetra" onclick="toggleLetra()">OFF</button></div>
   <div class="ajuste-fila"><span>📤 <span class="es-text">Compartir AhorraTodo Chic</span><span class="en-text">Share AhorraTodo Chic</span></span><button onclick="compartirPagina()"><span class="es-text">Compartir</span><span class="en-text">Share</span></button></div>
+  <div class="ajuste-fila"><span>📲 <span class="es-text">Instalar como app en tu celular</span><span class="en-text">Install as an app on your phone</span></span><button onclick="instalarApp()"><span class="es-text">Instalar</span><span class="en-text">Install</span></button></div>
+  <div class="ajuste-fila"><span>💬 <span class="es-text">¿No encuentras lo que buscas? Escríbenos</span><span class="en-text">Can't find it? Message us</span></span><button onclick="contactoWhatsApp()">WhatsApp</button></div>
+  <div class="ajuste-fila"><span>🧹 <span class="es-text">Borrar mis datos de este celular</span><span class="en-text">Clear my data on this phone</span></span><button onclick="borrarMisDatos()"><span class="es-text">Borrar</span><span class="en-text">Clear</span></button></div>
+  <p class="note" id="ajustesEstado" style="text-align:center;min-height:1.3em"></p>
 <div style="margin-top:18px">
 <h2 style="text-align:center;margin-bottom:12px">⚖️ <span class="es-text">Información legal y transparencia</span><span class="en-text">Legal &amp; transparency</span></h2>
 <div class="legal-grid">
@@ -1189,6 +1193,36 @@ async function enviarOpinion(){
  btn.disabled=false;
 }
 pintarOpinionEstrellas();
+/* Ajustes útiles (11 dic 2026): instalar como app, contacto directo
+   por WhatsApp y borrar los datos locales del visitante. */
+let EVENTO_INSTALAR=null;
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); EVENTO_INSTALAR=e; });
+async function instalarApp(){
+ const estado=document.getElementById('ajustesEstado');
+ if(EVENTO_INSTALAR){
+   EVENTO_INSTALAR.prompt();
+   const eleccion=await EVENTO_INSTALAR.userChoice;
+   if(eleccion&&eleccion.outcome==='accepted'){ estado.textContent='✅ ¡Listo! AhorraTodo Chic quedó en tu pantalla de inicio.'; EVENTO_INSTALAR=null; }
+   return;
+ }
+ const esIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+ estado.textContent=esIOS
+   ? '📲 En iPhone: toca Compartir (el cuadrito con la flecha) y luego “Añadir a pantalla de inicio”.'
+   : '📲 Abre el menú de tu navegador (los tres puntos) y toca “Instalar app” o “Añadir a pantalla de inicio”.';
+}
+function contactoWhatsApp(){
+ const texto=encodeURIComponent('Hola, busco un producto y quiero que me ayuden a encontrar la mejor opción: ');
+ window.open('https://wa.me/13054911906?text='+texto,'_blank','noopener');
+}
+function borrarMisDatos(){
+ const estado=document.getElementById('ajustesEstado');
+ ['atc_favoritos','atc_recientes','atc_votos','atc_letra_grande'].forEach(k=>{ try{localStorage.removeItem(k);}catch(e){} });
+ if(typeof pintarFavoritos==='function') pintarFavoritos();
+ if(typeof pintarRecientes==='function') pintarRecientes();
+ document.documentElement.classList.remove('letra-grande');
+ const btn=document.getElementById('btnLetra'); if(btn) btn.textContent='OFF';
+ estado.textContent='✅ Tus favoritos, búsquedas recientes y votos se borraron de este celular.';
+}
 function pintarBotonBorrar(){
  const q=document.getElementById('q');
  const b=document.getElementById('btnBorrarBusqueda');
