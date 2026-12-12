@@ -23,11 +23,11 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"AhorraTodo Chic","url":"https://www.ahorratodochic.com/","description":"Comparador inteligente de compras: buscamos entre tiendas afiliadas y mostramos las 3 mejores opciones que encontramos, con cupones y ofertas del día.","potentialAction":{"@type":"SearchAction","target":"https://www.ahorratodochic.com/?q={search_term_string}","query-input":"required name=search_term_string"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"AhorraTodo Chic","url":"https://www.ahorratodochic.com/","description":"Comparador inteligente de compras: buscamos entre tiendas afiliadas y mostramos las 3 mejores opciones que encontramos, con las tiendas primero y ofertas reales de lo que pediste.","potentialAction":{"@type":"SearchAction","target":"https://www.ahorratodochic.com/?q={search_term_string}","query-input":"required name=search_term_string"}}
 </script>
 <meta property="og:site_name" content="AhorraTodo Chic">
 <meta property="og:title" content="AhorraTodo Chic — Comparador inteligente: las 3 mejores opciones que encontramos para ti">
-<meta property="og:description" content="Escribe un producto y buscamos por ti entre Amazon, Temu, AliExpress, eBay y más. Las 3 mejores opciones que encontramos, con precio claro, cupones y ofertas del día.">
+<meta property="og:description" content="Escribe un producto y buscamos por ti entre Amazon, Temu, AliExpress, eBay y más. Las 3 mejores opciones que encontramos, con precio claro y las tiendas primero para que elijas dónde comprar.">
 <meta property="og:url" content="https://www.ahorratodochic.com/">
 <meta property="og:image" content="https://www.ahorratodochic.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -387,7 +387,7 @@ body.letra-grande{font-size:18px}
 <button onclick="navInicio()"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="es-text">Inicio</span><span class="en-text">Home</span></button>
 <button onclick="navBuscar()"><span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L21 21"/></svg></span><span class="es-text">Buscar</span><span class="en-text">Search</span></button>
 <button onclick="abrirPanel('panelFavoritos')"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M12 20.5S4.7 16 2.6 11.6C1.2 8.6 3.2 5.2 6.5 5.2c2 0 3.6 1.1 4.5 2.6h2c.9-1.5 2.5-2.6 4.5-2.6 3.3 0 5.3 3.4 3.9 6.4C19.3 16 12 20.5 12 20.5z"/></svg></span><span class="es-text">Favoritos</span><span class="en-text">Favorites</span><span class="nav-badge" id="favBadge">0</span></button>
-<button onclick="navCupones()"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2.5a2.5 2.5 0 000 5V18a2 2 0 01-2 2H5a2 2 0 01-2-2v-2.5a2.5 2.5 0 000-5z"/><path d="M14.5 6v2M14.5 11v2M14.5 16v2" stroke-dasharray="0.1 3.4"/></svg></span><span class="es-text">Cupones</span><span class="en-text">Coupons</span></button>
+<button onclick="navSuscripciones()"><span class="nav-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/></svg></span><span class="es-text">Suscripciones</span><span class="en-text">Subscriptions</span></button>
 <button onclick="abrirPanel('panelAjustes')"><span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><span class="es-text">Ajustes</span><span class="en-text">Settings</span></button>
 </nav>
 
@@ -454,7 +454,7 @@ const TIENDAS={
  amazon:   {nombre:"Amazon",     confiabilidad:98, entregaTexto:"1-5 días",   entregaDias:3,  url:"https://www.amazon.com/?tag=ahorratodochi-20", busqueda:q=>"https://www.amazon.com/s?k="+encodeURIComponent(q)+"&tag=ahorratodochi-20", desc:"Catálogo global, garantía A a la Z y envío Prime."},
  gemelos:  {nombre:"Tienda Mis Gemelos", confiabilidad:90, entregaTexto:"3-7 días", entregaDias:5, url:"https://muse.ai/s/pagina-web-de-la-tienda-mis-gemelos-xhn6xxxbxw4o1fv/2IoKTO2Ir-BNgAi8ndKcXUbN7aoaJcIITHjNSZ85guU", desc:"Tienda oficial con catálogo exclusivo."},
  klook:    {nombre:"Klook Viajes", confiabilidad:93, entregaTexto:"Confirmación inmediata", entregaDias:0, url:"https://klook.tpx.lt/LKyeG1Fo", desc:"Hoteles, tours, atracciones y traslados."},
- temu:     {nombre:"Temu",       confiabilidad:85, entregaTexto:"5-12 días",  entregaDias:8,  url:"https://temu.to/k/p3t3h4hf35v", busqueda:q=>"https://www.temu.com/search_result.html?search_key="+encodeURIComponent(q)+"&_x_ads_channel=kol_affiliate&_x_campaign=affiliate&_x_cid=6009619061kol_affiliate", desc:"Ofertas y cupones en millones de productos."},
+ temu:     {nombre:"Temu",       confiabilidad:85, entregaTexto:"5-12 días",  entregaDias:8,  url:"https://temu.to/k/p3t3h4hf35v", busqueda:q=>"https://www.temu.com/search_result.html?search_key="+encodeURIComponent(q)+"&_x_ads_channel=kol_affiliate&_x_campaign=affiliate&_x_cid=6009619061kol_affiliate", desc:"Millones de productos a precios bajos."},
  ebay:     {nombre:"eBay",       confiabilidad:94, entregaTexto:"3-10 días",  entregaDias:6,  url:"https://www.ebay.com/?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339158162&customid=AhorraTodoChic&toolid=10001&mkevt=1", busqueda:q=>"https://www.ebay.com/sch/i.html?_nkw="+encodeURIComponent(q)+"&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339158162&customid=AhorraTodoChic&toolid=10001&mkevt=1", desc:"Marketplace global, subastas y garantía eBay."},
  aliexpress:{nombre:"AliExpress", confiabilidad:88, entregaTexto:"7-15 días", entregaDias:11, url:"https://rzekl.com/g/1e8d114494aacdd4579716525dc3e8/", busqueda:q=>"https://rzekl.com/g/1e8d114494aacdd4579716525dc3e8/?ulp="+encodeURIComponent("https://www.aliexpress.com/wholesale?SearchText="+q), desc:"Precios de fábrica y protección al comprador."},
  vevor:    {nombre:"VEVOR",      confiabilidad:90, entregaTexto:"3-7 días",   entregaDias:5,  url:"https://vevorca.pxf.io/2R6B7O", busqueda:q=>"https://vevorca.pxf.io/2R6B7O?u="+encodeURIComponent("https://www.vevor.ca/s/"+traducirBusqueda(q)), desc:"Maquinaria, taller y herramientas robustas."},
@@ -1043,7 +1043,7 @@ function abrirPanel(id){ cerrarPaneles(); if(id==='panelFavoritos') pintarFavori
 function cerrarPaneles(){ document.querySelectorAll('.panel-fondo').forEach(p=>p.classList.remove('abierto')); }
 function navInicio(){ cerrarPaneles(); window.scrollTo({top:0,behavior:'smooth'}); }
 function navBuscar(){ cerrarPaneles(); document.getElementById('comparador').scrollIntoView({behavior:'smooth'}); setTimeout(()=>document.getElementById('q').focus(),450); }
-function navCupones(){ cerrarPaneles(); const c=document.getElementById('cuponesBox'); const b=document.getElementById('bajadasBox'); const destino=(b&&b.style.display!=='none')?b:c; if(destino) destino.scrollIntoView({behavior:'smooth'}); }
+function navSuscripciones(){ cerrarPaneles(); const destino=document.getElementById('subsBox'); if(destino) destino.scrollIntoView({behavior:'smooth'}); }
 function toggleLetra(){
  const activa=document.body.classList.toggle('letra-grande');
  guardarLocal('atc_letra_grande',activa);
@@ -1124,7 +1124,7 @@ document.addEventListener('click',function(ev){
  caja.outerHTML=votoEstrellas(url);
 });
 /* Sugerencias al escribir: categorías, sinónimos y búsquedas recientes. */
-const SUGERENCIAS_BASE=['zapatos','tenis','sandalias','audífonos','auriculares','mochila','cafetera','reloj inteligente','smartwatch','perfume','juguetes','ropa de mujer','luces led','lámpara','silla','licuadora','batidora','colchón','lentes de contacto','gafas','repuestos de auto','taladro','pantalones','celular','televisor','mouse','cama','almohada','vestido','herramientas','Prime Video','Amazon Music','Prime con EBT','cupones','shoes','headphones','backpack','chair','lamp','mattress','drill','toys','dress'];
+const SUGERENCIAS_BASE=['zapatos','tenis','sandalias','audífonos','auriculares','mochila','cafetera','reloj inteligente','smartwatch','perfume','juguetes','ropa de mujer','luces led','lámpara','silla','licuadora','batidora','colchón','lentes de contacto','gafas','repuestos de auto','taladro','pantalones','celular','televisor','mouse','cama','almohada','vestido','herramientas','Prime Video','Amazon Music','Prime con EBT','shoes','headphones','backpack','chair','lamp','mattress','drill','toys','dress'];
 function pintarSugerencias(){
  const q=document.getElementById('q');
  const caja=document.getElementById('sugerencias');
