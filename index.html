@@ -654,15 +654,15 @@ function comparar(){
       tiendas de esa categoría, para que el cliente nunca se quede con
       una sola tarjeta ni con la sensación de que no salió nada
       (corrección pedida por Yosvel, 10 dic 2026). */
-   let rutasExtra=[];
-   if(ranked.length<3){
-     const ids=(RUTAS_NICHO[nicho]||RUTAS_NICHO.global).filter(id=>!ranked.some(c=>c.tiendaId===id));
-     rutasExtra=ids.slice(0,3-ranked.length).map(id=>{const t=TIENDAS[id];return{
-       tipo:"ruta", tiendaId:id, tiendaNombre:t.nombre, nombre:t.desc||"",
-       entregaDias:t.entregaDias, entregaTexto:t.entregaTexto,
-       confiabilidad:t.confiabilidad, url:enlaceTienda(id,q)
-     };});
-   }
+   /* Tiendas primero (pedido de Yosvel, 12 dic 2026): siempre salen
+      primero las opciones de entrar directo a buscar en cada tienda
+      de la categoría, y debajo el catálogo con las ofertas de hoy.
+      Así el cliente elige dónde comprar, no solo lo cargado. */
+   const rutasExtra=(RUTAS_NICHO[nicho]||RUTAS_NICHO.global).slice(0,6).map(id=>{const t=TIENDAS[id];return{
+     tipo:"ruta", tiendaId:id, tiendaNombre:t.nombre, nombre:t.desc||"",
+     entregaDias:t.entregaDias, entregaTexto:t.entregaTexto,
+     confiabilidad:t.confiabilidad, url:enlaceTienda(id,q)
+   };});
    ULTIMOS_RESULTADOS={ranked,q,rutasExtra};
    const aviso=document.getElementById('avisoVolver'); if(aviso) aviso.style.display='block';
    FILTRO_TIENDA='';
@@ -712,10 +712,10 @@ function renderProductos(top,extra,q,rutasExtra){
  const htmlVisibles=visibles.length?`<div class="fallback-msg" style="grid-column:1/-1">👀 <strong>Más opciones de lo que pediste:</strong> lo mismo que buscaste, para comparar sin salirte del tema:</div>`+visibles.map((c,j)=>tarjetaProducto(c,j+3)).join(''):'';
  const htmlExtra=resto.map((c,j)=>tarjetaProducto(c,j+9)).join('');
  const htmlRutas=(rutasExtra&&rutasExtra.length)
-   ? `<div class="fallback-msg">🔎 <strong>También puedes buscar “${esc(q||'')}” en vivo en estas tiendas:</strong> entra por aquí y compara el precio directo en cada tienda oficial:</div>`+rutasExtra.map(c=>tarjetaRuta(c)).join('')
+   ? `<div class="fallback-msg" style="grid-column:1/-1">🏬 <strong>Busca “${esc(q||'')}” directo en las tiendas:</strong> elige dónde quieres comprar y entra a su búsqueda oficial:</div>`+rutasExtra.map(c=>tarjetaRuta(c)).join('')
    : '';
- const urlsMostradas=new Set([...top,...(extra||[])].map(c=>c.url));
- box.innerHTML=top.map((c,i)=>tarjetaProducto(c,i)).join('')+htmlRutas+htmlVisibles+bloqueMas(htmlExtra,resto.length);
+ const htmlCatalogo=top.length?`<div class="fallback-msg" style="grid-column:1/-1">🏷️ <strong>Ofertas de hoy de lo que pediste:</strong> productos reales con precio de nuestras tiendas afiliadas:</div>`+top.map((c,i)=>tarjetaProducto(c,i)).join(''):'';
+ box.innerHTML=htmlRutas+htmlCatalogo+htmlVisibles+bloqueMas(htmlExtra,resto.length);
 }
 function tarjetaRuta(c){
  return `
@@ -1161,7 +1161,7 @@ function reordenarResultados(){
  else if(orden==='entrega') lista=[...lista].sort((a,b)=>a.entregaDias-b.entregaDias);
  else if(orden==='rebaja') lista=[...lista].sort((a,b)=>rebaja(b)-rebaja(a));
  pintarFiltros(ranked);
- renderProductos(lista.slice(0,3),lista.slice(3),q,lista.length<3?rutasExtra:[]);
+ renderProductos(lista.slice(0,3),lista.slice(3),q,rutasExtra);
 }
 /* Opiniones reales de visitantes (11 dic 2026): estrellas + comentario
    enviados desde la página al correo de AhorraTodo Chic vía Web3Forms
