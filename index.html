@@ -333,13 +333,6 @@ body.letra-grande{font-size:18px}
 <div class="grid3" id="bajadasGrid"></div>
 </section>
 
-<section class="cardbox" id="cuponesBox" style="display:none">
-<h2>🎟️ <span class="es-text">Cupones y ofertas del día</span><span class="en-text">Today's coupons &amp; deals</span></h2>
-<p class="sub"><span class="es-text">Cupones oficiales vigentes de nuestras tiendas afiliadas y las mayores rebajas del catálogo de hoy. Se actualizan a diario; si un cupón venció, desaparece solo.</span><span class="en-text">Current official coupons from our affiliated stores and today's biggest catalog discounts. Updated daily; expired coupons disappear on their own.</span></p>
-<div class="grid3" id="cuponesGrid"></div>
-<h3 id="rebajasTitulo" style="margin:18px 0 4px;display:none">🔥 <span class="es-text">Mayores rebajas de hoy</span><span class="en-text">Today's biggest price drops</span></h3>
-<div class="grid3" id="rebajasGrid"></div>
-</section>
 
 <section class="cardbox" id="subsBox">
 <h2 style="text-align:center">📺 <span class="es-text">Suscripciones y servicios</span><span class="en-text">Subscriptions &amp; services</span></h2>
@@ -601,6 +594,16 @@ function restaurarUltimaBusqueda(){
  if(input&&!input.value){ input.value=q; pintarBotonBorrar(); comparar(); }
 }
 window.addEventListener('pageshow',function(){ restaurarUltimaBusqueda(); });
+/* Si la búsqueda se restauró antes de que cargara el catálogo, salió solo
+   con rutas de tienda; al llegar ofertas.json se repite la misma búsqueda
+   para que aparezcan los productos con precio. No pisa lo que el cliente
+   haya escrito después: solo actúa si el buscador sigue con ese texto. */
+function restaurarTrasCatalogo(){
+ let q='';
+ try{ q=sessionStorage.getItem('atc_ultima_busqueda')||''; }catch(e){}
+ const input=document.getElementById('q');
+ if(q&&input&&input.value===q) comparar();
+}
 function comparar(){
  document.getElementById('resultados').dataset.buscado="1";
  const q=document.getElementById('q').value.trim();
@@ -671,6 +674,7 @@ function comparar(){
    confiabilidad:t.confiabilidad, url:enlaceTienda(id,q)
  };});
  const rankedR=puntuar(rutas);
+ const avisoR=document.getElementById('avisoVolver'); if(avisoR) avisoR.style.display='block';
  renderRutas(rankedR.slice(0,3),rankedR.slice(3),q);
 }
 function bloqueMas(htmlExtra,cantidad){
@@ -702,7 +706,7 @@ function renderProductos(top,extra,q,rutasExtra){
     opciones visibles para seguir explorando y el resto tras el botón. */
  const visibles=(extra||[]).slice(0,6);
  const resto=(extra||[]).slice(6);
- const htmlVisibles=visibles.length?`<div class="fallback-msg" style="grid-column:1/-1">👀 <strong>Más opciones para explorar:</strong> sigue mirando, a veces la buena es otra:</div>`+visibles.map((c,j)=>tarjetaProducto(c,j+3)).join(''):'';
+ const htmlVisibles=visibles.length?`<div class="fallback-msg" style="grid-column:1/-1">👀 <strong>Más opciones de lo que pediste:</strong> lo mismo que buscaste, para comparar sin salirte del tema:</div>`+visibles.map((c,j)=>tarjetaProducto(c,j+3)).join(''):'';
  const htmlExtra=resto.map((c,j)=>tarjetaProducto(c,j+9)).join('');
  const htmlRutas=(rutasExtra&&rutasExtra.length)
    ? `<div class="fallback-msg">🔎 <strong>También puedes buscar “${esc(q||'')}” en vivo en estas tiendas:</strong> entra por aquí y compara el precio directo en cada tienda oficial:</div>`+rutasExtra.map(c=>tarjetaRuta(c)).join('')
@@ -749,9 +753,10 @@ fetch('ofertas.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
  PRODUCTOS=FEED_VENCIDO?[]:(d.ofertas||[]).filter(o=>!o.ejemplo && typeof o.precio==="number");
  estadoFeed();
  inicio();
- renderCupones();
+ /* cupones retirados por Yosvel 12 dic 2026: página limpia, solo buscar */
  renderBajadas();
  prepararVitrina(); /* vitrina retirada por Yosvel 12 dic 2026: la página abre limpia */
+ restaurarTrasCatalogo();
 }).catch(()=>{estadoFeed(); inicio();});
 
 /* Estado inicial: la página abre LIMPIA, sin productos (decisión de Yosvel,
@@ -1228,6 +1233,7 @@ function contactoWhatsApp(){
 function borrarMisDatos(){
  const estado=document.getElementById('ajustesEstado');
  ['atc_favoritos','atc_recientes','atc_votos','atc_letra_grande'].forEach(k=>{ try{localStorage.removeItem(k);}catch(e){} });
+ try{sessionStorage.removeItem('atc_ultima_busqueda');}catch(e){}
  if(typeof pintarFavoritos==='function') pintarFavoritos();
  if(typeof pintarRecientes==='function') pintarRecientes();
  document.documentElement.classList.remove('letra-grande');
@@ -1242,6 +1248,7 @@ function pintarBotonBorrar(){
 function borrarBusqueda(){
  const q=document.getElementById('q');
  q.value='';
+ try{sessionStorage.removeItem('atc_ultima_busqueda');}catch(e){}
  pintarBotonBorrar();
  q.focus();
 }
