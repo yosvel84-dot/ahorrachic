@@ -304,6 +304,7 @@ body.letra-grande{font-size:18px}
 <div class="cat-row" id="catRow"></div>
 <div class="recientes" id="recientes"></div>
 <div class="feed-status" id="feedStatus">Cargando estado del feed de ofertas…</div>
+<p class="note" id="avisoVolver" style="display:none;text-align:center">↩️ Las tiendas se abren en una pestaña nueva: tu búsqueda queda guardada aquí para volver cuando quieras.</p>
 <div class="filtros" id="filtros">
 <select id="ordenResultados" onchange="reordenarResultados()">
 <option value="recomendados">⭐ Recomendados</option>
@@ -591,9 +592,25 @@ function razones(top){
    c.razon=r.join(" · ");
  });
 }
+/* Volver sin perder la búsqueda (pedido de Yosvel, 12 dic 2026): las
+   tiendas se abren en pestaña nueva y la página queda detrás; si el
+   teléfono recarga o el cliente regresa, su última búsqueda se
+   restaura sola con sus resultados. */
+function guardarUltimaBusqueda(q){
+ try{ sessionStorage.setItem('atc_ultima_busqueda',q); }catch(e){}
+}
+function restaurarUltimaBusqueda(){
+ let q='';
+ try{ q=sessionStorage.getItem('atc_ultima_busqueda')||''; }catch(e){}
+ if(!q) return;
+ const input=document.getElementById('q');
+ if(input&&!input.value){ input.value=q; pintarBotonBorrar(); comparar(); }
+}
+window.addEventListener('pageshow',function(){ restaurarUltimaBusqueda(); });
 function comparar(){
  document.getElementById('resultados').dataset.buscado="1";
  const q=document.getElementById('q').value.trim();
+ if(q) guardarUltimaBusqueda(q);
  guardarReciente(q);
  /* Sin selector de nicho: toda búsqueda cubre TODO el catálogo y todas las
     tiendas afiliadas a la vez. detectarNicho solo se usa por dentro para
@@ -643,6 +660,7 @@ function comparar(){
      };});
    }
    ULTIMOS_RESULTADOS={ranked,q,rutasExtra};
+   const aviso=document.getElementById('avisoVolver'); if(aviso) aviso.style.display='block';
    FILTRO_TIENDA='';
    const sel=document.getElementById('ordenResultados'); if(sel) sel.value='recomendados';
    pintarFiltros(ranked);
