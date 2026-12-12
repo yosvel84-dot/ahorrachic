@@ -15,6 +15,8 @@
 <meta name="description" content="AhorraTodo Chic — Comparador inteligente: buscamos entre nuestras tiendas afiliadas y te mostramos las 3 mejores opciones que encontramos, por precio, tiempo de entrega y confiabilidad. Amazon, AliExpress, VEVOR, eBay, Temu y más, con enlaces oficiales de afiliado.">
 <title>AhorraTodo Chic | Comparador Inteligente — Las 3 Mejores Opciones para Ti</title>
 <meta name="theme-color" content="#00f0ff">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="favicon.png">
 <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) — pedida por Yosvel, 2 dic 2026.
      La imagen og-image.jpg debe estar en la misma carpeta del repo que index.html. -->
 <link rel="canonical" href="https://www.ahorratodochic.com/">
@@ -408,6 +410,19 @@ body.letra-grande{font-size:18px}
   <div class="ajuste-fila"><span>📲 <span class="es-text">Instalar como app en tu celular</span><span class="en-text">Install as an app on your phone</span></span><button onclick="instalarApp()"><span class="es-text">Instalar</span><span class="en-text">Install</span></button></div>
   <div class="ajuste-fila"><span>💬 <span class="es-text">¿No encuentras lo que buscas? Escríbenos</span><span class="en-text">Can't find it? Message us</span></span><button onclick="contactoWhatsApp()">WhatsApp</button></div>
   <div class="ajuste-fila"><span>🧹 <span class="es-text">Borrar mis datos de este celular</span><span class="en-text">Clear my data on this phone</span></span><button onclick="borrarMisDatos()"><span class="es-text">Borrar</span><span class="en-text">Clear</span></button></div>
+  <div id="instalarAyuda" style="display:none;text-align:left;background:rgba(0,240,255,.06);border:1px solid rgba(0,240,255,.35);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92em;line-height:1.5">
+   <strong>📲 Instalar AhorraTodo Chic como app</strong><br><br>
+   <strong>En iPhone (Safari):</strong><br>
+   1. Abre www.ahorratodochic.com en <strong>Safari</strong>.<br>
+   2. Toca el botón <strong>Compartir</strong> (el cuadrito con la flecha hacia arriba, abajo en la pantalla).<br>
+   3. Baja y toca <strong>“Añadir a pantalla de inicio”</strong>.<br>
+   4. Toca <strong>Añadir</strong>. Queda el ícono en tu pantalla, como una app.<br><br>
+   <strong>En Android (Chrome):</strong><br>
+   1. Abre www.ahorratodochic.com en <strong>Chrome</strong>.<br>
+   2. Toca los <strong>tres puntos</strong> arriba a la derecha.<br>
+   3. Toca <strong>“Instalar app”</strong> o <strong>“Añadir a pantalla principal”</strong>.<br>
+   4. Confirma con <strong>Instalar</strong>. Queda el ícono en tu pantalla, como una app.
+  </div>
   <p class="note" id="ajustesEstado" style="text-align:center;min-height:1.3em"></p>
 <div style="margin-top:18px">
 <h2 style="text-align:center;margin-bottom:12px">⚖️ <span class="es-text">Información legal y transparencia</span><span class="en-text">Legal &amp; transparency</span></h2>
@@ -1176,6 +1191,7 @@ function pintarOpinionEstrellas(){
  caja.querySelectorAll('[data-opinion-estrella]').forEach(b=>b.addEventListener('click',()=>{
    OPINION_ESTRELLAS=parseInt(b.getAttribute('data-opinion-estrella'),10);
    pintarOpinionEstrellas();
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
  }));
 }
 async function enviarOpinion(){
@@ -1224,10 +1240,9 @@ async function instalarApp(){
    if(eleccion&&eleccion.outcome==='accepted'){ estado.textContent='✅ ¡Listo! AhorraTodo Chic quedó en tu pantalla de inicio.'; EVENTO_INSTALAR=null; }
    return;
  }
- const esIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
- estado.textContent=esIOS
-   ? '📲 En iPhone: toca Compartir (el cuadrito con la flecha) y luego “Añadir a pantalla de inicio”.'
-   : '📲 Abre el menú de tu navegador (los tres puntos) y toca “Instalar app” o “Añadir a pantalla de inicio”.';
+ const ayuda=document.getElementById('instalarAyuda');
+ if(ayuda) ayuda.style.display=ayuda.style.display==='block'?'none':'block';
+ estado.textContent='';
 }
 function contactoWhatsApp(){
  const texto=encodeURIComponent('Hola, busco un producto y quiero que me ayuden a encontrar la mejor opción: ');
