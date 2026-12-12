@@ -3,69 +3,6 @@
   "cupones": [
     {
       "tienda": "aliexpress",
-      "nombre": "$55 off orders over $449",
-      "descripcion": "BG, HR, CY, EE, GR, LV, LT, LU, MT, RO, SK, SI",
-      "codigo": "OTCS55",
-      "descuento": "11%",
-      "url": "https://rzekl.com/g/sje63vpd1daacdd4579716525dc3e8/?i=3",
-      "vence": "2026-12-13T23:59:00"
-    },
-    {
-      "tienda": "aliexpress",
-      "nombre": "$42 off orders over $339",
-      "descripcion": "BG, HR, CY, EE, GR, LV, LT, LU, MT, RO, SK, SI",
-      "codigo": "OTCS42",
-      "descuento": "11%",
-      "url": "https://rzekl.com/g/7w7fh5no1laacdd4579716525dc3e8/?i=3",
-      "vence": "2026-12-13T23:59:00"
-    },
-    {
-      "tienda": "aliexpress",
-      "nombre": "$28 off orders over $229",
-      "descripcion": "BG, HR, CY, EE, GR, LV, LT, LU, MT, RO, SK, SI",
-      "codigo": "OTCS28",
-      "descuento": "11%",
-      "url": "https://rzekl.com/g/kvtdryl557aacdd4579716525dc3e8/?i=3",
-      "vence": "2026-12-13T23:59:00"
-    },
-    {
-      "tienda": "aliexpress",
-      "nombre": "$15 off orders over $120",
-      "descripcion": "BG, HR, CY, EE, GR, LV, LT, LU, MT, RO, SK, SI",
-      "codigo": "OTCS15",
-      "descuento": "11%",
-      "url": "https://rzekl.com/g/m7q6fkotuuaacdd4579716525dc3e8/?i=3",
-      "vence": "2026-12-13T23:59:00"
-    },
-    {
-      "tienda": "aliexpress",
-      "nombre": "$8 off orders over $65",
-      "descripcion": "BG, HR, CY, EE, GR, LV, LT, LU, MT, RO, SK, SI",
-      "codigo": "OTCS08",
-      "descuento": "11%",
-      "url": "https://rzekl.com/g/81klbsjzk4aacdd4579716525dc3e8/?i=3",
-      "vence": "2026-12-13T23:59:00"
-    },
-    {
-      "tienda": "aliexpress",
-      "nombre": "$4 off orders over $30",
-      "descripcion": "BG, HR, CY, EE, GR, LV, LT, LU, MT, RO, SK, SI",
-      "codigo": "OTCS04",
-      "descuento": "11%",
-      "url": "https://rzekl.com/g/e684kq0iy7aacdd4579716525dc3e8/?i=3",
-      "vence": "2026-12-13T23:59:00"
-    },
-    {
-      "tienda": "aliexpress",
-      "nombre": "$2 off orders over $15",
-      "descripcion": "BG, HR, CY, EE, GR, LV, LT, LU, MT, RO, SK, SI",
-      "codigo": "OTCS02",
-      "descuento": "11%",
-      "url": "https://rzekl.com/g/tbeu3s18wnaacdd4579716525dc3e8/?i=3",
-      "vence": "2026-12-13T23:59:00"
-    },
-    {
-      "tienda": "aliexpress",
       "nombre": "$51 off orders over $460",
       "descripcion": "",
       "codigo": "OTUCS51",
