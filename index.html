@@ -326,12 +326,6 @@ body.letra-grande{font-size:18px}
 <a class="btn-buy" id="destBtn" href="https://link.amazon/B05E3UAdD" target="_blank" rel="sponsored noopener">Activar →</a>
 </section>
 
-<section class="cardbox" id="vitrinaBox" style="display:none">
-<h2>🔥 <span class="es-text">Para descubrir hoy</span><span class="en-text">Discover today</span></h2>
-<p class="sub"><span class="es-text">Sin buscar nada: ofertas reales de nuestras tiendas afiliadas para curiosear. Cambian cada día.</span><span class="en-text">No searching needed: real deals from our affiliate stores to browse. They change daily.</span></p>
-<div class="grid3" id="vitrinaGrid"></div>
-<div class="more-wrap"><button type="button" class="more-btn" id="vitrinaMas" onclick="pintarVitrina(true)"><span class="es-text">Ver más para descubrir ▾</span><span class="en-text">See more to discover ▾</span></button></div>
-</section>
 
 <section class="cardbox" id="bajadasBox" style="display:none">
 <h2>📉 <span class="es-text">Bajaron de precio hoy</span><span class="en-text">Price drops today</span></h2>
@@ -714,7 +708,7 @@ function renderProductos(top,extra,q,rutasExtra){
    ? `<div class="fallback-msg">🔎 <strong>También puedes buscar “${esc(q||'')}” en vivo en estas tiendas:</strong> entra por aquí y compara el precio directo en cada tienda oficial:</div>`+rutasExtra.map(c=>tarjetaRuta(c)).join('')
    : '';
  const urlsMostradas=new Set([...top,...(extra||[])].map(c=>c.url));
- box.innerHTML=top.map((c,i)=>tarjetaProducto(c,i)).join('')+htmlRutas+htmlVisibles+bloqueMas(htmlExtra,resto.length)+descubrimientoResultados(urlsMostradas);
+ box.innerHTML=top.map((c,i)=>tarjetaProducto(c,i)).join('')+htmlRutas+htmlVisibles+bloqueMas(htmlExtra,resto.length);
 }
 function tarjetaRuta(c){
  return `
@@ -757,8 +751,7 @@ fetch('ofertas.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
  inicio();
  renderCupones();
  renderBajadas();
- prepararVitrina();
- pintarVitrina(false);
+ prepararVitrina(); /* vitrina retirada por Yosvel 12 dic 2026: la página abre limpia */
 }).catch(()=>{estadoFeed(); inicio();});
 
 /* Estado inicial: la página abre LIMPIA, sin productos (decisión de Yosvel,
