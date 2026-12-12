@@ -66,6 +66,13 @@ h1,h2,h3,h4{font-family:var(--head)}
 .btn-borrar-busqueda svg{width:17px;height:17px;fill:none;stroke:#ffb300;stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(255,179,0,.8))}
 .btn-borrar-busqueda:active{border-color:#ff2e88;box-shadow:0 0 12px rgba(255,46,136,.55)}
 .btn-borrar-busqueda:active svg{stroke:#ff2e88}
+#resultados .top-card{padding:10px}
+#resultados .prod-img,#resultados .prod-img-ph{height:150px;margin-bottom:6px;border-radius:8px;object-fit:cover;width:100%}
+#resultados .top-card h3{font-size:.95em;line-height:1.25;margin:4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#resultados .why{font-size:.82em;margin:2px 0}
+#resultados .meta{font-size:.85em;margin:2px 0}
+#resultados .total{font-size:1.35em;margin:4px 0;line-height:1.15}
+#resultados .total small{font-size:.5em;letter-spacing:.06em}
 .sugerencias{position:absolute;left:0;right:0;top:calc(100% + 6px);background:rgba(6,12,28,.98);border:1px solid rgba(255,179,0,.5);border-radius:12px;overflow:hidden;display:none;z-index:40;box-shadow:0 12px 30px rgba(0,0,0,.55)}
 .sugerencias button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:none;color:#e8fbff;padding:12px 14px;font-size:1em;text-align:left;cursor:pointer;font-family:inherit}
 .sugerencias button:active,.sugerencias button:hover{background:rgba(255,179,0,.12)}
@@ -689,14 +696,10 @@ function tarjetaProducto(c,i){
    <span class="store-tag">${esc(c.tiendaNombre)}</span>
    <h3>${esc(c.nombre)}</h3>
    <div class="why">${c.razon}</div>
-   <div class="meta">Precio <strong>antes de envío</strong>: <strong>${dinero(c.precio,c.moneda)}</strong>${c.precioAnterior&&c.precioAnterior>c.precio?` · <span class="old-price">${dinero(c.precioAnterior,c.moneda)}</span> <strong style="color:#ffb300">-${Math.round((1-c.precio/c.precioAnterior)*100)}%</strong>`:''} · Envío: <strong>${c.envio===0?'GRATIS':(typeof c.envio==="number"?dinero(c.envio,c.moneda):'a calcular en la tienda')}</strong></div>
-   ${typeof c.costoTotal==="number"?`<div class="total"><small>COSTO TOTAL</small><br>${dinero(c.costoTotal,c.moneda)}</div>`:`<div class="total"><small>PRECIO ANTES DE ENVÍO</small><br>${dinero(c.precio,c.moneda)}<br><small>+ envío a calcular en la tienda</small></div>`}
-   <div class="meta">🚚 Entrega: <strong>${esc(c.entregaTexto||(c.entregaDias+' días'))}</strong></div>
+   ${typeof c.costoTotal==="number"?`<div class="total"><small>COSTO TOTAL</small><br>${dinero(c.costoTotal,c.moneda)}</div>`:`<div class="total"><small>PRECIO ANTES DE ENVÍO</small><br>${dinero(c.precio,c.moneda)}${c.precioAnterior&&c.precioAnterior>c.precio?` <span class="old-price" style="font-size:.55em">${dinero(c.precioAnterior,c.moneda)}</span> <strong style="color:#ffb300;font-size:.6em">-${Math.round((1-c.precio/c.precioAnterior)*100)}%</strong>`:''}<br><small>+ envío a calcular en la tienda</small></div>`}
+   <div class="meta">🚚 Entrega: <strong>${esc(c.entregaTexto||(c.entregaDias+' días'))}</strong> · 🛡️ Confiabilidad: <strong>${c.confiabilidad}/100</strong></div>
    ${estrellasEvaluacion(c.confiabilidad,c.score)}
-   <div class="meta">🛡️ Confiabilidad: <strong>${c.confiabilidad}/100</strong> · Score: <strong>${c.score}/100</strong></div>
    ${votoEstrellas(c.url)}
-   <div class="scorebar"><i style="width:${c.score}%"></i></div>
-   <div class="meta">🕒 Dato actualizado: <strong>${esc(c.actualizado||FEED_ACTUALIZADO||'—')}</strong>${c.fuente?` · Fuente: <strong>${esc(c.fuente)}</strong>`:''}</div>
    <div class="card-actions"><a class="btn-buy" href="${esc(c.url)}" target="_blank" rel="sponsored noopener">Comprar en ${esc(c.tiendaNombre)} →</a>${botonesTarjeta(c.nombre,c.imagen,c.tiendaNombre,c.precio,c.moneda,c.url)}</div>
   </article>`;
 }
