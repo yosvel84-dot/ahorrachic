@@ -1,0 +1,15 @@
+[manifest.json](https://github.com/user-attachments/files/36266121/manifest.json)
+{
+  "name": "AhorraTodo Chic",
+  "short_name": "AhorraTodo",
+  "description": "Escribe un producto y comparamos por ti entre Amazon, Temu, AliExpress, eBay y más.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#060c1c",
+  "theme_color": "#00f0ff",
+  "icons": [
+    { "src": "favicon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "og-image.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+  ]
+}
