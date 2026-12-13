@@ -336,11 +336,6 @@ body.letra-grande{font-size:18px}
 </section>
 
 
-<section class="cardbox" id="bajadasBox" style="display:none">
-<h2>📉 <span class="es-text">Bajaron de precio hoy</span><span class="en-text">Price drops today</span></h2>
-<p class="sub"><span class="es-text">Productos que hoy cuestan menos que ayer en nuestras tiendas afiliadas. Se actualiza cada mañana; el precio puede volver a subir, así que si te sirve, agárralo hoy.</span><span class="en-text">Products that cost less today than yesterday at our affiliate stores. Updated every morning; prices can go back up, so grab it today.</span></p>
-<div class="grid3" id="bajadasGrid"></div>
-</section>
 
 
 <section class="cardbox" id="subsBox">
@@ -772,7 +767,7 @@ fetch('ofertas.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
  estadoFeed();
  inicio();
  /* cupones retirados por Yosvel 12 dic 2026: página limpia, solo buscar */
- renderBajadas();
+ /* bajadas retiradas por Yosvel 12 dic 2026: página limpia, solo buscar */
  prepararVitrina(); /* vitrina retirada por Yosvel 12 dic 2026: la página abre limpia */
  restaurarTrasCatalogo();
 }).catch(()=>{estadoFeed(); inicio();});
