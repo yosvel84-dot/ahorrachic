@@ -228,6 +228,10 @@ body.letra-grande{font-size:18px}
 .precio-fila{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:3px 0 1px}
 .precio-fila .precio{color:#2bff9d;font-weight:800;font-size:1.18em;text-shadow:0 0 10px rgba(43,255,157,.45)}
 .precio-fila .old-price{font-size:.8em}
+.hist-precio{font-size:.72em;color:var(--muted);margin:4px 0 2px;display:flex;align-items:center;gap:6px;justify-content:center}
+.hist-precio svg{flex:0 0 auto}
+.hist-bajo{color:#2bff9d;font-weight:800}
+.hist-alto{color:#ffb300;font-weight:800}
 .nota-envio{font-size:.64em;color:var(--muted);margin-bottom:7px}
 #rebajasGrid .btn-buy,#bajadasGrid .btn-buy{margin-top:0;padding:9px;font-size:.92em}
 #vitrinaGrid .top-card{padding:8px}
@@ -728,7 +732,7 @@ function comparar(){
  if(!elegidos.length) elegidos=candidatos.filter(c=>c.pc.enProducto>=1);
  elegidos.sort((a,b)=>b.pc.total-a.pc.total);
  let prods=elegidos.map(({p})=>{const t=TIENDAS[p.tienda]||{};return{
-   tipo:"producto",
+   tipo:"producto", id:p.id||"",
    tiendaId:p.tienda,
    tiendaNombre:t.nombre||p.tienda,
    nombre:p.nombre||p.producto||"",
@@ -793,6 +797,7 @@ function tarjetaProducto(c,i){
    <div class="why">${c.razon}</div>
    ${typeof c.costoTotal==="number"?`<div class="total"><small>COSTO TOTAL</small><br>${dinero(c.costoTotal,c.moneda)}</div>`:`<div class="total"><small>PRECIO ANTES DE ENVÍO</small><br>${dinero(c.precio,c.moneda)}${c.precioAnterior&&c.precioAnterior>c.precio?` <span class="old-price" style="font-size:.55em">${dinero(c.precioAnterior,c.moneda)}</span> <strong style="color:#ffb300;font-size:.6em">-${Math.round((1-c.precio/c.precioAnterior)*100)}%</strong>`:''}<br><small>+ envío a calcular en la tienda</small></div>`}
    <div class="meta">🚚 Entrega: <strong>${esc(c.entregaTexto||(c.entregaDias+' días'))}</strong> · 🛡️ Confiabilidad: <strong>${c.confiabilidad}/100</strong></div>
+   ${historialHTML(c.id,c.precio,c.moneda)}
    ${estrellasEvaluacion(c.confiabilidad,c.score)}
    ${votoEstrellas(c.url)}
    <div class="card-actions"><a class="btn-buy" href="${esc(c.url)}" target="_blank" rel="sponsored noopener">Comprar en ${esc(c.tiendaNombre)} →</a>${botonesTarjeta(c.nombre,c.imagen,c.tiendaNombre,c.precio,c.moneda,c.url)}</div>
@@ -841,6 +846,55 @@ function estadoFeed(){
 }
 /* Carga del catálogo de productos ofertas.json (mismo directorio).
    Se ignoran los marcados "ejemplo": true y los que no traen precio numérico real. */
+
+/* Historial de precios (15 dic 2026): serie diaria real guardada por el
+   actualizador en historial.json. Se muestra tendencia SOLO con datos
+   reales suficientes (>=3 días); si no, no se muestra nada. */
+let HISTORIAL={};
+try{
+ fetch('historial.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
+   HISTORIAL=(d&&d.precios&&typeof d.precios==='object')?d.precios:{};
+   try{pintarOfertaHoy();}catch(e){console.error('ofertaHoy-historial',e);}
+ }).catch(()=>{HISTORIAL={};});
+}catch(e){console.error('historial',e);}
+function historialHTML(id,precioActual,moneda){
+ try{
+  if(!id||typeof precioActual!=="number") return '';
+  const serie=(HISTORIAL[id]||[]).filter(x=>Array.isArray(x)&&typeof x[1]==="number");
+  if(serie.length<3) return '';
+  const dias=new Set(serie.map(x=>x[0])).size;
+  if(dias<3) return '';
+  const precios=serie.map(x=>x[1]);
+  const min=Math.min.apply(null,precios), max=Math.max.apply(null,precios);
+  // mini-gráfica real (SVG) de la serie guardada
+  const W=64,H=18,pad=2;
+  const pts=serie.map((x,i)=>{
+    const px=pad+(W-2*pad)*(serie.length===1?0.5:i/(serie.length-1));
+    const py=max===min?H/2:H-pad-(H-2*pad)*((x[1]-min)/(max-min));
+    return px.toFixed(1)+','+py.toFixed(1);
+  }).join(' ');
+  const svg='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="#00f0ff" stroke-width="1.6"/></svg>';
+  let texto='';
+  if(precioActual<=min && dias>=7){
+    texto='<span class="hist-bajo">📉 <span class="es-text">Precio más bajo en '+dias+' días registrados</span><span class="en-text">Lowest price in '+dias+' recorded days</span></span>';
+  }else{
+    // comparación contra el punto más cercano a hace 7 días (ventana 5-10 días)
+    const hoyMs=Date.parse(serie[serie.length-1][0]+'T00:00:00Z');
+    let ref=null,mejorDif=1e9;
+    for(const x of serie){
+      const dif=Math.abs((hoyMs-Date.parse(x[0]+'T00:00:00Z'))/86400000-7);
+      if(dif<mejorDif){mejorDif=dif;ref=x;}
+    }
+    if(ref&&mejorDif<=3&&ref[1]>0){
+      const pct=Math.round((precioActual/ref[1]-1)*100);
+      if(pct<=-3) texto='<span class="hist-bajo">📉 <span class="es-text">Bajó '+Math.abs(pct)+'% en 7 días</span><span class="en-text">Down '+Math.abs(pct)+'% in 7 days</span></span>';
+      else if(pct>=3) texto='<span class="hist-alto">📈 <span class="es-text">Subió '+pct+'% en 7 días</span><span class="en-text">Up '+pct+'% in 7 days</span></span>';
+    }
+  }
+  if(!texto) texto='<span><span class="es-text">Historial de '+dias+' días · mín. '+dinero(min,moneda)+'</span><span class="en-text">'+dias+'-day history · low '+dinero(min,moneda)+'</span></span>';
+  return '<div class="hist-precio">'+svg+texto+'</div>';
+ }catch(e){console.error('historialHTML',e);return '';}
+}
 fetch('ofertas.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
  FEED_ACTUALIZADO=d.actualizado||null;
  CUPONES=Array.isArray(d.cupones)?d.cupones:[];
@@ -1058,7 +1112,7 @@ function pintarOfertaHoy(){
   '<div class="oh-nombre">'+esc(x.nombre||x.producto||'')+'</div>'+
   '<div><span class="oh-precio">'+dinero(x.precio,x.moneda)+'</span>'+
   (x.descPct?'<span class="oh-antes">'+dinero(x.precioAnterior,x.moneda)+'</span><span class="oh-off">-'+x.descPct+'%</span>':'')+
-  '</div><div class="nota-envio"><span class="es-text">antes de envío · precio real del catálogo de hoy</span><span class="en-text">before shipping · real price from today\'s catalog</span></div>'+
+  '</div><div class="nota-envio"><span class="es-text">antes de envío · precio real del catálogo de hoy</span><span class="en-text">before shipping · real price from today\'s catalog</span></div>'+historialHTML(x.id,x.precio,x.moneda)+
   '</div></div>'+
   '<a class="btn-buy" href="'+esc(x.urlAfiliado)+'" target="_blank" rel="sponsored noopener"><span class="es-text">Ver la oferta de hoy →</span><span class="en-text">See today\'s deal →</span></a>';
  box.style.display='block';
