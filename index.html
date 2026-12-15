@@ -366,13 +366,12 @@ body.letra-grande{font-size:18px}
      (api.met.no, CC BY 4.0, uso comercial permitido con atribución).
      Open-Meteo NO se usa: su API gratuita es solo uso no comercial y esta
      página tiene afiliados. Titular: RSS público de El País (solo titular
-     + enlace al original). Dólar: solo enlace a elTOQUE, sin copiar valor.
+     + enlace al original).
      Si un dato falla, ese pedazo se oculta; nunca se muestra dato viejo. -->
 <div id="avisoFavoritos" role="status"></div>
 <div id="franjaDia" aria-label="Datos de hoy">
  <span class="fd-item" id="fdFecha"></span>
  <span class="fd-item" id="fdCambio" style="display:none"></span>
- <span class="fd-item"><a href="https://eltoque.com/tasas-de-cambio-cuba" target="_blank" rel="noopener">💵 <span class="es-text">Dólar hoy en Cuba</span><span class="en-text">Dollar in Cuba today</span> →</a></span>
 </div>
 
 <section class="cardbox" id="comparador">
@@ -1619,38 +1618,82 @@ try{estadoFeed();}catch(e){console.error('estadoFeed',e);}
 
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
-/* Push OneSignal (15 dic 2026): App ID público. Permiso SOLO tras toque.
-   Worker en alcance propio /push/onesignal/ para no romper sw.js (app). */
-window.OneSignalDeferred = window.OneSignalDeferred || [];
-OneSignalDeferred.push(async function(OneSignal){
- try{
-  await OneSignal.init({
-   appId: "237a2c2e-717d-4636-9287-3a960c453be3",
-   serviceWorkerPath: "push/onesignal/OneSignalSDKWorker.js",
-   serviceWorkerParam: { scope: "/push/onesignal/" },
-   notifyButton: { enable: false },
-   welcomeNotification: { disable: true }
-  });
-  const btn=document.getElementById('pushBtn');
-  const nota=document.getElementById('pushNota');
-  function pintarPush(){
-   if(!btn) return;
-   if(OneSignal.Notifications.permission){
-    btn.disabled=true;
-    btn.innerHTML='✅ <span class="es-text">Avisos activados</span><span class="en-text">Notifications on</span>';
-   }
+/* Push OneSignal (15 dic 2026, arreglado el mismo día): App ID público.
+   Permiso SOLO tras toque. Worker en alcance propio /push/onesignal/
+   para no romper sw.js (app). El clic SIEMPRE da respuesta visible:
+   antes el botón quedaba mudo si el SDK fallaba al iniciar (la app de
+   OneSignal aún no tenía activado el canal web en su panel). */
+(function(){
+ var btn=document.getElementById('pushBtn');
+ var nota=document.getElementById('pushNota');
+ if(!btn) return;
+ var listo=null, fallo=false, OS=null;
+ function texto(es,en){ if(nota) nota.innerHTML='<span class="es-text">'+es+'</span><span class="en-text">'+en+'</span>'; }
+ function bloqueado(){ return ('Notification' in window) && Notification.permission==='denied'; }
+ function pintar(){
+  if(OS && OS.Notifications && OS.Notifications.permission){
+   btn.disabled=true;
+   btn.innerHTML='✅ <span class="es-text">Avisos activados</span><span class="en-text">Notifications on</span>';
+   return true;
   }
-  pintarPush();
-  OneSignal.Notifications.addEventListener('permissionChange', pintarPush);
-  if(btn) btn.addEventListener('click', async function(){
+  if(bloqueado()){
+   texto('Tu navegador tiene los avisos bloqueados para esta página. Actívalos en el candado 🔒 de la barra de direcciones → Notificaciones → Permitir, y vuelve a tocar el botón.',
+         'Your browser has notifications blocked for this site. Enable them in the 🔒 icon in the address bar → Notifications → Allow, then tap the button again.');
+  }
+  return false;
+ }
+ pintar();
+ window.OneSignalDeferred = window.OneSignalDeferred || [];
+ listo=new Promise(function(resolve){
+  OneSignalDeferred.push(async function(OneSignal){
    try{
-    const ok = await OneSignal.Notifications.requestPermission();
-    pintarPush();
-    if(!ok && nota) nota.innerHTML='<span class="es-text">No se activó el aviso. Si tu navegador lo bloqueó, actívalo en los ajustes del sitio.</span><span class="en-text">Notifications were not enabled. If your browser blocked them, enable them in site settings.</span>';
-   }catch(e){ console.error('push',e); }
+    await OneSignal.init({
+     appId: "237a2c2e-717d-4636-9287-3a960c453be3",
+     serviceWorkerPath: "push/onesignal/OneSignalSDKWorker.js",
+     serviceWorkerParam: { scope: "/push/onesignal/" },
+     notifyButton: { enable: false },
+     welcomeNotification: { disable: true }
+    });
+    OS=OneSignal;
+    pintar();
+    OneSignal.Notifications.addEventListener('permissionChange', pintar);
+    if(OneSignal.User && OneSignal.User.PushSubscription)
+     OneSignal.User.PushSubscription.addEventListener('change', pintar);
+   }catch(e){ fallo=true; console.error('onesignal',e); }
+   resolve();
   });
- }catch(e){ console.error('onesignal',e); }
-});
+ });
+ btn.addEventListener('click', async function(){
+  if(pintar()) return;
+  if(bloqueado()){ pintar(); return; }
+  btn.disabled=true;
+  texto('Activando avisos… acepta el permiso que te pide el navegador.',
+        'Turning on notifications… accept the permission your browser asks for.');
+  try{
+   await Promise.race([listo, new Promise(function(r){ setTimeout(r,8000); })]);
+   if(!OS || fallo){
+    btn.disabled=false;
+    texto('Los avisos no están disponibles en este momento. Inténtalo de nuevo en unos minutos.',
+          'Notifications are not available right now. Please try again in a few minutes.');
+    return;
+   }
+   var ok=await OS.Notifications.requestPermission();
+   if(ok && OS.User && OS.User.PushSubscription){
+    try{ await OS.User.PushSubscription.optIn(); }catch(e){ console.error('optIn',e); }
+   }
+   btn.disabled=false;
+   if(pintar()) return;
+   if(bloqueado()){ pintar(); return; }
+   texto('No se activó el aviso. Toca el botón otra vez y acepta el permiso del navegador.',
+         'Notifications were not enabled. Tap the button again and accept the browser permission.');
+  }catch(e){
+   console.error('push',e);
+   btn.disabled=false;
+   texto('No se pudo activar el aviso en este navegador. Inténtalo de nuevo o desde otro navegador.',
+         'Notifications could not be enabled in this browser. Try again or use another browser.');
+  }
+ });
+})();
 </script>
 </body>
 </html>
