@@ -289,6 +289,27 @@ body.letra-grande{font-size:18px}
 #franjaDia .fd-titular .fd-fuente{color:var(--muted);font-size:.85em}
 #franjaDia select{width:auto;padding:4px 8px;font-size:.92em;border:1px solid rgba(0,240,255,.45);border-radius:8px;background:rgba(6,12,28,.95);color:#e8fbff;box-shadow:none}
 #franjaDia .fd-credito{flex:1 1 100%;text-align:center;color:#64748b;font-size:.72em}
+/* Zona diaria estilo portal (15 dic 2026, pedido de Yosvel con ejemplo
+   de Windows/MSN): tarjeta de clima + titulares, sin reguero y con el
+   buscador protagonista. En computadora dos columnas; en móvil apilado. */
+.zona-dia{display:grid;grid-template-columns:minmax(250px,340px) 1fr;gap:11px;margin-bottom:11px}
+@media(max-width:700px){.zona-dia{grid-template-columns:1fr}}
+#climaBox,#noticiasBox{background:rgba(8,16,34,.88);border:1px solid rgba(0,240,255,.3);border-radius:14px;padding:13px 15px;margin-bottom:0}
+#climaBox .cl-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#climaBox h2,#noticiasBox h2{font-size:1em;margin:0}
+#climaBox select{width:auto;padding:4px 8px;font-size:.9em;border:1px solid rgba(0,240,255,.45);border-radius:8px;background:rgba(6,12,28,.95);color:#e8fbff;box-shadow:none}
+#climaBox .cl-temp{font-size:2.7em;font-weight:800;line-height:1.05;color:#fff}
+#climaBox .cl-temp .cl-ico{font-size:.85em}
+#climaBox .cl-cond{font-weight:700;color:var(--neon-cyan)}
+#climaBox .cl-det{color:var(--muted);font-size:.88em;margin-top:3px;line-height:1.5}
+#climaBox .cl-det strong{color:#2bff9d}
+#noticiasBox ul{list-style:none;margin:9px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}
+@media(max-width:700px){#noticiasBox ul{grid-template-columns:1fr}}
+#noticiasBox li{font-size:.93em;line-height:1.4;border-left:3px solid var(--neon-magenta);padding-left:9px}
+#noticiasBox a{color:#e8fbff;text-decoration:none;font-weight:600}
+#noticiasBox a:hover{text-decoration:underline}
+#noticiasBox .nt-fuente{color:var(--muted);font-size:.82em;display:block}
+.zona-dia .zd-credito{grid-column:1/-1;text-align:center;color:#64748b;font-size:.72em}
 #avisoFavoritos{display:none;background:rgba(43,255,157,.1);border:1px solid rgba(43,255,157,.55);border-radius:12px;padding:10px 14px;margin-bottom:11px;text-align:center;font-weight:700}
 #avisoFavoritos button{background:none;border:none;color:#2bff9d;font-weight:800;cursor:pointer;font-family:inherit;font-size:1em;text-decoration:underline}
 .duo-hoy{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px}
@@ -343,11 +364,8 @@ body.letra-grande{font-size:18px}
 <div id="avisoFavoritos" role="status"></div>
 <div id="franjaDia" aria-label="Datos de hoy">
  <span class="fd-item" id="fdFecha"></span>
- <span class="fd-item"><span id="fdClima" style="display:none"></span><select id="fdCiudad" aria-label="Ciudad / City"></select></span>
  <span class="fd-item" id="fdCambio" style="display:none"></span>
  <span class="fd-item"><a href="https://eltoque.com/tasas-de-cambio-cuba" target="_blank" rel="noopener">💵 <span class="es-text">Dólar hoy en Cuba</span><span class="en-text">Dollar in Cuba today</span> →</a></span>
- <span class="fd-titular" id="fdTitular" style="display:none"></span>
- <span class="fd-credito"><span class="es-text">Clima: MET Norway · Cambio: Frankfurter (datos del Banco Central Europeo) · Titular: El País</span><span class="en-text">Weather: MET Norway · Exchange: Frankfurter (European Central Bank data) · Headline: El País</span></span>
 </div>
 
 <section class="cardbox" id="comparador">
@@ -376,6 +394,27 @@ body.letra-grande{font-size:18px}
 <p class="note" style="margin-top:12px"><span class="es-text">Los tiempos de entrega mostrados son rangos típicos estimados de cada tienda, no promesas. El precio y la disponibilidad definitivos son los de la tienda al momento de entrar, y pueden cambiar.</span><span class="en-text">Delivery times are typical estimated ranges from each store, not promises. Final price and availability are the store's at the moment you enter, and may change.</span></p>
 </section>
 
+
+<!-- Zona diaria estilo portal (15 dic 2026): clima real con tarjeta
+     visible + titulares reales, debajo del buscador para que el buscador
+     siga protagonista. Clima: MET Norway (api.met.no, CC BY 4.0, uso
+     comercial con atribución, CORS abierto). Titulares: RSS público de
+     El País (portada e internacional), solo titular + fuente + enlace.
+     BBC Mundo no se usa: su RSS no permite lectura desde navegador
+     (sin CORS). Si un dato falla, esa tarjeta se oculta. -->
+<div class="zona-dia" id="zonaDia">
+<section id="climaBox" aria-label="Clima de hoy" style="display:none">
+ <div class="cl-top"><h2>🌤️ <span class="es-text">Clima de hoy</span><span class="en-text">Today's weather</span></h2><select id="fdCiudad" aria-label="Ciudad / City"></select></div>
+ <div class="cl-temp" id="clTemp"></div>
+ <div class="cl-cond" id="clCond"></div>
+ <div class="cl-det" id="clDet"></div>
+</section>
+<section id="noticiasBox" aria-label="Titulares de hoy" style="display:none">
+ <h2>📰 <span class="es-text">Titulares de hoy</span><span class="en-text">Today's headlines</span></h2>
+ <ul id="ntLista"></ul>
+</section>
+<div class="zd-credito"><span class="es-text">Clima: MET Norway · Cambio: Frankfurter (datos del Banco Central Europeo) · Titulares: El País</span><span class="en-text">Weather: MET Norway · Exchange: Frankfurter (European Central Bank data) · Headlines: El País</span></div>
+</div>
 
 <div class="duo-hoy">
 <section class="cardbox" id="ofertaHoyBox">
@@ -1098,17 +1137,66 @@ function pintarFechaLocal(){
  el.textContent='📅 '+new Intl.DateTimeFormat(loc,{weekday:'short',day:'numeric',month:'short'}).format(new Date())+' · '+new Intl.DateTimeFormat(loc,{hour:'numeric',minute:'2-digit'}).format(new Date());
 }
 pintarFechaLocal(); setInterval(pintarFechaLocal,30000);
+/* Icono y condición desde el symbol_code real de MET Norway.
+   (Corrección 15 dic 2026: iconoClima se llamaba sin estar definida;
+   el error quedaba silenciado en el catch y la temperatura nunca se
+   pintaba. La API sí responde y trae CORS abierto.) */
+function iconoClima(simbolo){
+ const t=String(simbolo||'').toLowerCase();
+ if(/thunder/.test(t)) return '⛈️';
+ if(/snow|sleet/.test(t)) return '❄️';
+ if(/heavyrain|rain/.test(t)) return '🌧️';
+ if(/drizzle|showers/.test(t)) return '🌦️';
+ if(/fog/.test(t)) return '🌫️';
+ if(/cloudy/.test(t)&&!/partly|fair/.test(t)) return '☁️';
+ if(/partlycloudy|fair/.test(t)) return '⛅';
+ if(/clearsky/.test(t)) return '☀️';
+ return '🌤️';
+}
+function condicionClima(simbolo){
+ const t=String(simbolo||'').toLowerCase();
+ const pares=[
+  [/thunder/,'Tormenta','Thunderstorm'],
+  [/snow/,'Nieve','Snow'],
+  [/sleet/,'Aguanieve','Sleet'],
+  [/heavyrain/,'Lluvia fuerte','Heavy rain'],
+  [/lightrain|drizzle/,'Lluvia ligera','Light rain'],
+  [/rainshowers|showers/,'Chubascos','Showers'],
+  [/rain/,'Lluvia','Rain'],
+  [/fog/,'Niebla','Fog'],
+  [/partlycloudy/,'Parcialmente nublado','Partly cloudy'],
+  [/cloudy/,'Nublado','Cloudy'],
+  [/fair/,'Despejado con nubes','Fair'],
+  [/clearsky/,'Despejado','Clear sky']
+ ];
+ for(const p of pares){ if(p[0].test(t)) return [p[1],p[2]]; }
+ return ['',''];
+}
 function cargarClimaCiudad(nombre){
  const c=CIUDADES.find(x=>x[0]===nombre)||CIUDADES[0];
- const el=document.getElementById('fdClima'); el.style.display='none';
+ const caja=document.getElementById('climaBox'); if(!caja) return;
  fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+c[1]+'&lon='+c[2]).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
-  const ts=d&&d.properties&&d.properties.timeseries&&d.properties.timeseries[0];
-  const temp=ts&&ts.data&&ts.data.instant&&ts.data.instant.details&&ts.data.instant.details.air_temperature;
-  if(typeof temp!=="number") return;
-  const simbolo=(ts.data.next_1_hours&&ts.data.next_1_hours.summary&&ts.data.next_1_hours.summary.symbol_code)||'';
-  el.innerHTML=iconoClima(simbolo.replace(/_/g,' '))+' <strong>'+Math.round(temp)+'°C</strong>';
-  el.style.display='inline';
- }).catch(()=>{});
+  const serie=(d&&d.properties&&d.properties.timeseries)||[];
+  const ts=serie[0];
+  const det=ts&&ts.data&&ts.data.instant&&ts.data.instant.details;
+  const temp=det&&det.air_temperature;
+  if(typeof temp!=="number"){ caja.style.display='none'; return; }
+  const simbolo=(ts.data.next_1_hours&&ts.data.next_1_hours.summary&&ts.data.next_1_hours.summary.symbol_code)||(ts.data.next_6_hours&&ts.data.next_6_hours.summary&&ts.data.next_6_hours.summary.symbol_code)||'';
+  const cond=condicionClima(simbolo);
+  document.getElementById('clTemp').innerHTML='<span class="cl-ico">'+iconoClima(simbolo)+'</span> '+Math.round(temp)+'°C';
+  document.getElementById('clCond').innerHTML=cond[0]?'<span class="es-text">'+esc(cond[0])+' en '+esc(c[0])+'</span><span class="en-text">'+esc(cond[1])+' in '+esc(c[0])+'</span>':esc(c[0]);
+  /* Máxima/mínima reales de las próximas 24 horas según la fuente. */
+  const temps24=serie.slice(0,24).map(x=>x&&x.data&&x.data.instant&&x.data.instant.details&&x.data.instant.details.air_temperature).filter(v=>typeof v==="number");
+  let detalle='';
+  if(temps24.length){
+   detalle+='<span class="es-text">Próximas 24 h: máx. <strong>'+Math.round(Math.max.apply(null,temps24))+'°</strong> · mín. <strong>'+Math.round(Math.min.apply(null,temps24))+'°</strong></span><span class="en-text">Next 24 h: high <strong>'+Math.round(Math.max.apply(null,temps24))+'°</strong> · low <strong>'+Math.round(Math.min.apply(null,temps24))+'°</strong></span>';
+  }
+  if(typeof det.relative_humidity==="number") detalle+=(detalle?'<br>':'')+'<span class="es-text">Humedad '+Math.round(det.relative_humidity)+'%</span><span class="en-text">Humidity '+Math.round(det.relative_humidity)+'%</span>';
+  if(typeof det.wind_speed==="number") detalle+=(detalle?' · ':'')+'<span class="es-text">Viento '+Math.round(det.wind_speed*3.6)+' km/h</span><span class="en-text">Wind '+Math.round(det.wind_speed*3.6)+' km/h</span>';
+  document.getElementById('clDet').innerHTML=detalle;
+  caja.style.display='block';
+  if(currentLang==='en'){caja.querySelectorAll('.es-text').forEach(e=>e.style.display='none');caja.querySelectorAll('.en-text').forEach(e=>e.style.display='inline');}
+ }).catch(()=>{ caja.style.display='none'; });
 }
 (function(){
  const sel=document.getElementById('fdCiudad'); if(!sel) return;
@@ -1126,17 +1214,36 @@ fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,MXN').then(r=>
  el.innerHTML='💱 1 USD = <strong>'+d.rates.EUR.toFixed(2)+' EUR</strong> · <strong>'+d.rates.MXN.toFixed(2)+' MXN</strong>';
  el.style.display='inline-flex';
 }).catch(()=>{});
-/* Titular del día: RSS público de El País; solo titular + enlace al original. */
-fetch('https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada').then(r=>{if(!r.ok)throw 0;return r.text();}).then(xml=>{
- const doc=new DOMParser().parseFromString(xml,'text/xml');
- const item=doc.querySelector('item'); if(!item) return;
- const titulo=(item.querySelector('title')||{}).textContent||'';
- const enlace=(item.querySelector('link')||{}).textContent||'';
- if(!titulo.trim()||!/^https:\/\//.test(enlace.trim())) return;
- const el=document.getElementById('fdTitular');
- el.innerHTML='📰 <a href="'+esc(enlace.trim())+'" target="_blank" rel="noopener">'+esc(titulo.trim())+'</a> <span class="fd-fuente">— El País</span>';
- el.style.display='block';
-}).catch(()=>{});
+/* Titulares de hoy: RSS públicos de El País (portada e internacional);
+   solo titular + fuente + enlace al original, sin copiar texto ni fotos.
+   BBC Mundo no se usa: su RSS no trae CORS y el navegador no puede
+   leerlo. Si un feed falla, se muestran los del otro; si fallan los
+   dos, la tarjeta se oculta. */
+(function(){
+ const FEEDS=[
+  ['https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada','El País'],
+  ['https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada','El País · Internacional']
+ ];
+ function leerFeed(par){
+  return fetch(par[0]).then(r=>{if(!r.ok)throw 0;return r.text();}).then(xml=>{
+   const doc=new DOMParser().parseFromString(xml,'text/xml');
+   return Array.prototype.slice.call(doc.querySelectorAll('item')).slice(0,3).map(item=>{
+    const titulo=((item.querySelector('title')||{}).textContent||'').trim();
+    const enlace=((item.querySelector('link')||{}).textContent||'').trim();
+    return (titulo&&/^https:\/\//.test(enlace))?{titulo:titulo,enlace:enlace,fuente:par[1]}:null;
+   }).filter(Boolean);
+  }).catch(()=>[]);
+ }
+ Promise.all(FEEDS.map(leerFeed)).then(listas=>{
+  const vistos={}; const titulares=[];
+  /* Alterna portada e internacional para variar los temas. */
+  for(let i=0;i<3;i++){ listas.forEach(l=>{ const t=l[i]; if(t&&!vistos[t.enlace]){vistos[t.enlace]=1;titulares.push(t);} }); }
+  const caja=document.getElementById('noticiasBox'); const ul=document.getElementById('ntLista');
+  if(!caja||!ul||!titulares.length) return;
+  ul.innerHTML=titulares.slice(0,4).map(t=>'<li><a href="'+esc(t.enlace)+'" target="_blank" rel="noopener">'+esc(t.titulo)+'</a><span class="nt-fuente">'+esc(t.fuente)+'</span></li>').join('');
+  caja.style.display='block';
+ }).catch(()=>{});
+})();
 
 /* ===== Paquete tipo app (10 dic 2026): favoritos, ajustes, categorías,
    búsquedas recientes y compartir. Todo se guarda local en el navegador
