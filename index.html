@@ -307,7 +307,13 @@ body.letra-grande{font-size:18px}
 .zona-dia .zd-credito{grid-column:1/-1;text-align:center;color:#64748b;font-size:.72em}
 #avisoFavoritos{display:none;background:rgba(43,255,157,.1);border:1px solid rgba(43,255,157,.55);border-radius:12px;padding:10px 14px;margin-bottom:11px;text-align:center;font-weight:700}
 #avisoFavoritos button{background:none;border:none;color:#2bff9d;font-weight:800;cursor:pointer;font-family:inherit;font-size:1em;text-decoration:underline}
-.duo-hoy{display:grid;grid-template-columns:1fr;gap:11px;margin-bottom:11px;max-width:760px;margin-left:auto;margin-right:auto}
+/* Oferta de hoy + Califica lado a lado en pantalla ancha (pedido de
+   Yosvel, 15 dic 2026) para acortar la página; en celular se apilan.
+   Flex con base 420px: si no caben las dos, la segunda baja. Si la
+   oferta se oculta (catálogo vencido), Califica crece hasta 760px y
+   los márgenes automáticos la centran, sin hueco raro. */
+.duo-hoy{display:flex;flex-wrap:wrap;gap:11px;margin-bottom:11px}
+.duo-hoy>.cardbox{flex:1 1 420px;max-width:760px;margin-left:auto;margin-right:auto}
 .duo-hoy .cardbox{margin-bottom:0}
 
 #ofertaHoyBox{border:2px solid transparent;border-radius:14px;background:linear-gradient(rgba(10,14,30,.96),rgba(10,14,30,.96)) padding-box,linear-gradient(120deg,var(--neon-cyan),var(--neon-magenta),#ffb300) border-box;text-align:center;display:none}
