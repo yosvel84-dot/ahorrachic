@@ -321,6 +321,12 @@ body.letra-grande{font-size:18px}
 #ofertaHoyBox .oh-antes{color:var(--muted);text-decoration:line-through;font-size:.9em;margin-left:7px}
 #ofertaHoyBox .oh-off{background:linear-gradient(135deg,#ff5722,#ffb300);color:#1a1000;font-weight:800;font-size:.75em;padding:2px 9px;border-radius:20px;margin-left:7px;vertical-align:middle}
 #ofertaHoyBox .btn-buy{font-size:1em;padding:11px 22px;max-width:520px;margin:10px auto 0}
+/* Notificaciones push (OneSignal, 15 dic 2026): botón discreto, permiso
+   solo tras toque del visitante. */
+#pushBtn{display:block;margin:12px auto 0;padding:10px 22px;border:2px solid #ffb300;background:transparent;color:#ffb300;border-radius:999px;font-weight:800;font-size:.95em;cursor:pointer}
+#pushBtn:disabled{opacity:.65;cursor:default}
+.push-nota{color:var(--muted);font-size:.78em;margin-top:6px}
+
 </style>
 </head>
 <body>
@@ -416,6 +422,8 @@ body.letra-grande{font-size:18px}
 <h2>🕺 <span class="es-text">La oferta de hoy de los tres</span><span class="en-text">Today's deal from the trio</span></h2>
 <div class="oh-cuenta" id="ohCuenta"></div>
 <div id="ohCuerpo"></div>
+<button type="button" id="pushBtn">🔔 <span class="es-text">Avísame la oferta de hoy</span><span class="en-text">Notify me of today's deal</span></button>
+<div class="push-nota" id="pushNota"><span class="es-text">Un aviso al día, sin spam. En iPhone funciona si añades la página a tu pantalla de inicio.</span><span class="en-text">One notice a day, no spam. On iPhone it works if you add the page to your home screen.</span></div>
 </section>
 
 
@@ -1601,6 +1609,42 @@ try{pintarBadgeFavoritos();}catch(e){console.error('pintarBadgeFavoritos',e);}
 if(leerLocal('atc_letra_grande',false)){ document.body.classList.add('letra-grande'); const bl=document.getElementById('btnLetra'); if(bl) bl.textContent='ON'; }
 document.getElementById('yr').textContent=new Date().getFullYear();
 try{estadoFeed();}catch(e){console.error('estadoFeed',e);}
+</script>
+
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+/* Push OneSignal (15 dic 2026): App ID público. Permiso SOLO tras toque.
+   Worker en alcance propio /push/onesignal/ para no romper sw.js (app). */
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function(OneSignal){
+ try{
+  await OneSignal.init({
+   appId: "237a2c2e-717d-4636-9287-3a960c453be3",
+   serviceWorkerPath: "push/onesignal/OneSignalSDKWorker.js",
+   serviceWorkerParam: { scope: "/push/onesignal/" },
+   notifyButton: { enable: false },
+   welcomeNotification: { disable: true }
+  });
+  const btn=document.getElementById('pushBtn');
+  const nota=document.getElementById('pushNota');
+  function pintarPush(){
+   if(!btn) return;
+   if(OneSignal.Notifications.permission){
+    btn.disabled=true;
+    btn.innerHTML='✅ <span class="es-text">Avisos activados</span><span class="en-text">Notifications on</span>';
+   }
+  }
+  pintarPush();
+  OneSignal.Notifications.addEventListener('permissionChange', pintarPush);
+  if(btn) btn.addEventListener('click', async function(){
+   try{
+    const ok = await OneSignal.Notifications.requestPermission();
+    pintarPush();
+    if(!ok && nota) nota.innerHTML='<span class="es-text">No se activó el aviso. Si tu navegador lo bloqueó, actívalo en los ajustes del sitio.</span><span class="en-text">Notifications were not enabled. If your browser blocked them, enable them in site settings.</span>';
+   }catch(e){ console.error('push',e); }
+  });
+ }catch(e){ console.error('onesignal',e); }
+});
 </script>
 </body>
 </html>
