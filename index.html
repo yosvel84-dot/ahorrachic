@@ -276,6 +276,34 @@ body.letra-grande{font-size:18px}
 .top-card.rank1{border:2px solid var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 6px 22px rgba(255,153,0,.25)}
 .sub-card{border:1px solid rgba(255,179,0,.45)}
 .price,.total{color:#2bff9d !important;text-shadow:0 0 14px rgba(43,255,157,.35)}
+
+/* ===== Gancho diario (aprobado por Yosvel, 15 dic 2026) =====
+   Franja discreta de datos reales + oferta de hoy de los tres.
+   Sin reguero: una línea que se adapta, una tarjeta compacta. */
+#franjaDia{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;background:rgba(8,16,34,.88);border:1px solid rgba(0,240,255,.3);border-radius:12px;padding:9px 12px;margin-bottom:11px;font-size:.88em;line-height:1.35}
+#franjaDia .fd-item{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+#franjaDia .fd-item strong{color:#2bff9d}
+#franjaDia a{color:#e8fbff;text-decoration:none}
+#franjaDia a:hover{text-decoration:underline}
+#franjaDia .fd-titular{flex:1 1 100%;text-align:center;white-space:normal}
+#franjaDia .fd-titular .fd-fuente{color:var(--muted);font-size:.85em}
+#franjaDia .fd-credito{flex:1 1 100%;text-align:center;color:#64748b;font-size:.72em}
+#avisoFavoritos{display:none;background:rgba(43,255,157,.1);border:1px solid rgba(43,255,157,.55);border-radius:12px;padding:10px 14px;margin-bottom:11px;text-align:center;font-weight:700}
+#avisoFavoritos button{background:none;border:none;color:#2bff9d;font-weight:800;cursor:pointer;font-family:inherit;font-size:1em;text-decoration:underline}
+.duo-hoy{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px}
+.duo-hoy .cardbox{margin-bottom:0}
+@media(max-width:700px){.duo-hoy{grid-template-columns:1fr}}
+#ofertaHoyBox{border:2px solid transparent;border-radius:14px;background:linear-gradient(rgba(10,14,30,.96),rgba(10,14,30,.96)) padding-box,linear-gradient(120deg,var(--neon-cyan),var(--neon-magenta),#ffb300) border-box;text-align:center;display:none}
+#ofertaHoyBox h2{margin:2px 0 4px;font-size:1.12em}
+#ofertaHoyBox .oh-cuenta{color:#ffb300;font-weight:800;font-size:.88em;margin-bottom:8px}
+#ofertaHoyBox .oh-cuerpo{display:flex;gap:12px;align-items:center;text-align:left;max-width:520px;margin:0 auto}
+#ofertaHoyBox .oh-foto{width:92px;height:92px;flex:0 0 92px;object-fit:cover;border-radius:10px;border:1px solid rgba(0,240,255,.3);background:#0a1224}
+#ofertaHoyBox .oh-info{flex:1;min-width:0}
+#ofertaHoyBox .oh-nombre{font-weight:700;font-size:.92em;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:3px 0}
+#ofertaHoyBox .oh-precio{color:#2bff9d;font-weight:800;font-size:1.35em;text-shadow:0 0 12px rgba(43,255,157,.4)}
+#ofertaHoyBox .oh-antes{color:var(--muted);text-decoration:line-through;font-size:.9em;margin-left:7px}
+#ofertaHoyBox .oh-off{background:linear-gradient(135deg,#ff5722,#ffb300);color:#1a1000;font-weight:800;font-size:.75em;padding:2px 9px;border-radius:20px;margin-left:7px;vertical-align:middle}
+#ofertaHoyBox .btn-buy{font-size:1em;padding:11px 22px;max-width:520px;margin:10px auto 0}
 </style>
 </head>
 <body>
@@ -301,6 +329,24 @@ body.letra-grande{font-size:18px}
 <span class="pill">🔗 <strong><span class="es-text">Enlaces oficiales de afiliado</span><span class="en-text">Official affiliate links</span></strong></span>
 </div>
 </section>
+
+
+<!-- Gancho diario (15 dic 2026): datos REALES de fuentes oficiales/públicas.
+     Clima Miami: National Weather Service (api.weather.gov, datos abiertos
+     del gobierno de EE. UU., uso libre). Clima La Habana: MET Norway
+     (api.met.no, CC BY 4.0, uso comercial permitido con atribución).
+     Open-Meteo NO se usa: su API gratuita es solo uso no comercial y esta
+     página tiene afiliados. Titular: RSS público de El País (solo titular
+     + enlace al original). Dólar: solo enlace a elTOQUE, sin copiar valor.
+     Si un dato falla, ese pedazo se oculta; nunca se muestra dato viejo. -->
+<div id="avisoFavoritos" role="status"></div>
+<div id="franjaDia" aria-label="Datos de hoy">
+ <span class="fd-item" id="fdMiami" style="display:none"></span>
+ <span class="fd-item" id="fdHabana" style="display:none"></span>
+ <span class="fd-item"><a href="https://eltoque.com/tasas-de-cambio-cuba" target="_blank" rel="noopener">💵 <span class="es-text">Dólar hoy en Cuba</span><span class="en-text">Dollar in Cuba today</span> →</a></span>
+ <span class="fd-titular" id="fdTitular" style="display:none"></span>
+ <span class="fd-credito"><span class="es-text">Clima: National Weather Service (EE. UU.) y MET Norway · Titular: El País</span><span class="en-text">Weather: National Weather Service (US) and MET Norway · Headline: El País</span></span>
+</div>
 
 <section class="cardbox" id="comparador">
 <h2>🔍 <span class="es-text">Buscador inteligente</span><span class="en-text">Smart search</span></h2>
@@ -328,6 +374,13 @@ body.letra-grande{font-size:18px}
 <p class="note" style="margin-top:12px"><span class="es-text">Los tiempos de entrega mostrados son rangos típicos estimados de cada tienda, no promesas. El precio y la disponibilidad definitivos son los de la tienda al momento de entrar, y pueden cambiar.</span><span class="en-text">Delivery times are typical estimated ranges from each store, not promises. Final price and availability are the store's at the moment you enter, and may change.</span></p>
 </section>
 
+
+<div class="duo-hoy">
+<section class="cardbox" id="ofertaHoyBox">
+<h2>🕺 <span class="es-text">La oferta de hoy de los tres</span><span class="en-text">Today's deal from the trio</span></h2>
+<div class="oh-cuenta" id="ohCuenta"></div>
+<div id="ohCuerpo"></div>
+</section>
 <section class="cardbox" id="destacadoBox">
 <div class="dest-ico" id="destIco">📺</div>
 <h2>⭐ <span class="es-text">Destacado de hoy:</span><span class="en-text">Today's highlight:</span> <span id="destTitulo">Prime Video</span></h2>
@@ -769,6 +822,7 @@ fetch('ofertas.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
  /* cupones retirados por Yosvel 12 dic 2026: página limpia, solo buscar */
  /* bajadas retiradas por Yosvel 12 dic 2026: página limpia, solo buscar */
  prepararVitrina(); /* vitrina retirada por Yosvel 12 dic 2026: la página abre limpia */
+ pintarOfertaHoy(); revisarFavoritosBajaron();
  restaurarTrasCatalogo();
 }).catch(()=>{estadoFeed(); inicio();});
 
@@ -967,6 +1021,101 @@ function pintarDestacado(){
  if(currentLang==='en'){document.querySelectorAll('#destacadoBox .es-text').forEach(e=>e.style.display='none');document.querySelectorAll('#destacadoBox .en-text').forEach(e=>e.style.display='inline');}
 }
 pintarDestacado();
+
+/* ===== Gancho diario (15 dic 2026) ===== */
+function fechaMiami(){ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }
+function diaDelAnoMiami(){ const f=fechaMiami().split('-').map(Number); return Math.floor((Date.UTC(f[0],f[1]-1,f[2])-Date.UTC(f[0],0,0))/86400000); }
+function pintarCuentaOferta(){
+ const el=document.getElementById('ohCuenta'); if(!el) return;
+ const ahora=new Date();
+ const partes=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(ahora);
+ const g=t=>Number(partes.find(x=>x.type===t).value)%24;
+ let resta=86400-(g('hour')*3600+g('minute')*60+g('second'));
+ if(resta<=0) resta=86400;
+ const h=String(Math.floor(resta/3600)).padStart(2,'0'),m=String(Math.floor(resta%3600/60)).padStart(2,'0'),sg=String(resta%60).padStart(2,'0');
+ el.innerHTML='⏳ <span class="es-text">Termina en</span><span class="en-text">Ends in</span> '+h+':'+m+':'+sg+' <span class="es-text">· mañana hay otra</span><span class="en-text">· a new one tomorrow</span>';
+ if(currentLang==='en'){el.querySelectorAll('.es-text').forEach(e=>e.style.display='none');el.querySelectorAll('.en-text').forEach(e=>e.style.display='inline');}
+}
+function pintarOfertaHoy(){
+ const box=document.getElementById('ofertaHoyBox'); if(!box) return;
+ if(FEED_VENCIDO||feedExpirado()||!PRODUCTOS.length){ box.style.display='none'; return; }
+ const conRebaja=PRODUCTOS.filter(x=>typeof x.precioAnterior==="number"&&x.precioAnterior>x.precio&&x.imagen&&x.urlAfiliado)
+   .map(x=>({...x,descPct:Math.round((1-x.precio/x.precioAnterior)*100)}))
+   .filter(x=>x.descPct>=10).sort((a,b)=>b.descPct-a.descPct||a.precio-b.precio);
+ const base=conRebaja.length?conRebaja.slice(0,30):PRODUCTOS.filter(x=>x.imagen&&x.urlAfiliado).slice().sort((a,b)=>(b.confiabilidad||0)-(a.confiabilidad||0)).slice(0,30);
+ if(!base.length){ box.style.display='none'; return; }
+ const x=base[diaDelAnoMiami()%base.length];
+ const t=TIENDAS[x.tienda]||{};
+ document.getElementById('ohCuerpo').innerHTML=
+  '<div class="oh-cuerpo">'+
+  '<img class="oh-foto" src="'+esc(x.imagen)+'" alt="'+esc(x.nombre||'')+'" loading="lazy" onerror="this.style.display=\'none\'">'+
+  '<div class="oh-info"><span class="store-tag">'+esc(t.nombre||x.tienda)+'</span>'+
+  '<div class="oh-nombre">'+esc(x.nombre||x.producto||'')+'</div>'+
+  '<div><span class="oh-precio">'+dinero(x.precio,x.moneda)+'</span>'+
+  (x.descPct?'<span class="oh-antes">'+dinero(x.precioAnterior,x.moneda)+'</span><span class="oh-off">-'+x.descPct+'%</span>':'')+
+  '</div><div class="nota-envio"><span class="es-text">antes de envío · precio real del catálogo de hoy</span><span class="en-text">before shipping · real price from today\'s catalog</span></div>'+
+  '</div></div>'+
+  '<a class="btn-buy" href="'+esc(x.urlAfiliado)+'" target="_blank" rel="sponsored noopener"><span class="es-text">Ver la oferta de hoy →</span><span class="en-text">See today\'s deal →</span></a>';
+ box.style.display='block';
+ pintarCuentaOferta();
+ if(currentLang==='en'){box.querySelectorAll('.es-text').forEach(e=>e.style.display='none');box.querySelectorAll('.en-text').forEach(e=>e.style.display='inline');}
+}
+setInterval(pintarCuentaOferta,1000);
+function revisarFavoritosBajaron(){
+ const aviso=document.getElementById('avisoFavoritos'); if(!aviso) return;
+ if(FEED_VENCIDO||feedExpirado()||!PRODUCTOS.length||!FAVORITOS.length){ aviso.style.display='none'; return; }
+ const bajaron=[];
+ for(const f of FAVORITOS){
+   if(typeof f.precio!=="number") continue;
+   const actual=PRODUCTOS.find(x=>x.urlAfiliado===f.url);
+   if(actual&&typeof actual.precio==="number"&&actual.precio<f.precio) bajaron.push({f:f,antes:f.precio,ahora:actual.precio,moneda:actual.moneda||f.moneda});
+ }
+ if(!bajaron.length){ aviso.style.display='none'; return; }
+ const n=bajaron.length;
+ aviso.innerHTML='👀 <span class="es-text">'+(n===1?'1 de tus favoritos bajó de precio':' '+n+' de tus favoritos bajaron de precio')+': '+esc(String(bajaron[0].f.nombre||'').slice(0,60))+' '+dinero(bajaron[0].antes,bajaron[0].moneda)+' → '+dinero(bajaron[0].ahora,bajaron[0].moneda)+'</span>'+
+  '<span class="en-text">'+n+' of your favorites dropped in price</span> '+
+  '<button type="button" onclick="abrirPanel(\'panelFavoritos\')"><span class="es-text">Ver favoritos</span><span class="en-text">See favorites</span></button>';
+ aviso.style.display='block';
+ if(currentLang==='en'){aviso.querySelectorAll('.es-text').forEach(e=>e.style.display='none');aviso.querySelectorAll('.en-text').forEach(e=>e.style.display='inline');}
+}
+/* Clima real: Miami (NWS, datos abiertos) y La Habana (MET Norway, CC BY 4.0).
+   Si falla, el pedazo queda oculto: nunca un valor viejo como actual. */
+function iconoClima(txt){
+ txt=String(txt||'').toLowerCase();
+ if(/thunder|tormenta/.test(txt)) return '⛈️';
+ if(/rain|shower|lluvia|precip/.test(txt)) return '🌧️';
+ if(/snow|nieve/.test(txt)) return '❄️';
+ if(/cloud|nublado|overcast|partly/.test(txt)) return '⛅';
+ if(/fog|niebla/.test(txt)) return '🌫️';
+ return '☀️';
+}
+fetch('https://api.weather.gov/gridpoints/MFL/110,50/forecast').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
+ const p=d&&d.properties&&d.properties.periods&&d.properties.periods[0];
+ if(!p||typeof p.temperature!=="number") return;
+ const el=document.getElementById('fdMiami');
+ el.innerHTML=iconoClima(p.shortForecast)+' Miami <strong>'+p.temperature+'°'+esc(p.temperatureUnit||'F')+'</strong>';
+ el.style.display='inline-flex';
+}).catch(()=>{});
+fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=23.1136&lon=-82.3666').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
+ const ts=d&&d.properties&&d.properties.timeseries&&d.properties.timeseries[0];
+ const temp=ts&&ts.data&&ts.data.instant&&ts.data.instant.details&&ts.data.instant.details.air_temperature;
+ if(typeof temp!=="number") return;
+ const simbolo=(ts.data.next_1_hours&&ts.data.next_1_hours.summary&&ts.data.next_1_hours.summary.symbol_code)||'';
+ const el=document.getElementById('fdHabana');
+ el.innerHTML=iconoClima(simbolo.replace(/_/g,' '))+' La Habana <strong>'+Math.round(temp)+'°C</strong>';
+ el.style.display='inline-flex';
+}).catch(()=>{});
+/* Titular del día: RSS público de El País; solo titular + enlace al original. */
+fetch('https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada').then(r=>{if(!r.ok)throw 0;return r.text();}).then(xml=>{
+ const doc=new DOMParser().parseFromString(xml,'text/xml');
+ const item=doc.querySelector('item'); if(!item) return;
+ const titulo=(item.querySelector('title')||{}).textContent||'';
+ const enlace=(item.querySelector('link')||{}).textContent||'';
+ if(!titulo.trim()||!/^https:\/\//.test(enlace.trim())) return;
+ const el=document.getElementById('fdTitular');
+ el.innerHTML='📰 <a href="'+esc(enlace.trim())+'" target="_blank" rel="noopener">'+esc(titulo.trim())+'</a> <span class="fd-fuente">— El País</span>';
+ el.style.display='block';
+}).catch(()=>{});
 
 /* ===== Paquete tipo app (10 dic 2026): favoritos, ajustes, categorías,
    búsquedas recientes y compartir. Todo se guarda local en el navegador
