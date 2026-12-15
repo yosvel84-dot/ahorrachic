@@ -332,6 +332,35 @@ body.letra-grande{font-size:18px}
 #pushBtn{display:block;margin:12px auto 0;padding:10px 22px;border:2px solid #ffb300;background:transparent;color:#ffb300;border-radius:999px;font-weight:800;font-size:.95em;cursor:pointer}
 #pushBtn:disabled{opacity:.65;cursor:default}
 .push-nota{color:var(--muted);font-size:.78em;margin-top:6px}
+/* Tarjetas de producto más pequeñas (pedido de Yosvel, 15 dic 2026):
+   en pantalla ancha la rejilla estiraba cada tarjeta para llenar todo
+   el ancho (2 tarjetas = dos ventanas enormes). Ahora cada tarjeta
+   tiene ancho máximo fijo y se reparten más por fila, centradas.
+   Solo #resultados: la oferta de hoy de los tres no se toca. */
+#resultados{gap:10px}
+#resultados .top-card{padding:9px}
+#resultados .prod-img,#resultados .prod-img-ph{height:110px;margin-bottom:5px}
+#resultados .store-tag{font-size:.65em;padding:2px 8px;margin-bottom:4px}
+#resultados .top-card h3{font-size:.88em;line-height:1.22;margin:3px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#resultados .why{font-size:.78em;margin:2px 0}
+#resultados .total{font-size:1.18em;margin:3px 0 2px}
+#resultados .meta{font-size:.76em;line-height:1.35;margin:2px 0}
+#resultados .rank{font-size:.68em;padding:2px 8px;top:-9px;left:8px}
+#resultados .estrellas svg{width:14px;height:14px}
+#resultados .estrellas .nota-estrellas{font-size:.62em}
+#resultados .voto-estrellas svg{width:18px;height:18px}
+#resultados .hist-precio{font-size:.68em}
+#resultados .card-actions{gap:6px;margin-top:6px}
+#resultados .card-actions .btn-buy{padding:8px 6px;font-size:.82em}
+#resultados .card-actions .icon-btn{width:38px}
+#resultados .btn-buy{padding:8px 6px;font-size:.82em}
+@media(min-width:701px){
+ #resultados{grid-template-columns:repeat(auto-fill,minmax(185px,215px));justify-content:center}
+}
+@media(max-width:700px){
+ #resultados .prod-img,#resultados .prod-img-ph{height:125px}
+ #resultados .card-actions .icon-btn{width:42px}
+}
 
 </style>
 </head>
